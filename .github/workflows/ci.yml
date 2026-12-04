@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-gcc
+            os: ubuntu-latest
+            cc: gcc
+          - name: windows-zig
+            os: windows-latest
+            cc: zig cc
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CC: ${{ matrix.cc }}
+      INK_CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: mlugg/setup-zig@v2
+        if: matrix.cc == 'zig cc'
+        with:
+          version: 0.17.1
+
+      - name: Build (the compiler must reproduce itself)
+        run: ./build.sh
+
+      - name: Bootstrap is current
+        run: |
+          if ! cmp -s build/ink.c bootstrap/ink.c; then
+            echo "::error::bootstrap/ink.c is older than the sources: run ./build.sh --update-bootstrap and commit it"
+            exit 1
+          fi
+
+      - name: Embedded docs, prelude and runtime are current
+        run: |
+          ./build/ink build tools/embed.ink --exe -o build/embed
+          ./build/embed
+          git diff --exit-code -- compiler/ || {
+            echo "::error::embedded copies are stale: run tools/embed.ink and commit the result"
+            exit 1
+          }
+
+      - name: Language tests
+        run: sh tests/run.sh
+
+      - name: Threads (C runtime and native runtime)
+        run: |
+          sh tests/threads.sh
+          NATIVE=1 sh tests/threads.sh
+
+      - name: Language server
+        run: sh tests/lsp.sh ./build/ink
+
+      - name: Devices and foreign functions (C runtime and native runtime)
+        run: |
+          sh tests/dev.sh
+          NATIVE=1 sh tests/dev.sh
+          sh tests/ffi.sh
+          NATIVE=1 sh tests/ffi.sh
+
+      - name: Sockets (C runtime and native runtime)
+        run: |
+          sh tests/net.sh
+          NATIVE=1 sh tests/net.sh
+
+      - name: Processes (C runtime and native runtime)
+        run: |
+          sh tests/proc.sh
+          NATIVE=1 sh tests/proc.sh
+
+      - name: Native back end (no C compiler)
+        run: |
+          sh tests/native.sh
+          NATIVE_FLAGS=--gc-stress sh tests/native.sh
+
+      - name: File sandbox (C runtime and native runtime)
+        run: |
+          sh tests/sandbox.sh
+          NATIVE=1 sh tests/sandbox.sh
+
+      - name: WebAssembly and JavaScript back ends (the browser host)
+        run: node tests/web.mjs
+
+      - name: Formatting of the compiler and library
+        run: ./build/ink fmt --check compiler/*.ink lib/prelude.ink lib/native.ink
+
+      - name: The compiler built without a C compiler
+        run: |
+          # the C-built compiler is the seed; the result must pass the same tests
+          if [ -f build/ink.exe ]; then SEED="$RUNNER_TEMP/seed.exe"; cp build/ink.exe "$SEED"; else SEED="$RUNNER_TEMP/seed"; cp build/ink "$SEED"; fi
+          env -u CC INK_SEED="$SEED" ./build.sh
+          sh tests/run.sh
+          sh tests/proc.sh

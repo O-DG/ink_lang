@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Playground</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f5f1; --panel: #fff; --ink: #1c1b22; --muted: #6b6a75; --line: #dddbd3; --accent: #2b4c9b; --bad: #b3261e; --good: #1f7a3d; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15151a; --panel: #1e1e25; --ink: #e9e8ee; --muted: #9a99a6; --line: #34343f; --accent: #8fa8ff; --bad: #ff8a80; --good: #7fd69b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", "Malgun Gothic", sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 18px; margin: 0 8px 0 0; letter-spacing: .02em; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 16px 20px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  textarea, pre { font: 13.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; }
+  textarea { width: 100%; height: 68vh; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); tab-size: 2; white-space: pre; }
+  .panel { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin-bottom: 12px; overflow: hidden; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  pre { margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 2.6em; max-height: 42vh; overflow: auto; }
+  button, select { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #10121c; } }
+  label { font-size: 13px; color: var(--muted); display: inline-flex; gap: 5px; align-items: center; }
+  .err { color: var(--bad); } .ok { color: var(--good); }
+  #meta { font-size: 13px; color: var(--muted); padding: 8px 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ink Playground</h1>
+  <select id="examples" aria-label="예제 선택"></select>
+  <button class="primary" id="run">실행 (Ctrl+Enter)</button>
+  <label><input type="checkbox" id="cap-io" checked> io 허용</label>
+  <label><input type="checkbox" id="cap-time" checked> time 허용</label>
+  <span>컴파일러와 프로그램 모두 이 브라우저 안에서 실행됩니다 (서버 전송 없음).</span>
+</header>
+<main>
+  <section>
+    <textarea id="src" spellcheck="false" aria-label="Ink 소스 코드"></textarea>
+  </section>
+  <section>
+    <div class="panel"><h2>출력</h2><pre id="out"></pre></div>
+    <div class="panel"><h2>진단 (ink check --json 과 동일)</h2><pre id="diag"></pre></div>
+    <div class="panel"><h2>모듈 정보</h2><div id="meta"></div></div>
+  </section>
+</main>
+<script type="module">
+import { instantiate, requiredCapabilities, InkTrap } from './host.js';
+
+// The compiler is the Ink compiler itself (compiler/*.ink), compiled to
+// WebAssembly by itself. It sees only the in-memory files below.
+const compilerBytes = new Uint8Array(await (await fetch('./ink.wasm')).arrayBuffer());
+const enc = new TextEncoder();
+
+function memfs(files) {
+  return {
+    open(path, mode) {
+      if (mode === 'w') return { path, chunks: [] };
+      const data = files.get(path);
+      return data ? { data, pos: 0 } : 44;
+    },
+    read(h, buf) {
+      const n = Math.min(buf.length, h.data.length - h.pos);
+      buf.set(h.data.subarray(h.pos, h.pos + n));
+      h.pos += n;
+      return n;
+    },
+    write(h, bytes) { h.chunks.push(bytes); return bytes.length; },
+    close(h) {
+      if (!h.chunks) return;
+      const out = new Uint8Array(h.chunks.reduce((n, c) => n + c.length, 0));
+      let at = 0;
+      for (const c of h.chunks) { out.set(c, at); at += c.length; }
+      files.set(h.path, out);
+    },
+  };
+}
+
+function ink(args, files) {
+  const dec = new TextDecoder();
+  let stdout = '';
+  const inst = instantiate(compilerBytes, {
+    allow: ['io', 'fs', 'env'], args: ['ink', ...args], fs: memfs(files),
+    stdout: (b) => { stdout += dec.decode(b, { stream: true }); }, stderr: () => {},
+  });
+  inst.run();
+  return { status: inst.exitCode, stdout };
+}
+
+function compile(source) {
+  const files = new Map([['main.ink', enc.encode(source)]]);
+  const res = ink(['build', 'main.ink', '--target=wasm', '-o', 'out.wasm', '--json'], files);
+  if (res.status !== 0) {
+    try { return JSON.parse(res.stdout); } catch { return { ok: false, diagnostics: [{ message: res.stdout || 'compiler failed' }] }; }
+  }
+  return { ok: true, diagnostics: [], wasm: files.get('out.wasm') };
+}
+
+const VERSION = ink(['version'], new Map()).stdout.trim();
+
+const EXAMPLES = {
+  'Hello': `fn main() uses io {\n  print("Hello, Ink!")\n  print("안녕하세요, 잉크!")\n}\n`,
+  '오류 처리 (T! / try)': `fn parse_port(s: Str) -> Int! {\n  match parse_int(s) {\n    some(p) {\n      if p < 1 || p > 65535 { return err("port out of range: " + s) }\n      return ok(p)\n    }\n    none { return err("not a number: " + s) }\n  }\n}\n\nfn sum_ports(a: Str, b: Str) -> Int! {\n  let x = try parse_port(a)\n  let y = try parse_port(b)\n  return ok(x + y)\n}\n\nfn main() uses io {\n  for pair in [["80", "443"], ["80", "http"], ["99999", "1"]] {\n    match sum_ports(pair[0], pair[1]) {\n      ok(v) { print("ok: " + Str(v)) }\n      err(e) { print("error: " + e) }\n    }\n  }\n}\n`,
+  '열거형과 match': `enum Shape {\n  Circle(Float)\n  Rect(Float, Float)\n  Empty\n}\n\nfn area(s: Shape) -> Float {\n  match s {\n    Shape.Circle(r) { return 3.141592653589793 * r * r }\n    Shape.Rect(w, h) { return w * h }\n    Shape.Empty { return 0.0 }\n  }\n}\n\nfn main() uses io {\n  for s in [Shape.Circle(1.0), Shape.Rect(2.0, 3.5), Shape.Empty] {\n    print(Str(area(s)))\n  }\n}\n`,
+  '제네릭 · 클로저 · Map': `struct Pair<A, B> { first: A, second: B }
+
+fn map<T, U>(xs: [T], f: fn(T) -> U) -> [U] {
+  let out: [U] = []
+  for x in xs { push(out, f(x)) }
+  return out
+}
+
+fn adder(n: Int) -> fn(Int) -> Int {
+  return fn(x: Int) -> Int { return x + n }
+}
+
+fn main() uses io {
+  let add10 = adder(10)
+  let pairs = map([1, 2, 3], fn(x: Int) -> Pair<Int, Str> { return Pair(first: add10(x), second: "#" + Str(x)) })
+  for p in pairs { print(p.second + " -> " + Str(p.first)) }
+
+  let stock: Map<Int> = map_new()
+  for item in ["pear", "apple", "pear", "fig", "apple", "pear"] {
+    map_set(stock, item, (map_get(stock, item) ?? 0) + 1)
+  }
+  for k in map_keys(stock) { print(k + ": " + Str(map_get(stock, k) ?? 0)) }
+}
+`,
+  '정수 오버플로 트랩': `fn factorial(n: Int) -> Int {\n  if n <= 1 { return 1 }\n  return n * factorial(n - 1)\n}\n\nfn main() uses io {\n  for i in 18..25 {\n    print(Str(i) + "! = " + Str(factorial(i)))\n  }\n}\n`,
+  '이펙트 오류 (컴파일 실패)': `// helper 는 'uses io' 를 선언하지 않았으므로 print 를 호출할 수 없습니다.\nfn helper(x: Int) -> Int {\n  print("side effect!")\n  return x * 2\n}\n\nfn main() uses io {\n  print(Str(helper(21)))\n}\n`,
+  '소수 (성능)': `fn count_primes(n: Int) -> Int {\n  let composite = [false; n]\n  var count = 0\n  for i in 2..n {\n    if !composite[i] {\n      count += 1\n      var j = i * i\n      while j < n {\n        composite[j] = true\n        j += i\n      }\n    }\n  }\n  return count\n}\n\nfn main() uses io, time {\n  let t0 = clock_ns()\n  let c = count_primes(10000000)\n  print(Str(c) + " primes below 10,000,000")\n  print(Str((clock_ns() - t0) / 1000000) + " ms")\n}\n`,
+};
+
+const $ = (id) => document.getElementById(id);
+const sel = $('examples');
+for (const name of Object.keys(EXAMPLES)) sel.add(new Option(name, name));
+sel.onchange = () => { $('src').value = EXAMPLES[sel.value]; run(); };
+$('src').value = EXAMPLES.Hello;
+
+function run() {
+  const out = $('out'), diag = $('diag'), meta = $('meta');
+  out.textContent = ''; out.className = '';
+  const t0 = performance.now();
+  const res = compile($('src').value);
+  const compileMs = performance.now() - t0;
+  diag.textContent = JSON.stringify({ ok: res.ok, diagnostics: res.diagnostics ?? [] }, null, 2);
+  diag.className = res.ok ? 'ok' : 'err';
+  if (!res.ok) { meta.textContent = `Ink ${VERSION} · 컴파일 실패 (${compileMs.toFixed(1)} ms)`; return; }
+  const mod = new WebAssembly.Module(res.wasm);
+  const imports = WebAssembly.Module.imports(mod).map((im) => im.name);
+  meta.textContent = `Ink ${VERSION} (Ink로 작성된 컴파일러) · 컴파일 ${compileMs.toFixed(1)} ms · wasm ${res.wasm.length} bytes · 필요한 권한: [${requiredCapabilities(res.wasm).join(', ') || '없음'}] · imports: [${imports.join(', ') || '없음'}]`;
+  if (!WebAssembly.Module.exports(mod).some((e) => e.name === '_start')) { out.textContent = '(main 함수가 없습니다)'; return; }
+  const allow = ['io', 'time'].filter((c) => $('cap-' + c).checked);
+  const dec = new TextDecoder();
+  let text = '';
+  try {
+    const inst = instantiate(res.wasm, { allow, stdout: (b) => { text += dec.decode(b, { stream: true }); }, stderr: (b) => { text += dec.decode(b, { stream: true }); } });
+    const t1 = performance.now();
+    inst.run();
+    meta.textContent += ` · 실행 ${(performance.now() - t1).toFixed(1)} ms`;
+    out.textContent = text;
+  } catch (e) {
+    out.textContent = text + (e instanceof InkTrap ? `\n런타임 오류: ${e.message}` : `\n${e.message}`);
+    out.className = 'err';
+  }
+}
+$('run').onclick = run;
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+run();
+</script>
+</body>
+</html>

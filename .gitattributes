@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# these tests depend on their exact line endings
+tests/cases/crlf.ink -text
+tests/errors/lex_bare_cr.ink -text
+tests/fmt/*.in.ink -text

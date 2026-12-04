@@ -1,0 +1,37 @@
+name: Bug report
+description: The compiler, a back end, the runtime or a tool does something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems: do not file them here; see SECURITY.md.
+  - type: textarea
+    id: program
+    attributes:
+      label: Program
+      description: The smallest Ink program that shows the problem.
+      render: ink
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: ink run bug.ink   /   ink build bug.ink --target=wasm
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+      description: What you expected, and what happened (output, diagnostic, trap or crash).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform
+      placeholder: "ink 0.8.1, Windows 11 x86_64, zig cc 0.17.1"
+    validations:
+      required: true

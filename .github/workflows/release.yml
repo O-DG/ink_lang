@@ -1,0 +1,125 @@
+name: Release
+
+# Pushing a tag vX.Y.Z builds the archives and opens a draft release whose notes
+# are the "## X.Y.Z" section of CHANGELOG.md; a maintainer checks and publishes it.
+# Run by hand (workflow_dispatch), it builds and tests the archives only.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dist:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Version
+        id: version
+        run: |
+          v=$(./build/ink version)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "v$v" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match the compiler's version $v"
+            exit 1
+          fi
+          grep -q "^## $v " CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $v"; exit 1; }
+
+      - name: Language tests
+        run: sh tests/run.sh
+
+      - name: Archives
+        run: sh tools/dist.sh
+
+      - name: Test the Linux archive on its own
+        run: |
+          v=${{ steps.version.outputs.version }}
+          mkdir -p /tmp/try
+          tar -C /tmp/try -xzf "dist/ink-$v-x86_64-linux.tar.gz"
+          ink="/tmp/try/ink-$v-x86_64-linux/ink"
+          test "$("$ink" version)" = "$v"
+          cd "/tmp/try/ink-$v-x86_64-linux"
+          ./ink run examples/hello.ink
+          ./ink build examples/primes.ink --target=wasm -o /tmp/try/primes.wasm
+          ./ink spec > /dev/null
+
+      - name: Release notes
+        run: |
+          v=${{ steps.version.outputs.version }}
+          awk -v v="$v" '
+            $0 ~ "^## " v " " { on = 1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md > dist/NOTES.md
+          {
+            echo
+            echo "### Install"
+            echo
+            echo "Download the archive for your platform, check it with \`sha256sum -c --ignore-missing SHA256SUMS\`,"
+            echo "unpack it and put the directory on your PATH. On x86-64 Windows and Linux nothing else is needed:"
+            echo "\`ink run\`, \`ink test\` and \`ink build --exe\` write native code themselves. On ARM64, native"
+            echo "builds use a C compiler (\`cc\`, \`gcc\`, \`clang\` or \`zig cc\`)."
+          } >> dist/NOTES.md
+          cat dist/NOTES.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  test-windows:
+    needs: dist
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Test the Windows archive on its own (no C compiler)
+        run: |
+          v=${{ needs.dist.outputs.version }}
+          cd dist
+          sha256sum -c --ignore-missing SHA256SUMS
+          7z x -bso0 "ink-$v-x86_64-windows.zip"
+          cd "ink-$v-x86_64-windows"
+          test "$(./ink.exe version | tr -d '\r')" = "$v"
+          ./ink.exe run examples/hello.ink
+
+  publish:
+    needs: [dist, test-windows]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=${{ needs.dist.outputs.version }}
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Ink $v" --notes-file dist/NOTES.md \
+            dist/ink-"$v"-*.tar.gz dist/ink-"$v"-*.zip dist/SHA256SUMS

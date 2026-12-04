@@ -1,0 +1,28 @@
+echo: status 0 out [<plain>
+<two words>
+<quote"inside>
+<back\slash\>
+<>
+<a&b|c>d>
+<%PATH%>
+<$HOME>
+<한글>
+] err []
+stdin: status 0 out [HELLO
+WORLD
+] err []
+status: status 7 out [] err []
+stderr: status 1 out [to out
+] err [to err
+]
+big: status 0 bytes 300000
+cat: same true bytes 208890
+timeout: error: proc_run: 'CHILD': timed out (the program was stopped)
+missing: error: proc_run: 'CHILD-does-not-exist': cannot start the program (not found, or not an executable)
+empty name: error: proc_run: invalid argument
+zero byte: error: proc_run: the arguments are too long (32 KiB in total) or contain a zero byte
+no time: error: proc_run: invalid argument
+<shared output>
+exec: status 0
+env: [value 1]
+env2: not set

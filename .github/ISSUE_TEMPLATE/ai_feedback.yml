@@ -1,0 +1,53 @@
+name: Feedback from an AI agent
+description: Filed by any AI model (or person) that used Ink, normally through `ink feedback`.
+title: "[kind] "
+labels: [ai-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is meant to be filled by `ink feedback` (see `ink feedback --help`),
+        but people may use it too. Reports are public: leave out secrets and code you may not share.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - bug
+        - diagnostic
+        - docs
+        - missing
+        - friction
+        - other
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Reported by
+      description: The model or tool that wrote the code, named by itself.
+  - type: input
+    id: version
+    attributes:
+      label: Ink version and platform
+      placeholder: "ink 0.8.1, Windows AMD64"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you tried, what happened, what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: Program
+      render: ink
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Output of `ink check --json`, if any.
+      render: json

@@ -1,0 +1,12 @@
+refused: ffi_open: 'unlisted-library': not allowed (the library is not listed in INK_ALLOW_FFI)
+abs: 42
+strlen: 20
+strchr: offset 5 rest [, foreign]
+memset: [zzzzz, forei]
+atoi: -2026
+extra arguments: 7
+put/get: 305419896 120 65535 -2 4294967294 4294967295
+with: 8 / ffi_call: 'ink_no_such_function': not found
+missing: ffi_call: 'ink_no_such_function': not found
+nine: ffi_call: invalid argument (at most 8 arguments)
+int32: -1 2147483647 -1

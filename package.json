@@ -1,0 +1,22 @@
+{
+  "name": "ink-stage0",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Stage-0 JavaScript reference implementation of Ink, kept only to cross-check the self-hosted compiler. Not distributed; the Ink toolchain does not need Node.js.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ink": "bin/ink.js"
+  },
+  "scripts": {
+    "test": "node tests/run.js && node tests/docs.js && node tests/fuzz.js 300 && node tests/robust.js 1500",
+    "test:vscode": "node editors/vscode/test.js",
+    "fuzz": "node tests/fuzz.js 2000",
+    "bench": "node bench/run.js",
+    "playground": "node bin/ink.js playground",
+    "robust": "node tests/robust.js 20000"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

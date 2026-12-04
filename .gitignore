@@ -1,0 +1,7 @@
+node_modules/
+*.wasm
+!playground/ink.wasm
+build/
+dist/
+# programs written in Ink for trials; kept out of the language repository
+apps/

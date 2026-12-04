@@ -1,0 +1,28 @@
+name: Language or library proposal
+description: Propose a change to the language, the standard library or the tools.
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ink keeps one way to write each thing, no hidden control flow and effects in
+        signatures. Proposals that keep those properties are the easiest to accept.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today? Show the code you have to write now.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The syntax or function you propose, with an example.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and compatibility
+      description: Other designs you considered, and whether existing programs could change meaning.

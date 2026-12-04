@@ -1,0 +1,28 @@
+{
+  "name": "Ink",
+  "scopeName": "source.ink",
+  "patterns": [
+    { "name": "comment.line.double-slash.ink", "match": "//.*$" },
+    {
+      "name": "string.quoted.double.ink",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        { "name": "constant.character.escape.ink", "match": "\\\\(?:[ntr0\\\\\"']|x[0-9A-Fa-f]{2})" },
+        { "name": "invalid.illegal.escape.ink", "match": "\\\\." }
+      ]
+    },
+    { "name": "constant.character.ink", "match": "'(?:\\\\(?:[ntr0\\\\\"']|x[0-9A-Fa-f]{2})|[^'\\\\])'" },
+    { "name": "constant.numeric.ink", "match": "\\b(?:0x[0-9A-Fa-f_]+|0b[01_]+|[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9]+)?)\\b" },
+    { "name": "keyword.control.ink", "match": "\\b(?:if|else|while|for|in|return|break|continue|match|try)\\b" },
+    { "name": "keyword.other.ink", "match": "\\b(?:fn|let|var|struct|enum|const|import|pub|uses|as)\\b" },
+    { "name": "constant.language.ink", "match": "\\b(?:true|false|none)\\b" },
+    { "name": "support.function.ink", "match": "\\b(?:some|ok|err|len|push|pop|unwrap|panic|assert|exit|print|write|eprint)\\b(?=\\s*\\()" },
+    { "name": "storage.modifier.effect.ink", "match": "\\b(?:io|fs|time|env|rand)\\b(?=\\s*[,{])" },
+    { "name": "support.type.ink", "match": "\\b(?:Int|Float|Bool|Str|Map)\\b" },
+    { "name": "entity.name.type.ink", "match": "\\b[A-Z][A-Za-z0-9_]*\\b" },
+    { "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)", "captures": { "1": { "name": "keyword.other.ink" }, "2": { "name": "entity.name.function.ink" } } },
+    { "name": "entity.name.function.call.ink", "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*\\()" },
+    { "name": "keyword.operator.ink", "match": "\\?\\?|->|\\.\\.|[+\\-*/%]%?|==|!=|<=|>=|<<|>>|&&|\\|\\||[=<>!&|^?]" }
+  ]
+}
