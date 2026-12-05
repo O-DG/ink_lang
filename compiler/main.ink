@@ -26,7 +26,8 @@ fn usage() -> Str {
     + "  ink run <file.ink> [arguments]    compile and run in one step (unchanged programs start at once); on\n"
     + "                                    x86-64 Windows and Linux no C compiler is used (INK_BACKEND=c: through\n"
     + "                                    a C compiler: cc, gcc, clang or zig cc, or the one named by INK_CC)\n"
-    + "  ink test <file.ink>... [--json]   run every `fn test_...()` of each file, each in its own process;\n"
+    + "  ink test <file.ink>... [--json|--brief]   run every `fn test_...()` of each file, each in its own process\n"
+    + "                                    (--brief: only failures and the counts);\n"
     + "                                    --timeout=SECONDS per test (default 60); exit status 1 if one fails\n"
     + "  ink build <file.ink> --exe [-o app]   compile to a native executable (like ink run: no C compiler on x86-64)\n"
     + "  ink build <file.ink> [-o out.c]   compile to a self-contained C file\n"
@@ -476,10 +477,14 @@ fn first_line(s: Str) -> Str {
 fn test_command(a: [Str]) uses io, fs, env, proc {
   let files: [Str] = []
   var as_json = false
+  var brief = false
   var seconds = 60
   for k in 2..len(a) {
     if a[k] == "--json" {
       as_json = true
+    } else if a[k] == "--brief" {
+      // only what failed, and one line of counts: a model reads no line per passing test
+      brief = true
     } else if starts_with(a[k], "--timeout=") {
       seconds = parse_int(substr(a[k], 10, len(a[k]))) ?? 0
       if seconds < 1 || seconds > 3600 {
@@ -507,7 +512,7 @@ fn test_command(a: [Str]) uses io, fs, env, proc {
   if many && as_json { print("[") }
   for k in 0..len(files) {
     if many && !as_json { print("== " + files[k]) }
-    let counts = test_file(files[k], as_json, seconds)
+    let counts = test_file(files[k], as_json, seconds, brief)
     passed += counts[0]
     failed += counts[1]
     if counts[2] > 0 { broken += 1 }
@@ -539,7 +544,7 @@ fn test_broken(file: Str, as_json: Bool, status: Int, msg: Str, hint: Str) -> [I
   return [0, 0, status]
 }
 
-fn test_file(file: Str, as_json: Bool, seconds: Int) -> [Int] uses io, fs, env, proc {
+fn test_file(file: Str, as_json: Bool, seconds: Int, brief: Bool) -> [Int] uses io, fs, env, proc {
   var src = ""
   match read_file(file) {
     err(e) {
@@ -648,7 +653,7 @@ fn test_file(file: Str, as_json: Bool, seconds: Int) -> [Int] uses io, fs, env, 
       if good { ok_text = "true" }
       push(rows, "    { \"name\": " + json_str(name) + ", \"ok\": " + ok_text + ", \"status\": " + Str(status) + ", \"error\": " + json_str(problem) + ", \"path\": " + json_str(join(path, "; ")) + ", \"output\": " + json_str(out) + " }")
     } else if good {
-      print("ok    " + name)
+      if !brief { print("ok    " + name) }
     } else {
       print("FAIL  " + name + ": " + problem)
       for line in path { print("      " + line) }
@@ -660,6 +665,8 @@ fn test_file(file: Str, as_json: Bool, seconds: Int) -> [Int] uses io, fs, env, 
     var all = "true"
     if failed > 0 { all = "false" }
     print("{\n  \"ok\": " + all + ",\n  \"file\": " + json_str(file) + ",\n  \"passed\": " + Str(passed) + ",\n  \"failed\": " + Str(failed) + ",\n  \"tests\": [\n" + join(rows, ",\n") + "\n  ]\n}")
+  } else if brief {
+    print(file + ": " + Str(passed) + " passed, " + Str(failed) + " failed")
   } else {
     print("\n" + Str(passed) + " passed, " + Str(failed) + " failed")
   }

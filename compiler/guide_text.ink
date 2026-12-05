@@ -12,7 +12,7 @@ fn guide_text() -> Str {
     "```text",
     "ink run app.ink [args]        compile and run",
     "ink check app.ink --brief     one line per error: CODE@LINE:COL message; hint (apply the hint)",
-    "ink test a_test.ink b.ink --json  run every `fn test_...()` of each file given (not of the files they import)",
+    "ink test a_test.ink b.ink --brief  run every `fn test_...()` of each file given (not of the files they import); --brief prints only failures and the counts",
     "ink doc NAME                  signature of a built-in function; `ink doc` lists all",
     "ink explain E0400             what a diagnostic code means, with a wrong and a fixed example",
     "ink build app.ink --exe -o app   a native executable to run many times (ink run also reuses an unchanged build)",

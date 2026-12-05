@@ -1222,8 +1222,10 @@ revealed it appended to the message, e.g. `(in add<Bool>)`.
 `ink guide` prints a one-page version of this reference: its core, with
 `ink guide TOPIC` for one subject (`files`, `proc`, `net`, `dev`, `ffi`, `threads`,
 `json`, `dates`, `feedback`) and `ink guide all` for everything. `ink doc NAME` prints
-the signature of a built-in function, `ink test file.ink --json` runs the
-functions named `test_...` of a file and reports each result.
+the signature of a built-in function, `ink test file.ink` runs the
+functions named `test_...` of a file and reports each result: `--brief` only the
+failures and a line of counts per file (`a_test.ink: 40 passed, 0 failed`), `--json`
+every result.
 
 `ink feedback --kind=KIND --title=TEXT --body=TEXT [--file=F] [--agent=NAME]`
 prepares a report to the maintainers of Ink: the kind (`bug`, `diagnostic`,

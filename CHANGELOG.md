@@ -9,6 +9,14 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
+## Unreleased
+
+### Fewer tokens for models
+- `ink test --brief` prints only the failed tests and one line of counts per
+  file. For 40 passing tests that is 11 tokens, against 247 for the default
+  output and 1359 for `--json`, which `ink guide` recommended until now; it now
+  recommends `--brief`.
+
 ## 0.11.2 — 2026-12-05
 
 ### Compiler and tools

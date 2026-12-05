@@ -133,7 +133,7 @@ also works on other systems.
 
 ```sh
 ink run hello.ink                    # compile and run (unchanged programs start at once)
-ink test app_test.ink                # run every `fn test_...()`, each in its own process
+ink test app_test.ink --brief        # run every `fn test_...()`; only failures and the counts
 ink check app.ink --brief            # diagnostics for models: one line each, with the fix hint
 ink check app.ink --json             # the same for tools
 ink fmt app.ink                      # canonical layout
