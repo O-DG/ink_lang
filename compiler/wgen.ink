@@ -1649,7 +1649,8 @@ fn wexpr(w: WFn, e: Expr) {
         let elem = inner_of(base.ty)
         lget(w, w.fast_data[e.fx])
         fast_index(w, e.fx)
-        gc1(w, get_op(elem), array_idx(g, elem))
+        // the native back end: an access of its own without the array's checks (0xFB 120)
+        gc1(w, g.native ? 120 : get_op(elem), array_idx(g, elem))
       } else {
         let elem = inner_of(base.ty)
         let lt = list_idx(g, elem)
@@ -2399,10 +2400,10 @@ fn wassign(w: WFn, s: Stmt, op: Str, target: Expr, value: Expr, line: Int) {
           wcompound(w, bop, s.oty, fn() {
             lget(w, w.fast_data[fx])
             fast_index(w, fx)
-            gc1(w, get_op(elem), at)
+            gc1(w, g.native ? 120 : get_op(elem), at)
           }, value, line)
         }
-        gc1(w, 14, at)
+        gc1(w, g.native ? 121 : 14, at)
         return
       }
       let ta = wtmp(w, ref_type(lt))

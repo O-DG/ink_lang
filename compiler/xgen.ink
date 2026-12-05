@@ -399,7 +399,7 @@ fn skip_op(x: XGen, r: WReader, op: Int) {
     r_heaptype(r)
   } else if op == 251 {
     let sub = r_uleb(r)
-    if sub == 0 || sub == 1 || sub == 6 || sub == 7 || (sub >= 11 && sub <= 14) || sub == 16 {
+    if sub == 0 || sub == 1 || sub == 6 || sub == 7 || (sub >= 11 && sub <= 14) || sub == 16 || sub == 120 || sub == 121 {
       let _ = r_uleb(r)
     } else if (sub >= 2 && sub <= 5) || (sub >= 8 && sub <= 10) || (sub >= 17 && sub <= 19) {
       let _ = r_uleb(r)
@@ -1723,9 +1723,14 @@ fn xgen_simple(x: XGen, f: XFn, r: WReader, op: Int) -> Bool {
     vs_push(f, VE(kind: VK_REG, r: RAX, v: 0))
   } else if op == 189 || op == 191 {
     // reinterpretations: nothing to do
-  } else if op == 251 && r.b[r.p] < 128 && (r.b[r.p] == 2 || r.b[r.p] == 5 || r.b[r.p] == 11 || r.b[r.p] == 13 || r.b[r.p] == 14 || r.b[r.p] == 15) {
-    // field and element access: nothing is allocated, so the values can stay in registers
-    let sub = r_uleb(r)
+  } else if op == 251 && r.b[r.p] < 128 && (r.b[r.p] == 2 || r.b[r.p] == 5 || r.b[r.p] == 11 || r.b[r.p] == 13 || r.b[r.p] == 14 || r.b[r.p] == 15 || r.b[r.p] == 120 || r.b[r.p] == 121) {
+    // field and element access: nothing is allocated, so the values can stay in registers.
+    // 120 / 121: array.get / array.set whose index the loop versioning proved in range
+    // (wgen.ink), so without the null and bounds checks
+    var sub = r_uleb(r)
+    let unchecked = sub == 120 || sub == 121
+    if sub == 120 { sub = 11 }
+    if sub == 121 { sub = 14 }
     if sub == 15 {
       pop_to(x, f, RAX)
       spill_reg(x, f, RAX)
@@ -1776,10 +1781,12 @@ fn xgen_simple(x: XGen, f: XFn, r: WReader, op: Int) -> Bool {
       pop_to(x, f, RCX)
       pop_to(x, f, RAX)
       spill_reg(x, f, RAX)
-      null_check(x, RAX)
       mov32(a, RCX, RCX)
-      alu_rm(a, ALU_CMP, RCX, RAX, 8)
-      trap_if(x, CC_AE, XT_BOUNDS)
+      if !unchecked {
+        null_check(x, RAX)
+        alu_rm(a, ALU_CMP, RCX, RAX, 8)
+        trap_if(x, CC_AE, XT_BOUNDS)
+      }
       shift_i(a, 4, RCX, 3, true)
       alu_rr(a, ALU_ADD, RAX, RCX)
       movsd_store(a, RAX, 16, 1)
@@ -1790,10 +1797,12 @@ fn xgen_simple(x: XGen, f: XFn, r: WReader, op: Int) -> Bool {
       pop_to(x, f, RCX)
       pop_to(x, f, RAX)
       spill_reg(x, f, RAX)
-      null_check(x, RAX)
       mov32(a, RCX, RCX)
-      alu_rm(a, ALU_CMP, RCX, RAX, 8)
-      trap_if(x, CC_AE, XT_BOUNDS)
+      if !unchecked {
+        null_check(x, RAX)
+        alu_rm(a, ALU_CMP, RCX, RAX, 8)
+        trap_if(x, CC_AE, XT_BOUNDS)
+      }
       if es == 1 {
         alu_rr(a, ALU_ADD, RAX, RCX)
         store8(a, RAX, 16, RDX)
@@ -1812,10 +1821,12 @@ fn xgen_simple(x: XGen, f: XFn, r: WReader, op: Int) -> Bool {
     pop_to(x, f, RCX)
     pop_to(x, f, RAX)
     spill_reg(x, f, RAX)
-    null_check(x, RAX)
     mov32(a, RCX, RCX)
-    alu_rm(a, ALU_CMP, RCX, RAX, 8)
-    trap_if(x, CC_AE, XT_BOUNDS)
+    if !unchecked {
+      null_check(x, RAX)
+      alu_rm(a, ALU_CMP, RCX, RAX, 8)
+      trap_if(x, CC_AE, XT_BOUNDS)
+    }
     if es == 1 {
       alu_rr(a, ALU_ADD, RAX, RCX)
       load8(a, RAX, RAX, 16)

@@ -18,7 +18,7 @@ import "lsp.ink"
 import "feedback.ink"
 import "xgen.ink"
 
-const VERSION: Str = "0.11.1"
+const VERSION: Str = "0.11.2"
 
 fn usage() -> Str {
   return "ink " + VERSION + " - the Ink compiler (self-hosted)\n\n"

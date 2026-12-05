@@ -9,13 +9,17 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
-## Unreleased
+## 0.11.2 — 2026-12-05
 
 ### Compiler and tools
 - C functions of shared libraries (`uses ffi`) on ARM64 too: Linux programs
   are linked dynamically by `/lib/ld-linux-aarch64.so.1` (R_AARCH64_GLOB_DAT),
   and calls use the AArch64 C convention on the system's stack, which a new
   thread now keeps 64 KiB apart from ours.
+- Native code: inside the unchecked version of a versioned loop, element
+  accesses also skip the array's own null and bounds checks (the range test
+  before the loop proved them): matmul 56 → 47 ms. Checked by
+  `tests/loopfuzz2.mjs` (300 more random programs, 0 mismatches).
 
 ## 0.11.1 — 2026-12-05
 

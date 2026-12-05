@@ -3156,7 +3156,7 @@ static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; u
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[78]; } S41 = { 0, 0, 78, 2, 1, 0, { 112,114,111,99,95,101,120,101,99,58,32,116,104,101,32,97,114,103,117,109,101,110,116,115,32,97,114,101,32,116,111,111,32,108,111,110,103,32,40,51,50,32,75,105,66,32,105,110,32,116,111,116,97,108,41,32,111,114,32,99,111,110,116,97,105,110,32,97,32,122,101,114,111,32,98,121,116,101 } };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[12]; } S42 = { 0, 0, 12, 2, 1, 0, { 112,114,111,99,95,101,120,101,99,58,32,39 } };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[4]; } S43 = { 0, 0, 4, 2, 1, 0, { 105,110,107,32 } };
-static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[6]; } S44 = { 0, 0, 6, 2, 1, 0, { 48,46,49,49,46,49 } };
+static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[6]; } S44 = { 0, 0, 6, 2, 1, 0, { 48,46,49,49,46,50 } };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[35]; } S45 = { 0, 0, 35, 2, 1, 0, { 32,45,32,116,104,101,32,73,110,107,32,99,111,109,112,105,108,101,114,32,40,115,101,108,102,45,104,111,115,116,101,100,41,10,10 } };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[7]; } S46 = { 0, 0, 7, 2, 1, 0, { 85,115,97,103,101,58,10 } };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[103]; } S47 = { 0, 0, 103, 2, 1, 0, { 32,32,105,110,107,32,114,117,110,32,60,102,105,108,101,46,105,110,107,62,32,91,97,114,103,117,109,101,110,116,115,93,32,32,32,32,99,111,109,112,105,108,101,32,97,110,100,32,114,117,110,32,105,110,32,111,110,101,32,115,116,101,112,32,40,117,110,99,104,97,110,103,101,100,32,112,114,111,103,114,97,109,115,32,115,116,97,114,116,32,97,116,32,111,110,99,101,41,59,32,111,110,10 } };
@@ -3843,7 +3843,7 @@ static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; u
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[19]; } S714 = { 0, 0, 19, 2, 1, 0, { 119,103,101,110,58,32,117,110,107,110,111,119,110,32,99,97,108,108,32 } };
 static const uint8_t M12[] = { 0,1,0 };
 static const uint8_t M13[] = { 0,1,0,0,0 };
-static const uint8_t M14[] = { 0,1,0,1,0 };
+static const uint8_t M14[] = { 0,1,0,1,1,0 };
 static const uint8_t M15[] = { 0,1,0,0,0,0,0,0 };
 static struct { Obj* next; const uint8_t* map; uint32_t n; uint8_t kind, mark; uint16_t pad; uint8_t b[31]; } S715 = { 0, 0, 31, 2, 1, 0, { 119,103,101,110,58,32,105,110,118,97,108,105,100,32,97,115,115,105,103,110,109,101,110,116,32,116,97,114,103,101,116 } };
 static const uint8_t M16[] = { 1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1 };
@@ -30799,15 +30799,15 @@ static void f_wexpr_246(Obj* p0, Obj* p1) {
   int64_t t42 = 0;
   int64_t t43 = 0;
   int64_t t44 = 0;
-  int64_t t45 = 0;
+  int32_t t45 = 0;
   int64_t t46 = 0;
   int64_t t47 = 0;
   int64_t t48 = 0;
   int64_t t49 = 0;
-  int32_t t50 = 0;
-  int32_t t51 = 0;
-  int64_t t52 = 0;
-  int64_t t53 = 0;
+  int64_t t50 = 0;
+  int64_t t51 = 0;
+  int32_t t52 = 0;
+  int32_t t53 = 0;
   int64_t t54 = 0;
   int64_t t55 = 0;
   int64_t t56 = 0;
@@ -30824,14 +30824,16 @@ static void f_wexpr_246(Obj* p0, Obj* p1) {
   int64_t t67 = 0;
   int64_t t68 = 0;
   int64_t t69 = 0;
-  int32_t t70 = 0;
+  int64_t t70 = 0;
   int64_t t71 = 0;
   int32_t t72 = 0;
   int64_t t73 = 0;
-  int64_t t74 = 0;
+  int32_t t74 = 0;
   int64_t t75 = 0;
   int64_t t76 = 0;
   int64_t t77 = 0;
+  int64_t t78 = 0;
+  int64_t t79 = 0;
   r[0] = p0;
   r[1] = p1;
     r[32] = r[0]->s[0].p;
@@ -31054,144 +31056,150 @@ static void f_wexpr_246(Obj* p0, Obj* p1) {
           INK_CALLV(3147378, f_lget_219(r[0], t43));
           t44 = r[1]->s[15].i;
           INK_CALLV(3147379, f_fast_index_259(r[0], t44));
-          t45 = INK_CALL(3147380, f_get_op_183(r[14]));
-          t46 = INK_CALL(3147380, f_array_idx_186(r[2], r[14]));
-          INK_CALLV(3147380, f_gc1_226(r[0], t45, t46));
+          t45 = (int32_t)r[2]->s[18].i;
+          if (t45) {
+            t46 = INT64_C(120);
+          } else {
+            t47 = INK_CALL(3147381, f_get_op_183(r[14]));
+            t46 = t47;
+          }
+          t48 = INK_CALL(3147381, f_array_idx_186(r[2], r[14]));
+          INK_CALLV(3147381, f_gc1_226(r[0], t46, t48));
         } else {
           r[34] = r[12]->s[2].p;
-          r[35] = INK_CALL(3147382, f_inner_of_143(r[34]));
+          r[35] = INK_CALL(3147383, f_inner_of_143(r[34]));
           r[15] = r[35];
-          t47 = INK_CALL(3147383, f_list_idx_188(r[2], r[15]));
-          l25 = t47;
-          t48 = INK_CALL(3147384, f_array_idx_186(r[2], r[15]));
-          l26 = t48;
-          t49 = INK_CALL(3147387, f_local_of_257(r[0], r[12]));
-          l27 = t49;
-          t50 = (l27 < INT64_C(0));
-          if (!t50) {
-            t51 = INK_CALL(3147388, f_no_effects_260(r[13]));
-            t50 = (!t51);
+          t49 = INK_CALL(3147384, f_list_idx_188(r[2], r[15]));
+          l25 = t49;
+          t50 = INK_CALL(3147385, f_array_idx_186(r[2], r[15]));
+          l26 = t50;
+          t51 = INK_CALL(3147388, f_local_of_257(r[0], r[12]));
+          l27 = t51;
+          t52 = (l27 < INT64_C(0));
+          if (!t52) {
+            t53 = INK_CALL(3147389, f_no_effects_260(r[13]));
+            t52 = (!t53);
           }
-          if (t50) {
-            r[34] = INK_CALL(3147389, f_ref_type_177(l25));
-            t52 = INK_CALL(3147389, f_wtmp_231(r[0], r[34]));
-            l27 = t52;
-            INK_CALLV(3147390, f_wexpr_246(r[0], r[12]));
-            INK_CALLV(3147391, f_lset_220(r[0], l27));
+          if (t52) {
+            r[34] = INK_CALL(3147390, f_ref_type_177(l25));
+            t54 = INK_CALL(3147390, f_wtmp_231(r[0], r[34]));
+            l27 = t54;
+            INK_CALLV(3147391, f_wexpr_246(r[0], r[12]));
+            INK_CALLV(3147392, f_lset_220(r[0], l27));
           }
-          INK_CALLV(3147393, f_wexpr_246(r[0], r[13]));
-          INK_CALLV(3147394, f_lset_220(r[0], l21));
-          INK_CALLV(3147395, f_bounds_check_261(r[0], l21, l27, l25, (-INT64_C(1)), l3));
-          INK_CALLV(3147396, f_lget_219(r[0], l27));
-          INK_CALLV(3147397, f_gc2_227(r[0], INT64_C(2), l25, INT64_C(0)));
-          INK_CALLV(3147398, f_lget_219(r[0], l21));
-          INK_CALLV(3147399, f_op1_215(r[0], INT64_C(167)));
-          t53 = INK_CALL(3147400, f_get_op_183(r[15]));
-          INK_CALLV(3147400, f_gc1_226(r[0], t53, l26));
+          INK_CALLV(3147394, f_wexpr_246(r[0], r[13]));
+          INK_CALLV(3147395, f_lset_220(r[0], l21));
+          INK_CALLV(3147396, f_bounds_check_261(r[0], l21, l27, l25, (-INT64_C(1)), l3));
+          INK_CALLV(3147397, f_lget_219(r[0], l27));
+          INK_CALLV(3147398, f_gc2_227(r[0], INT64_C(2), l25, INT64_C(0)));
+          INK_CALLV(3147399, f_lget_219(r[0], l21));
+          INK_CALLV(3147400, f_op1_215(r[0], INT64_C(167)));
+          t55 = INK_CALL(3147401, f_get_op_183(r[15]));
+          INK_CALLV(3147401, f_gc1_226(r[0], t55, l26));
         }
       }
     } else if (r[32]->s[0].i == 12) {
       r[16] = r[32]->s[1].p;
       r[33] = r[1]->s[2].p;
-      r[34] = INK_CALL(3147404, f_inner_of_143(r[33]));
+      r[34] = INK_CALL(3147405, f_inner_of_143(r[33]));
       r[17] = r[34];
-      t54 = r[16]->s[1].i;
-      if ((t54 > INT64_C(10000))) {
-        t55 = INK_CALL(3147407, f_array_idx_186(r[2], r[17]));
-        l30 = t55;
-        r[33] = INK_CALL(3147408, f_ref_type_177(l30));
-        t56 = INK_CALL(3147408, f_wtmp_231(r[0], r[33]));
-        l31 = t56;
-        t57 = r[16]->s[1].i;
-        INK_CALLV(3147409, f_i32c_222(r[0], t57));
-        INK_CALLV(3147410, f_gc1_226(r[0], INT64_C(7), l30));
-        INK_CALLV(3147411, f_lset_220(r[0], l31));
-        l32 = INT64_C(0);
+      t56 = r[16]->s[1].i;
+      if ((t56 > INT64_C(10000))) {
+        t57 = INK_CALL(3147408, f_array_idx_186(r[2], r[17]));
+        l30 = t57;
+        r[33] = INK_CALL(3147409, f_ref_type_177(l30));
+        t58 = INK_CALL(3147409, f_wtmp_231(r[0], r[33]));
+        l31 = t58;
         t59 = r[16]->s[1].i;
-        t58 = t59;
-        for (; l32 < t58; l32++) {
-          INK_CALLV(3147413, f_lget_219(r[0], l31));
-          INK_CALLV(3147414, f_i32c_222(r[0], l32));
-          INK_BOUNDS(r[16], l32, 3147415);
+        INK_CALLV(3147410, f_i32c_222(r[0], t59));
+        INK_CALLV(3147411, f_gc1_226(r[0], INT64_C(7), l30));
+        INK_CALLV(3147412, f_lset_220(r[0], l31));
+        l32 = INT64_C(0);
+        t61 = r[16]->s[1].i;
+        t60 = t61;
+        for (; l32 < t60; l32++) {
+          INK_CALLV(3147414, f_lget_219(r[0], l31));
+          INK_CALLV(3147415, f_i32c_222(r[0], l32));
+          INK_BOUNDS(r[16], l32, 3147416);
           r[33] = r[16]->s[0].p->s[l32].p;
-          INK_CALLV(3147415, f_wexpr_246(r[0], r[33]));
-          INK_CALLV(3147416, f_gc1_226(r[0], INT64_C(14), l30));
+          INK_CALLV(3147416, f_wexpr_246(r[0], r[33]));
+          INK_CALLV(3147417, f_gc1_226(r[0], INT64_C(14), l30));
         }
-        INK_CALLV(3147418, f_lget_219(r[0], l31));
-        t60 = r[16]->s[1].i;
-        INK_CALLV(3147419, f_i32c_222(r[0], t60));
-        t61 = INK_CALL(3147420, f_list_idx_188(r[2], r[17]));
-        INK_CALLV(3147420, f_gc1_226(r[0], INT64_C(0), t61));
+        INK_CALLV(3147419, f_lget_219(r[0], l31));
+        t62 = r[16]->s[1].i;
+        INK_CALLV(3147420, f_i32c_222(r[0], t62));
+        t63 = INK_CALL(3147421, f_list_idx_188(r[2], r[17]));
+        INK_CALLV(3147421, f_gc1_226(r[0], INT64_C(0), t63));
         { INK_LEAVE(); return; }
       }
       r[33] = r[16];
-      for (t62 = 0; t62 < r[33]->s[1].i; t62++) {
-        r[18] = r[33]->s[0].p->s[t62].p;
-        INK_CALLV(3147423, f_wexpr_246(r[0], r[18]));
+      for (t64 = 0; t64 < r[33]->s[1].i; t64++) {
+        r[18] = r[33]->s[0].p->s[t64].p;
+        INK_CALLV(3147424, f_wexpr_246(r[0], r[18]));
       }
-      t63 = INK_CALL(3147424, f_array_idx_186(r[2], r[17]));
-      t64 = r[16]->s[1].i;
-      INK_CALLV(3147424, f_gc2_227(r[0], INT64_C(8), t63, t64));
-      t65 = r[16]->s[1].i;
-      INK_CALLV(3147425, f_i32c_222(r[0], t65));
-      t66 = INK_CALL(3147426, f_list_idx_188(r[2], r[17]));
-      INK_CALLV(3147426, f_gc1_226(r[0], INT64_C(0), t66));
+      t65 = INK_CALL(3147425, f_array_idx_186(r[2], r[17]));
+      t66 = r[16]->s[1].i;
+      INK_CALLV(3147425, f_gc2_227(r[0], INT64_C(8), t65, t66));
+      t67 = r[16]->s[1].i;
+      INK_CALLV(3147426, f_i32c_222(r[0], t67));
+      t68 = INK_CALL(3147427, f_list_idx_188(r[2], r[17]));
+      INK_CALLV(3147427, f_gc1_226(r[0], INT64_C(0), t68));
     } else if (r[32]->s[0].i == 13) {
       r[19] = r[32]->s[1].p;
       r[20] = r[32]->s[2].p;
       r[33] = r[1]->s[2].p;
-      r[34] = INK_CALL(3147429, f_inner_of_143(r[33]));
+      r[34] = INK_CALL(3147430, f_inner_of_143(r[33]));
       r[21] = r[34];
       r[33] = ink_list(1, 0);
       r[33]->s[0].p->s[0].i = INT64_C(126);
       r[33]->s[1].i = 1;
-      t67 = INK_CALL(3147430, f_wtmp_231(r[0], r[33]));
-      l37 = t67;
-      INK_CALLV(3147431, f_wexpr_246(r[0], r[19]));
-      INK_CALLV(3147432, f_wexpr_246(r[0], r[20]));
-      INK_CALLV(3147433, f_ltee_221(r[0], l37));
-      INK_CALLV(3147434, f_i64c_223(r[0], INT64_C(2147483632)));
-      INK_CALLV(3147435, f_op1_215(r[0], INT64_C(86)));
-      INK_CALLV(3147436, f_if_trap_229(r[0], INT64_C(8), l3));
-      INK_CALLV(3147437, f_lget_219(r[0], l37));
-      INK_CALLV(3147438, f_op1_215(r[0], INT64_C(167)));
-      t68 = INK_CALL(3147439, f_array_idx_186(r[2], r[21]));
-      INK_CALLV(3147439, f_gc1_226(r[0], INT64_C(6), t68));
-      INK_CALLV(3147440, f_lget_219(r[0], l37));
-      INK_CALLV(3147441, f_op1_215(r[0], INT64_C(167)));
-      t69 = INK_CALL(3147442, f_list_idx_188(r[2], r[21]));
-      INK_CALLV(3147442, f_gc1_226(r[0], INT64_C(0), t69));
+      t69 = INK_CALL(3147431, f_wtmp_231(r[0], r[33]));
+      l37 = t69;
+      INK_CALLV(3147432, f_wexpr_246(r[0], r[19]));
+      INK_CALLV(3147433, f_wexpr_246(r[0], r[20]));
+      INK_CALLV(3147434, f_ltee_221(r[0], l37));
+      INK_CALLV(3147435, f_i64c_223(r[0], INT64_C(2147483632)));
+      INK_CALLV(3147436, f_op1_215(r[0], INT64_C(86)));
+      INK_CALLV(3147437, f_if_trap_229(r[0], INT64_C(8), l3));
+      INK_CALLV(3147438, f_lget_219(r[0], l37));
+      INK_CALLV(3147439, f_op1_215(r[0], INT64_C(167)));
+      t70 = INK_CALL(3147440, f_array_idx_186(r[2], r[21]));
+      INK_CALLV(3147440, f_gc1_226(r[0], INT64_C(6), t70));
+      INK_CALLV(3147441, f_lget_219(r[0], l37));
+      INK_CALLV(3147442, f_op1_215(r[0], INT64_C(167)));
+      t71 = INK_CALL(3147443, f_list_idx_188(r[2], r[21]));
+      INK_CALLV(3147443, f_gc1_226(r[0], INT64_C(0), t71));
     } else if (r[32]->s[0].i == 7) {
       r[22] = r[32]->s[1].p;
       r[23] = r[32]->s[2].p;
-      t70 = f___str_eq_1(r[22], ((Obj*)&S419));
-      if (t70) {
-        INK_CALLV(3147446, f_wexpr_246(r[0], r[23]));
-        INK_CALLV(3147447, f_op1_215(r[0], INT64_C(69)));
+      t72 = f___str_eq_1(r[22], ((Obj*)&S419));
+      if (t72) {
+        INK_CALLV(3147447, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147448, f_op1_215(r[0], INT64_C(69)));
       } else {
         r[33] = r[1]->s[2].p;
-        t71 = INK_CALL(3147448, f_tk_78(r[33]));
-        if ((t71 == INT64_C(2))) {
-          INK_CALLV(3147449, f_wexpr_246(r[0], r[23]));
-          INK_CALLV(3147450, f_op1_215(r[0], INT64_C(154)));
+        t73 = INK_CALL(3147449, f_tk_78(r[33]));
+        if ((t73 == INT64_C(2))) {
+          INK_CALLV(3147450, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147451, f_op1_215(r[0], INT64_C(154)));
         } else {
-          t72 = INK_CALL(3147451, f_rng_239(r[0], r[1]));
-          if (t72) {
-            INK_CALLV(3147452, f_i64c_223(r[0], INT64_C(0)));
-            INK_CALLV(3147453, f_wexpr_246(r[0], r[23]));
-            INK_CALLV(3147454, f_op1_215(r[0], INT64_C(125)));
+          t74 = INK_CALL(3147452, f_rng_239(r[0], r[1]));
+          if (t74) {
+            INK_CALLV(3147453, f_i64c_223(r[0], INT64_C(0)));
+            INK_CALLV(3147454, f_wexpr_246(r[0], r[23]));
+            INK_CALLV(3147455, f_op1_215(r[0], INT64_C(125)));
           } else {
-            INK_CALLV(3147456, f_xyz_232(r[0]));
-            INK_CALLV(3147457, f_wexpr_246(r[0], r[23]));
-            t73 = r[0]->s[12].i;
-            INK_CALLV(3147458, f_ltee_221(r[0], t73));
-            INK_CALLV(3147459, f_i64c_223(r[0], INT64_MIN));
-            INK_CALLV(3147460, f_op1_215(r[0], INT64_C(81)));
-            INK_CALLV(3147461, f_if_trap_229(r[0], INT64_C(1), l3));
-            INK_CALLV(3147462, f_i64c_223(r[0], INT64_C(0)));
-            t74 = r[0]->s[12].i;
-            INK_CALLV(3147463, f_lget_219(r[0], t74));
-            INK_CALLV(3147464, f_op1_215(r[0], INT64_C(125)));
+            INK_CALLV(3147457, f_xyz_232(r[0]));
+            INK_CALLV(3147458, f_wexpr_246(r[0], r[23]));
+            t75 = r[0]->s[12].i;
+            INK_CALLV(3147459, f_ltee_221(r[0], t75));
+            INK_CALLV(3147460, f_i64c_223(r[0], INT64_MIN));
+            INK_CALLV(3147461, f_op1_215(r[0], INT64_C(81)));
+            INK_CALLV(3147462, f_if_trap_229(r[0], INT64_C(1), l3));
+            INK_CALLV(3147463, f_i64c_223(r[0], INT64_C(0)));
+            t76 = r[0]->s[12].i;
+            INK_CALLV(3147464, f_lget_219(r[0], t76));
+            INK_CALLV(3147465, f_op1_215(r[0], INT64_C(125)));
           }
         }
       }
@@ -31199,46 +31207,46 @@ static void f_wexpr_246(Obj* p0, Obj* p1) {
       r[24] = r[32]->s[1].p;
       r[25] = r[32]->s[2].p;
       r[26] = r[32]->s[3].p;
-      INK_CALLV(3147467, f_wbinary_264(r[0], r[1], r[24], r[25], r[26], l3));
+      INK_CALLV(3147468, f_wbinary_264(r[0], r[1], r[24], r[25], r[26], l3));
     } else if (r[32]->s[0].i == 9) {
       r[27] = r[32]->s[1].p;
       r[28] = r[32]->s[2].p;
-      INK_CALLV(3147468, f_wcall_265(r[0], r[1], r[27], r[28], l3));
+      INK_CALLV(3147469, f_wcall_265(r[0], r[1], r[27], r[28], l3));
     } else if (r[32]->s[0].i == 14) {
       r[29] = r[32]->s[1].p;
       r[33] = r[29]->s[2].p;
-      r[34] = INK_CALL(3147470, f_inner_of_143(r[33]));
+      r[34] = INK_CALL(3147471, f_inner_of_143(r[33]));
       r[30] = r[34];
       r[33] = r[0]->s[1].p;
       r[34] = r[33]->s[6].p;
-      r[35] = INK_CALL(3147471, f_inner_of_143(r[34]));
+      r[35] = INK_CALL(3147472, f_inner_of_143(r[34]));
       r[31] = r[35];
-      t75 = INK_CALL(3147472, f_res_idx_193(r[2], r[30]));
-      l48 = t75;
-      t76 = INK_CALL(3147473, f_res_idx_193(r[2], r[31]));
-      l49 = t76;
+      t77 = INK_CALL(3147473, f_res_idx_193(r[2], r[30]));
+      l48 = t77;
+      t78 = INK_CALL(3147474, f_res_idx_193(r[2], r[31]));
+      l49 = t78;
       r[33] = r[29]->s[2].p;
-      r[34] = INK_CALL(3147474, f_vt_181(r[2], r[33]));
-      t77 = INK_CALL(3147474, f_wtmp_231(r[0], r[34]));
-      l50 = t77;
-      INK_CALLV(3147475, f_wexpr_246(r[0], r[29]));
-      INK_CALLV(3147476, f_ltee_221(r[0], l50));
-      INK_CALLV(3147477, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(0)));
-      INK_CALLV(3147478, f_op2_216(r[0], INT64_C(209), INT64_C(69)));
-      INK_CALLV(3147479, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
+      r[34] = INK_CALL(3147475, f_vt_181(r[2], r[33]));
+      t79 = INK_CALL(3147475, f_wtmp_231(r[0], r[34]));
+      l50 = t79;
+      INK_CALLV(3147476, f_wexpr_246(r[0], r[29]));
+      INK_CALLV(3147477, f_ltee_221(r[0], l50));
+      INK_CALLV(3147478, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(0)));
+      INK_CALLV(3147479, f_op2_216(r[0], INT64_C(209), INT64_C(69)));
+      INK_CALLV(3147480, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
       if ((l48 == l49)) {
-        INK_CALLV(3147481, f_lget_219(r[0], l50));
+        INK_CALLV(3147482, f_lget_219(r[0], l50));
       } else {
-        INK_CALLV(3147483, f_lget_219(r[0], l50));
-        INK_CALLV(3147484, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(0)));
-        r[33] = INK_CALL(3147485, f_vt_181(r[2], r[31]));
-        INK_CALLV(3147485, f_default_value_234(r[0], r[33]));
-        INK_CALLV(3147486, f_gc1_226(r[0], INT64_C(0), l49));
+        INK_CALLV(3147484, f_lget_219(r[0], l50));
+        INK_CALLV(3147485, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(0)));
+        r[33] = INK_CALL(3147486, f_vt_181(r[2], r[31]));
+        INK_CALLV(3147486, f_default_value_234(r[0], r[33]));
+        INK_CALLV(3147487, f_gc1_226(r[0], INT64_C(0), l49));
       }
-      INK_CALLV(3147488, f_op1_215(r[0], INT64_C(15)));
-      INK_CALLV(3147489, f_op1_215(r[0], INT64_C(11)));
-      INK_CALLV(3147490, f_lget_219(r[0], l50));
-      INK_CALLV(3147491, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(1)));
+      INK_CALLV(3147489, f_op1_215(r[0], INT64_C(15)));
+      INK_CALLV(3147490, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147491, f_lget_219(r[0], l50));
+      INK_CALLV(3147492, f_gc2_227(r[0], INT64_C(2), l48, INT64_C(1)));
     }
   INK_LEAVE();
 #undef INK_LEAVE
@@ -31251,7 +31259,7 @@ static void lam_2(Obj* self) {
   INK_ENTER();
   r[0] = self->s[1].p;
   r[1] = self->s[2].p;
-    INK_CALLV(3147593, f_wexpr_246(r[0], r[1]));
+    INK_CALLV(3147594, f_wexpr_246(r[0], r[1]));
   INK_LEAVE();
 #undef INK_LEAVE
 }
@@ -31315,22 +31323,22 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
     r[5] = r[10];
     t0 = f___str_eq_1(r[2], ((Obj*)&S436));
     if (t0) {
-      INK_CALLV(3147499, f_wexpr_246(r[0], r[3]));
-      INK_CALLV(3147500, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
-      INK_CALLV(3147501, f_wexpr_246(r[0], r[4]));
-      INK_CALLV(3147502, f_op1_215(r[0], INT64_C(5)));
-      INK_CALLV(3147503, f_i32c_222(r[0], INT64_C(0)));
-      INK_CALLV(3147504, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147500, f_wexpr_246(r[0], r[3]));
+      INK_CALLV(3147501, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
+      INK_CALLV(3147502, f_wexpr_246(r[0], r[4]));
+      INK_CALLV(3147503, f_op1_215(r[0], INT64_C(5)));
+      INK_CALLV(3147504, f_i32c_222(r[0], INT64_C(0)));
+      INK_CALLV(3147505, f_op1_215(r[0], INT64_C(11)));
       { INK_LEAVE(); return; }
     }
     t1 = f___str_eq_1(r[2], ((Obj*)&S437));
     if (t1) {
-      INK_CALLV(3147508, f_wexpr_246(r[0], r[3]));
-      INK_CALLV(3147509, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
-      INK_CALLV(3147510, f_i32c_222(r[0], INT64_C(1)));
-      INK_CALLV(3147511, f_op1_215(r[0], INT64_C(5)));
-      INK_CALLV(3147512, f_wexpr_246(r[0], r[4]));
-      INK_CALLV(3147513, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147509, f_wexpr_246(r[0], r[3]));
+      INK_CALLV(3147510, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
+      INK_CALLV(3147511, f_i32c_222(r[0], INT64_C(1)));
+      INK_CALLV(3147512, f_op1_215(r[0], INT64_C(5)));
+      INK_CALLV(3147513, f_wexpr_246(r[0], r[4]));
+      INK_CALLV(3147514, f_op1_215(r[0], INT64_C(11)));
       { INK_LEAVE(); return; }
     }
     t2 = f___str_eq_1(r[2], ((Obj*)&S440));
@@ -31339,16 +31347,16 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
       if (r[10]->s[0].i == 8) {
         r[6] = r[10]->s[2].p;
         r[7] = r[10]->s[3].p;
-        INK_CALLV(3147519, f_wexpr_246(r[0], r[3]));
-        INK_CALLV(3147520, f_op1_215(r[0], INT64_C(4)));
+        INK_CALLV(3147520, f_wexpr_246(r[0], r[3]));
+        INK_CALLV(3147521, f_op1_215(r[0], INT64_C(4)));
         r[11] = r[0]->s[2].p;
         r[12] = r[1]->s[2].p;
-        r[13] = INK_CALL(3147521, f_vt_181(r[5], r[12]));
-        INK_CALLV(3147521, f_append_171(r[11], r[13]));
-        INK_CALLV(3147522, f_wexpr_246(r[0], r[6]));
-        INK_CALLV(3147523, f_op1_215(r[0], INT64_C(5)));
-        INK_CALLV(3147524, f_wexpr_246(r[0], r[7]));
-        INK_CALLV(3147525, f_op1_215(r[0], INT64_C(11)));
+        r[13] = INK_CALL(3147522, f_vt_181(r[5], r[12]));
+        INK_CALLV(3147522, f_append_171(r[11], r[13]));
+        INK_CALLV(3147523, f_wexpr_246(r[0], r[6]));
+        INK_CALLV(3147524, f_op1_215(r[0], INT64_C(5)));
+        INK_CALLV(3147525, f_wexpr_246(r[0], r[7]));
+        INK_CALLV(3147526, f_op1_215(r[0], INT64_C(11)));
       } else {
       }
       { INK_LEAVE(); return; }
@@ -31356,107 +31364,107 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
     t3 = f___str_eq_1(r[2], ((Obj*)&S442));
     if (t3) {
       r[10] = r[3]->s[2].p;
-      r[11] = INK_CALL(3147532, f_inner_of_143(r[10]));
+      r[11] = INK_CALL(3147533, f_inner_of_143(r[10]));
       r[8] = r[11];
       r[10] = r[3]->s[2].p;
-      r[11] = INK_CALL(3147533, f_vt_181(r[5], r[10]));
-      t4 = INK_CALL(3147533, f_wtmp_231(r[0], r[11]));
+      r[11] = INK_CALL(3147534, f_vt_181(r[5], r[10]));
+      t4 = INK_CALL(3147534, f_wtmp_231(r[0], r[11]));
       l10 = t4;
-      INK_CALLV(3147534, f_wexpr_246(r[0], r[3]));
-      INK_CALLV(3147535, f_ltee_221(r[0], l10));
-      INK_CALLV(3147536, f_op1_215(r[0], INT64_C(209)));
-      INK_CALLV(3147537, f_op1_215(r[0], INT64_C(4)));
+      INK_CALLV(3147535, f_wexpr_246(r[0], r[3]));
+      INK_CALLV(3147536, f_ltee_221(r[0], l10));
+      INK_CALLV(3147537, f_op1_215(r[0], INT64_C(209)));
+      INK_CALLV(3147538, f_op1_215(r[0], INT64_C(4)));
       r[10] = r[0]->s[2].p;
       r[11] = r[1]->s[2].p;
-      r[12] = INK_CALL(3147538, f_vt_181(r[5], r[11]));
-      INK_CALLV(3147538, f_append_171(r[10], r[12]));
-      INK_CALLV(3147539, f_wexpr_246(r[0], r[4]));
-      INK_CALLV(3147540, f_op1_215(r[0], INT64_C(5)));
-      INK_CALLV(3147541, f_lget_219(r[0], l10));
-      t5 = INK_CALL(3147542, f_w_is_ref_179(r[5], r[8]));
+      r[12] = INK_CALL(3147539, f_vt_181(r[5], r[11]));
+      INK_CALLV(3147539, f_append_171(r[10], r[12]));
+      INK_CALLV(3147540, f_wexpr_246(r[0], r[4]));
+      INK_CALLV(3147541, f_op1_215(r[0], INT64_C(5)));
+      INK_CALLV(3147542, f_lget_219(r[0], l10));
+      t5 = INK_CALL(3147543, f_w_is_ref_179(r[5], r[8]));
       if ((!t5)) {
-        t6 = INK_CALL(3147542, f_box_idx_195(r[5], r[8]));
-        INK_CALLV(3147542, f_gc2_227(r[0], INT64_C(2), t6, INT64_C(0)));
+        t6 = INK_CALL(3147543, f_box_idx_195(r[5], r[8]));
+        INK_CALLV(3147543, f_gc2_227(r[0], INT64_C(2), t6, INT64_C(0)));
       }
-      INK_CALLV(3147543, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147544, f_op1_215(r[0], INT64_C(11)));
       { INK_LEAVE(); return; }
     }
     r[10] = r[1]->s[7].p;
-    t7 = INK_CALL(3147546, f_tk_78(r[10]));
+    t7 = INK_CALL(3147547, f_tk_78(r[10]));
     l11 = t7;
     if ((l11 == INT64_C(9))) {
       r[10] = r[1]->s[7].p;
-      r[11] = INK_CALL(3147549, f_inner_of_143(r[10]));
+      r[11] = INK_CALL(3147550, f_inner_of_143(r[10]));
       r[9] = r[11];
       r[10] = r[3]->s[2].p;
-      r[11] = INK_CALL(3147550, f_vt_181(r[5], r[10]));
-      t8 = INK_CALL(3147550, f_wtmp_231(r[0], r[11]));
+      r[11] = INK_CALL(3147551, f_vt_181(r[5], r[10]));
+      t8 = INK_CALL(3147551, f_wtmp_231(r[0], r[11]));
       l13 = t8;
       r[10] = r[4]->s[2].p;
-      r[11] = INK_CALL(3147551, f_vt_181(r[5], r[10]));
-      t9 = INK_CALL(3147551, f_wtmp_231(r[0], r[11]));
+      r[11] = INK_CALL(3147552, f_vt_181(r[5], r[10]));
+      t9 = INK_CALL(3147552, f_wtmp_231(r[0], r[11]));
       l14 = t9;
       r[10] = r[4]->s[2].p;
-      t10 = INK_CALL(3147552, f_tk_78(r[10]));
+      t10 = INK_CALL(3147553, f_tk_78(r[10]));
       l15 = (t10 == INT64_C(9));
-      INK_CALLV(3147553, f_wexpr_246(r[0], r[3]));
-      INK_CALLV(3147554, f_lset_220(r[0], l13));
-      INK_CALLV(3147555, f_wexpr_246(r[0], r[4]));
-      INK_CALLV(3147556, f_lset_220(r[0], l14));
-      INK_CALLV(3147557, f_lget_219(r[0], l13));
-      INK_CALLV(3147558, f_op1_215(r[0], INT64_C(209)));
+      INK_CALLV(3147554, f_wexpr_246(r[0], r[3]));
+      INK_CALLV(3147555, f_lset_220(r[0], l13));
+      INK_CALLV(3147556, f_wexpr_246(r[0], r[4]));
+      INK_CALLV(3147557, f_lset_220(r[0], l14));
+      INK_CALLV(3147558, f_lget_219(r[0], l13));
+      INK_CALLV(3147559, f_op1_215(r[0], INT64_C(209)));
       if (l15) {
-        INK_CALLV(3147560, f_lget_219(r[0], l14));
-        INK_CALLV(3147561, f_op1_215(r[0], INT64_C(209)));
-        INK_CALLV(3147562, f_op1_215(r[0], INT64_C(114)));
+        INK_CALLV(3147561, f_lget_219(r[0], l14));
+        INK_CALLV(3147562, f_op1_215(r[0], INT64_C(209)));
+        INK_CALLV(3147563, f_op1_215(r[0], INT64_C(114)));
       }
-      INK_CALLV(3147564, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
+      INK_CALLV(3147565, f_op2_216(r[0], INT64_C(4), INT64_C(127)));
       if (l15) {
-        INK_CALLV(3147566, f_lget_219(r[0], l13));
-        INK_CALLV(3147567, f_op1_215(r[0], INT64_C(209)));
-        INK_CALLV(3147568, f_lget_219(r[0], l14));
-        INK_CALLV(3147569, f_op1_215(r[0], INT64_C(209)));
-        INK_CALLV(3147570, f_op1_215(r[0], INT64_C(113)));
+        INK_CALLV(3147567, f_lget_219(r[0], l13));
+        INK_CALLV(3147568, f_op1_215(r[0], INT64_C(209)));
+        INK_CALLV(3147569, f_lget_219(r[0], l14));
+        INK_CALLV(3147570, f_op1_215(r[0], INT64_C(209)));
+        INK_CALLV(3147571, f_op1_215(r[0], INT64_C(113)));
       } else {
-        INK_CALLV(3147572, f_i32c_222(r[0], INT64_C(0)));
+        INK_CALLV(3147573, f_i32c_222(r[0], INT64_C(0)));
       }
-      INK_CALLV(3147574, f_op1_215(r[0], INT64_C(5)));
-      INK_CALLV(3147575, f_lget_219(r[0], l13));
-      t11 = INK_CALL(3147576, f_w_is_ref_179(r[5], r[9]));
+      INK_CALLV(3147575, f_op1_215(r[0], INT64_C(5)));
+      INK_CALLV(3147576, f_lget_219(r[0], l13));
+      t11 = INK_CALL(3147577, f_w_is_ref_179(r[5], r[9]));
       if ((!t11)) {
-        t12 = INK_CALL(3147576, f_box_idx_195(r[5], r[9]));
-        INK_CALLV(3147576, f_gc2_227(r[0], INT64_C(2), t12, INT64_C(0)));
+        t12 = INK_CALL(3147577, f_box_idx_195(r[5], r[9]));
+        INK_CALLV(3147577, f_gc2_227(r[0], INT64_C(2), t12, INT64_C(0)));
       }
-      INK_CALLV(3147577, f_lget_219(r[0], l14));
+      INK_CALLV(3147578, f_lget_219(r[0], l14));
       t13 = l15;
       if (t13) {
-        t14 = INK_CALL(3147578, f_w_is_ref_179(r[5], r[9]));
+        t14 = INK_CALL(3147579, f_w_is_ref_179(r[5], r[9]));
         t13 = (!t14);
       }
       if (t13) {
-        t15 = INK_CALL(3147578, f_box_idx_195(r[5], r[9]));
-        INK_CALLV(3147578, f_gc2_227(r[0], INT64_C(2), t15, INT64_C(0)));
+        t15 = INK_CALL(3147579, f_box_idx_195(r[5], r[9]));
+        INK_CALLV(3147579, f_gc2_227(r[0], INT64_C(2), t15, INT64_C(0)));
       }
-      t16 = INK_CALL(3147579, f_tk_78(r[9]));
+      t16 = INK_CALL(3147580, f_tk_78(r[9]));
       if ((t16 == INT64_C(1))) {
-        INK_CALLV(3147580, f_op1_215(r[0], INT64_C(81)));
+        INK_CALLV(3147581, f_op1_215(r[0], INT64_C(81)));
       } else {
-        t17 = INK_CALL(3147581, f_tk_78(r[9]));
+        t17 = INK_CALL(3147582, f_tk_78(r[9]));
         if ((t17 == INT64_C(2))) {
-          INK_CALLV(3147582, f_op1_215(r[0], INT64_C(97)));
+          INK_CALLV(3147583, f_op1_215(r[0], INT64_C(97)));
         } else {
-          t18 = INK_CALL(3147583, f_tk_78(r[9]));
+          t18 = INK_CALL(3147584, f_tk_78(r[9]));
           if ((t18 == INT64_C(4))) {
-            INK_CALLV(3147584, f_call_fn_230(r[0], ((Obj*)&S434)));
+            INK_CALLV(3147585, f_call_fn_230(r[0], ((Obj*)&S434)));
           } else {
-            INK_CALLV(3147586, f_op1_215(r[0], INT64_C(70)));
+            INK_CALLV(3147587, f_op1_215(r[0], INT64_C(70)));
           }
         }
       }
-      INK_CALLV(3147588, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147589, f_op1_215(r[0], INT64_C(11)));
       t19 = f___str_eq_1(r[2], ((Obj*)&S452));
       if (t19) {
-        INK_CALLV(3147589, f_op1_215(r[0], INT64_C(69)));
+        INK_CALLV(3147590, f_op1_215(r[0], INT64_C(69)));
       }
       { INK_LEAVE(); return; }
     }
@@ -31465,11 +31473,11 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
       r[10]->s[0].i = (int64_t)(intptr_t)&lam_2;
       r[10]->s[1] = VP(r[0]);
       r[10]->s[2] = VP(r[3]);
-      INK_CALLV(3147593, f_binary_int_245(r[0], r[2], 1, r[1], r[3], r[4], r[10], p5));
+      INK_CALLV(3147594, f_binary_int_245(r[0], r[2], 1, r[1], r[3], r[4], r[10], p5));
       { INK_LEAVE(); return; }
     }
-    INK_CALLV(3147596, f_wexpr_246(r[0], r[3]));
-    INK_CALLV(3147597, f_wexpr_246(r[0], r[4]));
+    INK_CALLV(3147597, f_wexpr_246(r[0], r[3]));
+    INK_CALLV(3147598, f_wexpr_246(r[0], r[4]));
     if ((l11 == INT64_C(2))) {
       l16 = INT64_C(0);
       t20 = f___str_eq_1(r[2], ((Obj*)&S388));
@@ -31512,13 +31520,13 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
       if (t29) {
         l16 = INT64_C(102);
       }
-      INK_CALLV(3147610, f_op1_215(r[0], l16));
+      INK_CALLV(3147611, f_op1_215(r[0], l16));
       { INK_LEAVE(); return; }
     }
     if ((l11 == INT64_C(4))) {
       t30 = f___str_eq_1(r[2], ((Obj*)&S388));
       if (t30) {
-        INK_CALLV(3147615, f_call_fn_230(r[0], ((Obj*)&S409)));
+        INK_CALLV(3147616, f_call_fn_230(r[0], ((Obj*)&S409)));
       } else {
         t32 = f___str_eq_1(r[2], ((Obj*)&S453));
         t31 = t32;
@@ -31527,14 +31535,14 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
           t31 = t33;
         }
         if (t31) {
-          INK_CALLV(3147617, f_call_fn_230(r[0], ((Obj*)&S434)));
+          INK_CALLV(3147618, f_call_fn_230(r[0], ((Obj*)&S434)));
           t34 = f___str_eq_1(r[2], ((Obj*)&S452));
           if (t34) {
-            INK_CALLV(3147618, f_op1_215(r[0], INT64_C(69)));
+            INK_CALLV(3147619, f_op1_215(r[0], INT64_C(69)));
           }
         } else {
-          INK_CALLV(3147620, f_call_fn_230(r[0], ((Obj*)&S454)));
-          INK_CALLV(3147621, f_i64c_223(r[0], INT64_C(0)));
+          INK_CALLV(3147621, f_call_fn_230(r[0], ((Obj*)&S454)));
+          INK_CALLV(3147622, f_i64c_223(r[0], INT64_C(0)));
           l17 = INT64_C(83);
           t35 = f___str_eq_1(r[2], ((Obj*)&S646));
           if (t35) {
@@ -31548,16 +31556,16 @@ static void f_wbinary_264(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
           if (t37) {
             l17 = INT64_C(89);
           }
-          INK_CALLV(3147626, f_op1_215(r[0], l17));
+          INK_CALLV(3147627, f_op1_215(r[0], l17));
         }
       }
       { INK_LEAVE(); return; }
     }
     t38 = f___str_eq_1(r[2], ((Obj*)&S453));
     if (t38) {
-      INK_CALLV(3147631, f_op1_215(r[0], INT64_C(70)));
+      INK_CALLV(3147632, f_op1_215(r[0], INT64_C(70)));
     } else {
-      INK_CALLV(3147631, f_op1_215(r[0], INT64_C(71)));
+      INK_CALLV(3147632, f_op1_215(r[0], INT64_C(71)));
     }
   INK_LEAVE();
 #undef INK_LEAVE
@@ -31570,8 +31578,8 @@ static void f_wwrap_266(Obj* p0, Obj* p1) {
   r[0] = p0;
   r[1] = p1;
     r[2] = r[1]->s[1].p;
-    INK_CALLV(3147636, f_wexpr_246(r[0], r[2]));
-    INK_CALLV(3147637, f_op1_215(r[0], INT64_C(167)));
+    INK_CALLV(3147637, f_wexpr_246(r[0], r[2]));
+    INK_CALLV(3147638, f_op1_215(r[0], INT64_C(167)));
   INK_LEAVE();
 #undef INK_LEAVE
 }
@@ -31772,7 +31780,7 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
       for (t1 = 0; t1 < r[22]->s[1].i; t1++) {
         r[5] = r[22]->s[0].p->s[t1].p;
         r[23] = r[5]->s[1].p;
-        INK_CALLV(3147643, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147644, f_wexpr_246(r[0], r[23]));
       }
       r[22] = r[0]->s[1].p;
       t3 = (int32_t)r[22]->s[2].i;
@@ -31784,13 +31792,13 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         r[23] = r[4]->s[0].p;
         r[24] = r[23]->s[6].p;
         r[25] = r[1]->s[5].p;
-        r[26] = (ink_user_loc = 3147645, f_map_get_FnInfo__47(r[24], r[25]));
+        r[26] = (ink_user_loc = 3147646, f_map_get_FnInfo__47(r[24], r[25]));
         if (r[26] != NULL) {
           r[6] = r[26];
           t4 = (int32_t)r[6]->s[2].i;
           if (t4) {
-            INK_CALLV(3147649, f_i32c_222(r[0], p4));
-            INK_CALLV(3147650, f_op2_216(r[0], INT64_C(36), INT64_C(1)));
+            INK_CALLV(3147650, f_i32c_222(r[0], p4));
+            INK_CALLV(3147651, f_op2_216(r[0], INT64_C(36), INT64_C(1)));
           }
         } else if (r[26] == NULL) {
         }
@@ -31810,7 +31818,7 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         r[23] = r[4]->s[0].p;
         r[24] = r[23]->s[6].p;
         r[25] = r[1]->s[5].p;
-        r[26] = (ink_user_loc = 3147657, f_map_get_FnInfo__47(r[24], r[25]));
+        r[26] = (ink_user_loc = 3147658, f_map_get_FnInfo__47(r[24], r[25]));
         if (r[26] != NULL) {
           r[7] = r[26];
           t9 = (int32_t)r[7]->s[2].i;
@@ -31830,36 +31838,36 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         }
       }
       r[22] = r[1]->s[5].p;
-      INK_CALLV(3147669, f_call_fn_230(r[0], r[22]));
+      INK_CALLV(3147670, f_call_fn_230(r[0], r[22]));
       r[22] = r[1]->s[2].p;
-      t11 = INK_CALL(3147670, f_tk_78(r[22]));
+      t11 = INK_CALL(3147671, f_tk_78(r[22]));
       if ((t11 == INT64_C(6))) {
-        INK_CALLV(3147670, f_op1_215(r[0], INT64_C(0)));
+        INK_CALLV(3147671, f_op1_215(r[0], INT64_C(0)));
       }
       { INK_LEAVE(); return; }
     }
     t12 = r[1]->s[6].i;
     if ((t12 == INT64_C(7))) {
       r[22] = r[2]->s[2].p;
-      r[23] = INK_CALL(3147674, f_fn_of_149(r[22]));
-      t13 = INK_CALL(3147674, f_clos_base_194(r[4], r[23]));
+      r[23] = INK_CALL(3147675, f_fn_of_149(r[22]));
+      t13 = INK_CALL(3147675, f_clos_base_194(r[4], r[23]));
       l9 = t13;
-      r[22] = INK_CALL(3147675, f_ref_type_177(l9));
-      t14 = INK_CALL(3147675, f_wtmp_231(r[0], r[22]));
+      r[22] = INK_CALL(3147676, f_ref_type_177(l9));
+      t14 = INK_CALL(3147676, f_wtmp_231(r[0], r[22]));
       l10 = t14;
-      INK_CALLV(3147676, f_wexpr_246(r[0], r[2]));
-      INK_CALLV(3147677, f_ltee_221(r[0], l10));
+      INK_CALLV(3147677, f_wexpr_246(r[0], r[2]));
+      INK_CALLV(3147678, f_ltee_221(r[0], l10));
       r[22] = r[3];
       for (t15 = 0; t15 < r[22]->s[1].i; t15++) {
         r[8] = r[22]->s[0].p->s[t15].p;
         r[23] = r[8]->s[1].p;
-        INK_CALLV(3147678, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147679, f_wexpr_246(r[0], r[23]));
       }
-      INK_CALLV(3147679, f_lget_219(r[0], l10));
-      INK_CALLV(3147680, f_gc2_227(r[0], INT64_C(2), l9, INT64_C(0)));
-      INK_CALLV(3147681, f_op1_215(r[0], INT64_C(20)));
-      t16 = ink_add(l9, INT64_C(1), 3147682);
-      INK_CALLV(3147682, f_wu_218(r[0], t16));
+      INK_CALLV(3147680, f_lget_219(r[0], l10));
+      INK_CALLV(3147681, f_gc2_227(r[0], INT64_C(2), l9, INT64_C(0)));
+      INK_CALLV(3147682, f_op1_215(r[0], INT64_C(20)));
+      t16 = ink_add(l9, INT64_C(1), 3147683);
+      INK_CALLV(3147683, f_wu_218(r[0], t16));
       { INK_LEAVE(); return; }
     }
     t17 = r[1]->s[6].i;
@@ -31868,27 +31876,27 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
       for (t18 = 0; t18 < r[22]->s[1].i; t18++) {
         r[9] = r[22]->s[0].p->s[t18].p;
         r[23] = r[9]->s[1].p;
-        INK_CALLV(3147686, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147687, f_wexpr_246(r[0], r[23]));
       }
       r[22] = r[1]->s[5].p;
-      t19 = INK_CALL(3147687, f_struct_idx_189(r[4], r[22]));
-      INK_CALLV(3147687, f_gc1_226(r[0], INT64_C(0), t19));
+      t19 = INK_CALL(3147688, f_struct_idx_189(r[4], r[22]));
+      INK_CALLV(3147688, f_gc1_226(r[0], INT64_C(0), t19));
       { INK_LEAVE(); return; }
     }
     t20 = r[1]->s[6].i;
     if ((t20 == INT64_C(3))) {
       t21 = r[1]->s[4].i;
-      INK_CALLV(3147691, f_i32c_222(r[0], t21));
+      INK_CALLV(3147692, f_i32c_222(r[0], t21));
       r[22] = r[3];
       for (t22 = 0; t22 < r[22]->s[1].i; t22++) {
         r[10] = r[22]->s[0].p->s[t22].p;
         r[23] = r[10]->s[1].p;
-        INK_CALLV(3147692, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147693, f_wexpr_246(r[0], r[23]));
       }
       r[22] = r[1]->s[5].p;
       t23 = r[1]->s[4].i;
-      t24 = INK_CALL(3147693, f_variant_idx_192(r[4], r[22], t23));
-      INK_CALLV(3147693, f_gc1_226(r[0], INT64_C(0), t24));
+      t24 = INK_CALL(3147694, f_variant_idx_192(r[4], r[22], t23));
+      INK_CALLV(3147694, f_gc1_226(r[0], INT64_C(0), t24));
       { INK_LEAVE(); return; }
     }
     r[22] = r[1]->s[5].p;
@@ -31897,53 +31905,53 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
     if ((t25 == INT64_C(4))) {
       t26 = f___str_eq_1(r[11], ((Obj*)&S464));
       if (t26) {
-        INK_BOUNDS(r[3], INT64_C(0), 3147699);
+        INK_BOUNDS(r[3], INT64_C(0), 3147700);
         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
         r[23] = r[22]->s[1].p;
-        INK_CALLV(3147699, f_wexpr_246(r[0], r[23]));
-        INK_CALLV(3147700, f_op1_215(r[0], INT64_C(185)));
+        INK_CALLV(3147700, f_wexpr_246(r[0], r[23]));
+        INK_CALLV(3147701, f_op1_215(r[0], INT64_C(185)));
       } else {
         t27 = f___str_eq_1(r[11], ((Obj*)&S466));
         if (t27) {
           r[22] = ink_list(1, 0);
           r[22]->s[0].p->s[0].i = INT64_C(124);
           r[22]->s[1].i = 1;
-          t28 = INK_CALL(3147702, f_wtmp_231(r[0], r[22]));
+          t28 = INK_CALL(3147703, f_wtmp_231(r[0], r[22]));
           l15 = t28;
-          INK_BOUNDS(r[3], INT64_C(0), 3147703);
+          INK_BOUNDS(r[3], INT64_C(0), 3147704);
           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147703, f_wexpr_246(r[0], r[23]));
-          INK_CALLV(3147704, f_ltee_221(r[0], l15));
-          INK_CALLV(3147705, f_op1_215(r[0], INT64_C(68)));
+          INK_CALLV(3147704, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147705, f_ltee_221(r[0], l15));
+          INK_CALLV(3147706, f_op1_215(r[0], INT64_C(68)));
           r[22] = r[0]->s[2].p;
-          r[23] = INK_CALL(3147706, f_f64_bytes_175((-INT64_C(4332462841530417152))));
-          INK_CALLV(3147706, f_append_171(r[22], r[23]));
-          INK_CALLV(3147707, f_op1_215(r[0], INT64_C(102)));
-          INK_CALLV(3147708, f_lget_219(r[0], l15));
-          INK_CALLV(3147709, f_op1_215(r[0], INT64_C(68)));
+          r[23] = INK_CALL(3147707, f_f64_bytes_175((-INT64_C(4332462841530417152))));
+          INK_CALLV(3147707, f_append_171(r[22], r[23]));
+          INK_CALLV(3147708, f_op1_215(r[0], INT64_C(102)));
+          INK_CALLV(3147709, f_lget_219(r[0], l15));
+          INK_CALLV(3147710, f_op1_215(r[0], INT64_C(68)));
           r[22] = r[0]->s[2].p;
-          r[23] = INK_CALL(3147710, f_f64_bytes_175(INT64_C(4890909195324358656)));
-          INK_CALLV(3147710, f_append_171(r[22], r[23]));
-          INK_CALLV(3147711, f_op1_215(r[0], INT64_C(99)));
-          INK_CALLV(3147712, f_op2_216(r[0], INT64_C(113), INT64_C(69)));
-          INK_CALLV(3147713, f_if_trap_229(r[0], INT64_C(9), p4));
-          INK_CALLV(3147714, f_lget_219(r[0], l15));
-          INK_CALLV(3147715, f_op1_215(r[0], INT64_C(176)));
+          r[23] = INK_CALL(3147711, f_f64_bytes_175(INT64_C(4890909195324358656)));
+          INK_CALLV(3147711, f_append_171(r[22], r[23]));
+          INK_CALLV(3147712, f_op1_215(r[0], INT64_C(99)));
+          INK_CALLV(3147713, f_op2_216(r[0], INT64_C(113), INT64_C(69)));
+          INK_CALLV(3147714, f_if_trap_229(r[0], INT64_C(9), p4));
+          INK_CALLV(3147715, f_lget_219(r[0], l15));
+          INK_CALLV(3147716, f_op1_215(r[0], INT64_C(176)));
         } else {
-          INK_BOUNDS(r[3], INT64_C(0), 3147717);
+          INK_BOUNDS(r[3], INT64_C(0), 3147718);
           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147717, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147718, f_wexpr_246(r[0], r[23]));
           t29 = f___str_eq_1(r[11], ((Obj*)&S468));
           if (t29) {
-            INK_CALLV(3147718, f_call_fn_230(r[0], ((Obj*)&S469)));
+            INK_CALLV(3147719, f_call_fn_230(r[0], ((Obj*)&S469)));
           } else {
             t30 = f___str_eq_1(r[11], ((Obj*)&S470));
             if (t30) {
-              INK_CALLV(3147718, f_call_fn_230(r[0], ((Obj*)&S471)));
+              INK_CALLV(3147719, f_call_fn_230(r[0], ((Obj*)&S471)));
             } else {
-              INK_CALLV(3147718, f_call_fn_230(r[0], ((Obj*)&S472)));
+              INK_CALLV(3147719, f_call_fn_230(r[0], ((Obj*)&S472)));
             }
           }
         }
@@ -31954,192 +31962,192 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
     if ((t31 == INT64_C(5))) {
       t32 = f___str_eq_1(r[11], ((Obj*)&S473));
       if (t32) {
-        INK_BOUNDS(r[3], INT64_C(0), 3147724);
+        INK_BOUNDS(r[3], INT64_C(0), 3147725);
         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
         r[23] = r[22]->s[1].p;
         r[24] = r[23]->s[2].p;
         r[12] = r[24];
-        INK_BOUNDS(r[3], INT64_C(0), 3147725);
+        INK_BOUNDS(r[3], INT64_C(0), 3147726);
         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
         r[23] = r[22]->s[1].p;
-        INK_CALLV(3147725, f_wexpr_246(r[0], r[23]));
-        t33 = INK_CALL(3147726, f_tk_78(r[12]));
+        INK_CALLV(3147726, f_wexpr_246(r[0], r[23]));
+        t33 = INK_CALL(3147727, f_tk_78(r[12]));
         if ((t33 == INT64_C(4))) {
-          INK_CALLV(3147726, f_gc0_225(r[0], INT64_C(15)));
+          INK_CALLV(3147727, f_gc0_225(r[0], INT64_C(15)));
         } else {
-          r[22] = INK_CALL(3147726, f_inner_of_143(r[12]));
-          t34 = INK_CALL(3147726, f_list_idx_188(r[4], r[22]));
-          INK_CALLV(3147726, f_gc2_227(r[0], INT64_C(2), t34, INT64_C(1)));
+          r[22] = INK_CALL(3147727, f_inner_of_143(r[12]));
+          t34 = INK_CALL(3147727, f_list_idx_188(r[4], r[22]));
+          INK_CALLV(3147727, f_gc2_227(r[0], INT64_C(2), t34, INT64_C(1)));
         }
-        INK_CALLV(3147727, f_op1_215(r[0], INT64_C(173)));
+        INK_CALLV(3147728, f_op1_215(r[0], INT64_C(173)));
       } else {
         t35 = f___str_eq_1(r[11], ((Obj*)&S477));
         if (t35) {
-          INK_BOUNDS(r[3], INT64_C(0), 3147729);
+          INK_BOUNDS(r[3], INT64_C(0), 3147730);
           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147729, f_wexpr_246(r[0], r[23]));
-          INK_BOUNDS(r[3], INT64_C(1), 3147730);
+          INK_CALLV(3147730, f_wexpr_246(r[0], r[23]));
+          INK_BOUNDS(r[3], INT64_C(1), 3147731);
           r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147730, f_wexpr_246(r[0], r[23]));
-          INK_BOUNDS(r[3], INT64_C(0), 3147731);
+          INK_CALLV(3147731, f_wexpr_246(r[0], r[23]));
+          INK_BOUNDS(r[3], INT64_C(0), 3147732);
           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
           r[23] = r[22]->s[1].p;
           r[24] = r[23]->s[2].p;
-          r[25] = INK_CALL(3147731, f_inner_of_143(r[24]));
-          t36 = INK_CALL(3147731, f_push_fn_206(r[4], r[25]));
-          INK_CALLV(3147731, f_call_idx_224(r[0], t36));
+          r[25] = INK_CALL(3147732, f_inner_of_143(r[24]));
+          t36 = INK_CALL(3147732, f_push_fn_206(r[4], r[25]));
+          INK_CALLV(3147732, f_call_idx_224(r[0], t36));
         } else {
           t37 = f___str_eq_1(r[11], ((Obj*)&S479));
           if (t37) {
-            INK_BOUNDS(r[3], INT64_C(0), 3147733);
+            INK_BOUNDS(r[3], INT64_C(0), 3147734);
             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
             r[23] = r[22]->s[1].p;
-            INK_CALLV(3147733, f_wexpr_246(r[0], r[23]));
-            INK_CALLV(3147734, f_i32c_222(r[0], p4));
-            INK_BOUNDS(r[3], INT64_C(0), 3147735);
+            INK_CALLV(3147734, f_wexpr_246(r[0], r[23]));
+            INK_CALLV(3147735, f_i32c_222(r[0], p4));
+            INK_BOUNDS(r[3], INT64_C(0), 3147736);
             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
             r[23] = r[22]->s[1].p;
             r[24] = r[23]->s[2].p;
-            r[25] = INK_CALL(3147735, f_inner_of_143(r[24]));
-            t38 = INK_CALL(3147735, f_pop_fn_207(r[4], r[25]));
-            INK_CALLV(3147735, f_call_idx_224(r[0], t38));
+            r[25] = INK_CALL(3147736, f_inner_of_143(r[24]));
+            t38 = INK_CALL(3147736, f_pop_fn_207(r[4], r[25]));
+            INK_CALLV(3147736, f_call_idx_224(r[0], t38));
           } else {
             t39 = f___str_eq_1(r[11], ((Obj*)&S488));
             if (t39) {
-              INK_CALLV(3147737, f_op1_215(r[0], INT64_C(208)));
+              INK_CALLV(3147738, f_op1_215(r[0], INT64_C(208)));
               r[22] = r[0]->s[2].p;
-              r[23] = INK_CALL(3147738, f_sleb_170(INT64_C(0)));
-              INK_CALLV(3147738, f_append_171(r[22], r[23]));
-              INK_BOUNDS(r[3], INT64_C(0), 3147739);
+              r[23] = INK_CALL(3147739, f_sleb_170(INT64_C(0)));
+              INK_CALLV(3147739, f_append_171(r[22], r[23]));
+              INK_BOUNDS(r[3], INT64_C(0), 3147740);
               r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
               r[23] = r[22]->s[1].p;
-              INK_CALLV(3147739, f_wexpr_246(r[0], r[23]));
+              INK_CALLV(3147740, f_wexpr_246(r[0], r[23]));
               r[22] = r[1]->s[2].p;
-              r[23] = INK_CALL(3147740, f_inner_of_143(r[22]));
-              t40 = INK_CALL(3147740, f_res_idx_193(r[4], r[23]));
-              INK_CALLV(3147740, f_gc1_226(r[0], INT64_C(0), t40));
+              r[23] = INK_CALL(3147741, f_inner_of_143(r[22]));
+              t40 = INK_CALL(3147741, f_res_idx_193(r[4], r[23]));
+              INK_CALLV(3147741, f_gc1_226(r[0], INT64_C(0), t40));
             } else {
               t41 = f___str_eq_1(r[11], ((Obj*)&S490));
               if (t41) {
-                INK_BOUNDS(r[3], INT64_C(0), 3147742);
+                INK_BOUNDS(r[3], INT64_C(0), 3147743);
                 r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                 r[23] = r[22]->s[1].p;
-                INK_CALLV(3147742, f_wexpr_246(r[0], r[23]));
-                r[22] = r[1]->s[2].p;
-                r[23] = INK_CALL(3147743, f_inner_of_143(r[22]));
-                r[24] = INK_CALL(3147743, f_vt_181(r[4], r[23]));
-                INK_CALLV(3147743, f_default_value_234(r[0], r[24]));
+                INK_CALLV(3147743, f_wexpr_246(r[0], r[23]));
                 r[22] = r[1]->s[2].p;
                 r[23] = INK_CALL(3147744, f_inner_of_143(r[22]));
-                t42 = INK_CALL(3147744, f_res_idx_193(r[4], r[23]));
-                INK_CALLV(3147744, f_gc1_226(r[0], INT64_C(0), t42));
+                r[24] = INK_CALL(3147744, f_vt_181(r[4], r[23]));
+                INK_CALLV(3147744, f_default_value_234(r[0], r[24]));
+                r[22] = r[1]->s[2].p;
+                r[23] = INK_CALL(3147745, f_inner_of_143(r[22]));
+                t42 = INK_CALL(3147745, f_res_idx_193(r[4], r[23]));
+                INK_CALLV(3147745, f_gc1_226(r[0], INT64_C(0), t42));
               } else {
                 t43 = f___str_eq_1(r[11], ((Obj*)&S481));
                 if (t43) {
-                  INK_BOUNDS(r[3], INT64_C(0), 3147746);
+                  INK_BOUNDS(r[3], INT64_C(0), 3147747);
                   r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                   r[23] = r[22]->s[1].p;
                   r[24] = r[23]->s[2].p;
                   r[13] = r[24];
-                  r[22] = INK_CALL(3147747, f_vt_181(r[4], r[13]));
-                  t44 = INK_CALL(3147747, f_wtmp_231(r[0], r[22]));
+                  r[22] = INK_CALL(3147748, f_vt_181(r[4], r[13]));
+                  t44 = INK_CALL(3147748, f_wtmp_231(r[0], r[22]));
                   l18 = t44;
-                  r[22] = INK_CALL(3147748, f_inner_of_143(r[13]));
+                  r[22] = INK_CALL(3147749, f_inner_of_143(r[13]));
                   r[14] = r[22];
-                  t45 = INK_CALL(3147749, f_tk_78(r[13]));
+                  t45 = INK_CALL(3147750, f_tk_78(r[13]));
                   if ((t45 == INT64_C(10))) {
-                    t46 = INK_CALL(3147750, f_res_idx_193(r[4], r[14]));
+                    t46 = INK_CALL(3147751, f_res_idx_193(r[4], r[14]));
                     l20 = t46;
-                    INK_BOUNDS(r[3], INT64_C(0), 3147751);
+                    INK_BOUNDS(r[3], INT64_C(0), 3147752);
                     r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                     r[23] = r[22]->s[1].p;
-                    INK_CALLV(3147751, f_wexpr_246(r[0], r[23]));
-                    INK_CALLV(3147752, f_ltee_221(r[0], l18));
-                    INK_CALLV(3147753, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(0)));
-                    INK_CALLV(3147754, f_op2_216(r[0], INT64_C(209), INT64_C(69)));
-                    INK_CALLV(3147755, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
-                    INK_CALLV(3147756, f_lget_219(r[0], l18));
-                    INK_CALLV(3147757, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(0)));
-                    INK_CALLV(3147758, f_call_fn_230(r[0], ((Obj*)&S410)));
-                    INK_CALLV(3147759, f_wtrap_228(r[0], INT64_C(6), p4));
-                    INK_CALLV(3147760, f_op1_215(r[0], INT64_C(11)));
-                    INK_CALLV(3147761, f_lget_219(r[0], l18));
-                    INK_CALLV(3147762, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(1)));
+                    INK_CALLV(3147752, f_wexpr_246(r[0], r[23]));
+                    INK_CALLV(3147753, f_ltee_221(r[0], l18));
+                    INK_CALLV(3147754, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(0)));
+                    INK_CALLV(3147755, f_op2_216(r[0], INT64_C(209), INT64_C(69)));
+                    INK_CALLV(3147756, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
+                    INK_CALLV(3147757, f_lget_219(r[0], l18));
+                    INK_CALLV(3147758, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(0)));
+                    INK_CALLV(3147759, f_call_fn_230(r[0], ((Obj*)&S410)));
+                    INK_CALLV(3147760, f_wtrap_228(r[0], INT64_C(6), p4));
+                    INK_CALLV(3147761, f_op1_215(r[0], INT64_C(11)));
+                    INK_CALLV(3147762, f_lget_219(r[0], l18));
+                    INK_CALLV(3147763, f_gc2_227(r[0], INT64_C(2), l20, INT64_C(1)));
                   } else {
-                    INK_BOUNDS(r[3], INT64_C(0), 3147764);
+                    INK_BOUNDS(r[3], INT64_C(0), 3147765);
                     r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                     r[23] = r[22]->s[1].p;
-                    INK_CALLV(3147764, f_wexpr_246(r[0], r[23]));
-                    INK_CALLV(3147765, f_ltee_221(r[0], l18));
-                    INK_CALLV(3147766, f_op1_215(r[0], INT64_C(209)));
-                    INK_CALLV(3147767, f_if_trap_229(r[0], INT64_C(5), p4));
-                    INK_CALLV(3147768, f_lget_219(r[0], l18));
-                    t47 = INK_CALL(3147769, f_w_is_ref_179(r[4], r[14]));
+                    INK_CALLV(3147765, f_wexpr_246(r[0], r[23]));
+                    INK_CALLV(3147766, f_ltee_221(r[0], l18));
+                    INK_CALLV(3147767, f_op1_215(r[0], INT64_C(209)));
+                    INK_CALLV(3147768, f_if_trap_229(r[0], INT64_C(5), p4));
+                    INK_CALLV(3147769, f_lget_219(r[0], l18));
+                    t47 = INK_CALL(3147770, f_w_is_ref_179(r[4], r[14]));
                     if ((!t47)) {
-                      t48 = INK_CALL(3147769, f_box_idx_195(r[4], r[14]));
-                      INK_CALLV(3147769, f_gc2_227(r[0], INT64_C(2), t48, INT64_C(0)));
+                      t48 = INK_CALL(3147770, f_box_idx_195(r[4], r[14]));
+                      INK_CALLV(3147770, f_gc2_227(r[0], INT64_C(2), t48, INT64_C(0)));
                     }
                   }
                 } else {
                   t49 = f___str_eq_1(r[11], ((Obj*)&S484));
                   if (t49) {
-                    INK_BOUNDS(r[3], INT64_C(0), 3147772);
+                    INK_BOUNDS(r[3], INT64_C(0), 3147773);
                     r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                     r[23] = r[22]->s[1].p;
-                    INK_CALLV(3147772, f_wexpr_246(r[0], r[23]));
-                    INK_CALLV(3147773, f_call_fn_230(r[0], ((Obj*)&S410)));
-                    INK_CALLV(3147774, f_wtrap_228(r[0], INT64_C(6), p4));
+                    INK_CALLV(3147773, f_wexpr_246(r[0], r[23]));
+                    INK_CALLV(3147774, f_call_fn_230(r[0], ((Obj*)&S410)));
+                    INK_CALLV(3147775, f_wtrap_228(r[0], INT64_C(6), p4));
                   } else {
                     t50 = f___str_eq_1(r[11], ((Obj*)&S485));
                     if (t50) {
-                      INK_BOUNDS(r[3], INT64_C(0), 3147776);
+                      INK_BOUNDS(r[3], INT64_C(0), 3147777);
                       r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                      INK_CALLV(3147776, f_wwrap_266(r[0], r[22]));
+                      INK_CALLV(3147777, f_wwrap_266(r[0], r[22]));
                       r[22] = r[4]->s[6].p;
-                      r[23] = (ink_user_loc = 3147777, f_map_get_Int__187(r[22], ((Obj*)&S673)));
-                      if (r[23] == NULL) ink_trap(5, 3147777);
+                      r[23] = (ink_user_loc = 3147778, f_map_get_Int__187(r[22], ((Obj*)&S673)));
+                      if (r[23] == NULL) ink_trap(5, 3147778);
                       t51 = r[23]->s[0].i;
-                      INK_CALLV(3147777, f_call_idx_224(r[0], t51));
-                      INK_CALLV(3147778, f_op1_215(r[0], INT64_C(0)));
+                      INK_CALLV(3147778, f_call_idx_224(r[0], t51));
+                      INK_CALLV(3147779, f_op1_215(r[0], INT64_C(0)));
                     } else {
                       t52 = f___str_eq_1(r[11], ((Obj*)&S487));
                       if (t52) {
-                        INK_BOUNDS(r[3], INT64_C(0), 3147780);
+                        INK_BOUNDS(r[3], INT64_C(0), 3147781);
                         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                         r[23] = r[22]->s[1].p;
-                        INK_CALLV(3147780, f_wexpr_246(r[0], r[23]));
-                        INK_CALLV(3147781, f_op3_217(r[0], INT64_C(69), INT64_C(4), INT64_C(64)));
-                        INK_BOUNDS(r[3], INT64_C(1), 3147782);
+                        INK_CALLV(3147781, f_wexpr_246(r[0], r[23]));
+                        INK_CALLV(3147782, f_op3_217(r[0], INT64_C(69), INT64_C(4), INT64_C(64)));
+                        INK_BOUNDS(r[3], INT64_C(1), 3147783);
                         r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
                         r[23] = r[22]->s[1].p;
-                        INK_CALLV(3147782, f_wexpr_246(r[0], r[23]));
-                        INK_CALLV(3147783, f_call_fn_230(r[0], ((Obj*)&S410)));
-                        INK_CALLV(3147784, f_wtrap_228(r[0], INT64_C(6), p4));
-                        INK_CALLV(3147785, f_op1_215(r[0], INT64_C(11)));
+                        INK_CALLV(3147783, f_wexpr_246(r[0], r[23]));
+                        INK_CALLV(3147784, f_call_fn_230(r[0], ((Obj*)&S410)));
+                        INK_CALLV(3147785, f_wtrap_228(r[0], INT64_C(6), p4));
+                        INK_CALLV(3147786, f_op1_215(r[0], INT64_C(11)));
                       } else {
                         t53 = f___str_eq_1(r[11], ((Obj*)&S566));
                         if (t53) {
-                          INK_BOUNDS(r[3], INT64_C(0), 3147787);
+                          INK_BOUNDS(r[3], INT64_C(0), 3147788);
                           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                           r[23] = r[22]->s[1].p;
-                          INK_CALLV(3147787, f_wexpr_246(r[0], r[23]));
-                          INK_CALLV(3147788, f_op1_215(r[0], INT64_C(159)));
+                          INK_CALLV(3147788, f_wexpr_246(r[0], r[23]));
+                          INK_CALLV(3147789, f_op1_215(r[0], INT64_C(159)));
                         } else {
                           t54 = f___str_eq_1(r[11], ((Obj*)&S567));
                           if (t54) {
-                            INK_BOUNDS(r[3], INT64_C(0), 3147790);
+                            INK_BOUNDS(r[3], INT64_C(0), 3147791);
                             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                             r[23] = r[22]->s[1].p;
-                            INK_CALLV(3147790, f_wexpr_246(r[0], r[23]));
-                            INK_CALLV(3147791, f_op1_215(r[0], INT64_C(156)));
+                            INK_CALLV(3147791, f_wexpr_246(r[0], r[23]));
+                            INK_CALLV(3147792, f_op1_215(r[0], INT64_C(156)));
                           } else {
-                            INK_BOUNDS(r[3], INT64_C(0), 3147793);
+                            INK_BOUNDS(r[3], INT64_C(0), 3147794);
                             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                             r[23] = r[22]->s[1].p;
-                            INK_CALLV(3147793, f_wexpr_246(r[0], r[23]));
-                            INK_CALLV(3147794, f_op1_215(r[0], INT64_C(155)));
+                            INK_CALLV(3147794, f_wexpr_246(r[0], r[23]));
+                            INK_CALLV(3147795, f_op1_215(r[0], INT64_C(155)));
                           }
                         }
                       }
@@ -32155,19 +32163,19 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
     }
     t55 = (int32_t)r[4]->s[18].i;
     if (t55) {
-      r[22] = (ink_user_loc = 3147802, f_substr_14(r[11], INT64_C(2), ((int64_t)r[11]->n)));
+      r[22] = (ink_user_loc = 3147803, f_substr_14(r[11], INT64_C(2), ((int64_t)r[11]->n)));
       r[23] = f___str_concat_0(((Obj*)&S674), r[22]);
       r[15] = r[23];
       r[22] = r[4]->s[8].p;
-      t56 = (ink_user_loc = 3147803, f_map_has_Int__267(r[22], r[15]));
+      t56 = (ink_user_loc = 3147804, f_map_has_Int__267(r[22], r[15]));
       if (t56) {
         r[23] = r[3];
         for (t57 = 0; t57 < r[23]->s[1].i; t57++) {
           r[16] = r[23]->s[0].p->s[t57].p;
           r[24] = r[16]->s[1].p;
-          INK_CALLV(3147804, f_wexpr_246(r[0], r[24]));
+          INK_CALLV(3147805, f_wexpr_246(r[0], r[24]));
         }
-        INK_CALLV(3147805, f_call_fn_230(r[0], r[15]));
+        INK_CALLV(3147806, f_call_fn_230(r[0], r[15]));
         { INK_LEAVE(); return; }
       }
       t68 = f___str_eq_1(r[11], ((Obj*)&S675));
@@ -32226,15 +32234,15 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         for (t79 = 0; t79 < r[22]->s[1].i; t79++) {
           r[17] = r[22]->s[0].p->s[t79].p;
           r[23] = r[17]->s[1].p;
-          INK_CALLV(3147810, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147811, f_wexpr_246(r[0], r[23]));
         }
         r[22] = r[4]->s[6].p;
-        r[23] = (ink_user_loc = 3147811, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
+        r[23] = (ink_user_loc = 3147812, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
         r[24] = f___str_concat_0(((Obj*)&S686), r[23]);
-        r[25] = (ink_user_loc = 3147811, f_map_get_Int__187(r[22], r[24]));
-        if (r[25] == NULL) ink_trap(5, 3147811);
+        r[25] = (ink_user_loc = 3147812, f_map_get_Int__187(r[22], r[24]));
+        if (r[25] == NULL) ink_trap(5, 3147812);
         t80 = r[25]->s[0].i;
-        INK_CALLV(3147811, f_call_idx_224(r[0], t80));
+        INK_CALLV(3147812, f_call_idx_224(r[0], t80));
         { INK_LEAVE(); return; }
       }
       t83 = f___str_eq_1(r[11], ((Obj*)&S687));
@@ -32253,15 +32261,15 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         for (t86 = 0; t86 < r[22]->s[1].i; t86++) {
           r[18] = r[22]->s[0].p->s[t86].p;
           r[23] = r[18]->s[1].p;
-          INK_CALLV(3147815, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147816, f_wexpr_246(r[0], r[23]));
         }
         r[22] = r[4]->s[6].p;
-        r[23] = (ink_user_loc = 3147816, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
+        r[23] = (ink_user_loc = 3147817, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
         r[24] = f___str_concat_0(((Obj*)&S686), r[23]);
-        r[25] = (ink_user_loc = 3147816, f_map_get_Int__187(r[22], r[24]));
-        if (r[25] == NULL) ink_trap(5, 3147816);
+        r[25] = (ink_user_loc = 3147817, f_map_get_Int__187(r[22], r[24]));
+        if (r[25] == NULL) ink_trap(5, 3147817);
         t87 = r[25]->s[0].i;
-        INK_CALLV(3147816, f_call_idx_224(r[0], t87));
+        INK_CALLV(3147817, f_call_idx_224(r[0], t87));
         { INK_LEAVE(); return; }
       }
       t100 = f___str_eq_1(r[11], ((Obj*)&S690));
@@ -32330,28 +32338,28 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
         for (t113 = 0; t113 < r[22]->s[1].i; t113++) {
           r[19] = r[22]->s[0].p->s[t113].p;
           r[23] = r[19]->s[1].p;
-          INK_CALLV(3147820, f_wexpr_246(r[0], r[23]));
+          INK_CALLV(3147821, f_wexpr_246(r[0], r[23]));
         }
         r[22] = r[4]->s[6].p;
-        r[23] = (ink_user_loc = 3147821, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
+        r[23] = (ink_user_loc = 3147822, f_substr_14(r[11], INT64_C(1), ((int64_t)r[11]->n)));
         r[24] = f___str_concat_0(((Obj*)&S686), r[23]);
-        r[25] = (ink_user_loc = 3147821, f_map_get_Int__187(r[22], r[24]));
-        if (r[25] == NULL) ink_trap(5, 3147821);
+        r[25] = (ink_user_loc = 3147822, f_map_get_Int__187(r[22], r[24]));
+        if (r[25] == NULL) ink_trap(5, 3147822);
         t114 = r[25]->s[0].i;
-        INK_CALLV(3147821, f_call_idx_224(r[0], t114));
+        INK_CALLV(3147822, f_call_idx_224(r[0], t114));
         { INK_LEAVE(); return; }
       }
     }
     t115 = f___str_eq_1(r[11], ((Obj*)&S703));
     if (t115) {
-      INK_BOUNDS(r[3], INT64_C(0), 3147826);
+      INK_BOUNDS(r[3], INT64_C(0), 3147827);
       r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-      INK_CALLV(3147826, f_wwrap_266(r[0], r[22]));
-      INK_BOUNDS(r[3], INT64_C(1), 3147827);
+      INK_CALLV(3147827, f_wwrap_266(r[0], r[22]));
+      INK_BOUNDS(r[3], INT64_C(1), 3147828);
       r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
       r[23] = r[22]->s[1].p;
-      INK_CALLV(3147827, f_wexpr_246(r[0], r[23]));
-      INK_CALLV(3147828, f_op3_217(r[0], INT64_C(55), INT64_C(3), INT64_C(0)));
+      INK_CALLV(3147828, f_wexpr_246(r[0], r[23]));
+      INK_CALLV(3147829, f_op3_217(r[0], INT64_C(55), INT64_C(3), INT64_C(0)));
       { INK_LEAVE(); return; }
     }
     t116 = f___str_eq_1(r[11], ((Obj*)&S491));
@@ -32359,113 +32367,113 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
       r[22] = ink_list(1, 0);
       r[22]->s[0].p->s[0].i = INT64_C(126);
       r[22]->s[1].i = 1;
-      t117 = INK_CALL(3147832, f_wtmp_231(r[0], r[22]));
+      t117 = INK_CALL(3147833, f_wtmp_231(r[0], r[22]));
       l26 = t117;
-      INK_BOUNDS(r[3], INT64_C(0), 3147833);
+      INK_BOUNDS(r[3], INT64_C(0), 3147834);
       r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
       r[23] = r[22]->s[1].p;
-      INK_CALLV(3147833, f_wexpr_246(r[0], r[23]));
-      INK_CALLV(3147834, f_ltee_221(r[0], l26));
-      INK_CALLV(3147835, f_i64c_223(r[0], INT64_C(2147483632)));
-      INK_CALLV(3147836, f_op1_215(r[0], INT64_C(86)));
-      INK_CALLV(3147837, f_if_trap_229(r[0], INT64_C(8), p4));
-      INK_CALLV(3147838, f_lget_219(r[0], l26));
-      INK_CALLV(3147839, f_op1_215(r[0], INT64_C(167)));
-      INK_CALLV(3147840, f_gc1_226(r[0], INT64_C(7), INT64_C(0)));
+      INK_CALLV(3147834, f_wexpr_246(r[0], r[23]));
+      INK_CALLV(3147835, f_ltee_221(r[0], l26));
+      INK_CALLV(3147836, f_i64c_223(r[0], INT64_C(2147483632)));
+      INK_CALLV(3147837, f_op1_215(r[0], INT64_C(86)));
+      INK_CALLV(3147838, f_if_trap_229(r[0], INT64_C(8), p4));
+      INK_CALLV(3147839, f_lget_219(r[0], l26));
+      INK_CALLV(3147840, f_op1_215(r[0], INT64_C(167)));
+      INK_CALLV(3147841, f_gc1_226(r[0], INT64_C(7), INT64_C(0)));
     } else {
       t118 = f___str_eq_1(r[11], ((Obj*)&S493));
       if (t118) {
-        INK_BOUNDS(r[3], INT64_C(0), 3147842);
+        INK_BOUNDS(r[3], INT64_C(0), 3147843);
         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
         r[23] = r[22]->s[1].p;
-        INK_CALLV(3147842, f_wexpr_246(r[0], r[23]));
-        INK_BOUNDS(r[3], INT64_C(1), 3147843);
+        INK_CALLV(3147843, f_wexpr_246(r[0], r[23]));
+        INK_BOUNDS(r[3], INT64_C(1), 3147844);
         r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
-        INK_CALLV(3147843, f_wwrap_266(r[0], r[22]));
-        INK_BOUNDS(r[3], INT64_C(2), 3147844);
-        r[22] = r[3]->s[0].p->s[INT64_C(2)].p;
         INK_CALLV(3147844, f_wwrap_266(r[0], r[22]));
-        INK_CALLV(3147845, f_gc1_226(r[0], INT64_C(14), INT64_C(0)));
+        INK_BOUNDS(r[3], INT64_C(2), 3147845);
+        r[22] = r[3]->s[0].p->s[INT64_C(2)].p;
+        INK_CALLV(3147845, f_wwrap_266(r[0], r[22]));
+        INK_CALLV(3147846, f_gc1_226(r[0], INT64_C(14), INT64_C(0)));
       } else {
         t119 = f___str_eq_1(r[11], ((Obj*)&S496));
         if (t119) {
-          INK_BOUNDS(r[3], INT64_C(0), 3147847);
+          INK_BOUNDS(r[3], INT64_C(0), 3147848);
           r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147847, f_wexpr_246(r[0], r[23]));
-          INK_BOUNDS(r[3], INT64_C(1), 3147848);
+          INK_CALLV(3147848, f_wexpr_246(r[0], r[23]));
+          INK_BOUNDS(r[3], INT64_C(1), 3147849);
           r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
-          INK_CALLV(3147848, f_wwrap_266(r[0], r[22]));
-          INK_BOUNDS(r[3], INT64_C(2), 3147849);
+          INK_CALLV(3147849, f_wwrap_266(r[0], r[22]));
+          INK_BOUNDS(r[3], INT64_C(2), 3147850);
           r[22] = r[3]->s[0].p->s[INT64_C(2)].p;
           r[23] = r[22]->s[1].p;
-          INK_CALLV(3147849, f_wexpr_246(r[0], r[23]));
-          INK_BOUNDS(r[3], INT64_C(3), 3147850);
+          INK_CALLV(3147850, f_wexpr_246(r[0], r[23]));
+          INK_BOUNDS(r[3], INT64_C(3), 3147851);
           r[22] = r[3]->s[0].p->s[INT64_C(3)].p;
-          INK_CALLV(3147850, f_wwrap_266(r[0], r[22]));
-          INK_BOUNDS(r[3], INT64_C(4), 3147851);
-          r[22] = r[3]->s[0].p->s[INT64_C(4)].p;
           INK_CALLV(3147851, f_wwrap_266(r[0], r[22]));
-          INK_CALLV(3147852, f_gc2_227(r[0], INT64_C(17), INT64_C(0), INT64_C(0)));
+          INK_BOUNDS(r[3], INT64_C(4), 3147852);
+          r[22] = r[3]->s[0].p->s[INT64_C(4)].p;
+          INK_CALLV(3147852, f_wwrap_266(r[0], r[22]));
+          INK_CALLV(3147853, f_gc2_227(r[0], INT64_C(17), INT64_C(0), INT64_C(0)));
         } else {
           t120 = f___str_eq_1(r[11], ((Obj*)&S501));
           if (t120) {
-            INK_BOUNDS(r[3], INT64_C(0), 3147854);
+            INK_BOUNDS(r[3], INT64_C(0), 3147855);
             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-            INK_CALLV(3147854, f_wwrap_266(r[0], r[22]));
-            INK_BOUNDS(r[3], INT64_C(1), 3147855);
-            r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
             INK_CALLV(3147855, f_wwrap_266(r[0], r[22]));
-            INK_CALLV(3147856, f_op3_217(r[0], INT64_C(58), INT64_C(0), INT64_C(0)));
+            INK_BOUNDS(r[3], INT64_C(1), 3147856);
+            r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
+            INK_CALLV(3147856, f_wwrap_266(r[0], r[22]));
+            INK_CALLV(3147857, f_op3_217(r[0], INT64_C(58), INT64_C(0), INT64_C(0)));
           } else {
             t121 = f___str_eq_1(r[11], ((Obj*)&S503));
             if (t121) {
-              INK_BOUNDS(r[3], INT64_C(0), 3147858);
+              INK_BOUNDS(r[3], INT64_C(0), 3147859);
               r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-              INK_CALLV(3147858, f_wwrap_266(r[0], r[22]));
-              INK_BOUNDS(r[3], INT64_C(1), 3147859);
-              r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
               INK_CALLV(3147859, f_wwrap_266(r[0], r[22]));
-              INK_CALLV(3147860, f_op3_217(r[0], INT64_C(54), INT64_C(2), INT64_C(0)));
+              INK_BOUNDS(r[3], INT64_C(1), 3147860);
+              r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
+              INK_CALLV(3147860, f_wwrap_266(r[0], r[22]));
+              INK_CALLV(3147861, f_op3_217(r[0], INT64_C(54), INT64_C(2), INT64_C(0)));
             } else {
               t122 = f___str_eq_1(r[11], ((Obj*)&S505));
               if (t122) {
-                INK_BOUNDS(r[3], INT64_C(0), 3147862);
+                INK_BOUNDS(r[3], INT64_C(0), 3147863);
                 r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                INK_CALLV(3147862, f_wwrap_266(r[0], r[22]));
-                INK_CALLV(3147863, f_op3_217(r[0], INT64_C(45), INT64_C(0), INT64_C(0)));
-                INK_CALLV(3147864, f_op1_215(r[0], INT64_C(173)));
+                INK_CALLV(3147863, f_wwrap_266(r[0], r[22]));
+                INK_CALLV(3147864, f_op3_217(r[0], INT64_C(45), INT64_C(0), INT64_C(0)));
+                INK_CALLV(3147865, f_op1_215(r[0], INT64_C(173)));
               } else {
                 t123 = f___str_eq_1(r[11], ((Obj*)&S507));
                 if (t123) {
-                  INK_BOUNDS(r[3], INT64_C(0), 3147866);
+                  INK_BOUNDS(r[3], INT64_C(0), 3147867);
                   r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                  INK_CALLV(3147866, f_wwrap_266(r[0], r[22]));
-                  INK_CALLV(3147867, f_op3_217(r[0], INT64_C(40), INT64_C(2), INT64_C(0)));
-                  INK_CALLV(3147868, f_op1_215(r[0], INT64_C(173)));
+                  INK_CALLV(3147867, f_wwrap_266(r[0], r[22]));
+                  INK_CALLV(3147868, f_op3_217(r[0], INT64_C(40), INT64_C(2), INT64_C(0)));
+                  INK_CALLV(3147869, f_op1_215(r[0], INT64_C(173)));
                 } else {
                   t124 = f___str_eq_1(r[11], ((Obj*)&S509));
                   if (t124) {
-                    INK_BOUNDS(r[3], INT64_C(0), 3147870);
+                    INK_BOUNDS(r[3], INT64_C(0), 3147871);
                     r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                    INK_CALLV(3147870, f_wwrap_266(r[0], r[22]));
-                    INK_CALLV(3147871, f_op3_217(r[0], INT64_C(41), INT64_C(3), INT64_C(0)));
+                    INK_CALLV(3147871, f_wwrap_266(r[0], r[22]));
+                    INK_CALLV(3147872, f_op3_217(r[0], INT64_C(41), INT64_C(3), INT64_C(0)));
                   } else {
                     t125 = f___str_eq_1(r[11], ((Obj*)&S511));
                     if (t125) {
-                      INK_BOUNDS(r[3], INT64_C(0), 3147873);
+                      INK_BOUNDS(r[3], INT64_C(0), 3147874);
                       r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                       r[23] = r[22]->s[1].p;
-                      INK_CALLV(3147873, f_wexpr_246(r[0], r[23]));
-                      INK_CALLV(3147874, f_op1_215(r[0], INT64_C(189)));
+                      INK_CALLV(3147874, f_wexpr_246(r[0], r[23]));
+                      INK_CALLV(3147875, f_op1_215(r[0], INT64_C(189)));
                     } else {
                       t126 = f___str_eq_1(r[11], ((Obj*)&S513));
                       if (t126) {
-                        INK_BOUNDS(r[3], INT64_C(0), 3147876);
+                        INK_BOUNDS(r[3], INT64_C(0), 3147877);
                         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
                         r[23] = r[22]->s[1].p;
-                        INK_CALLV(3147876, f_wexpr_246(r[0], r[23]));
-                        INK_CALLV(3147877, f_op1_215(r[0], INT64_C(191)));
+                        INK_CALLV(3147877, f_wexpr_246(r[0], r[23]));
+                        INK_CALLV(3147878, f_op1_215(r[0], INT64_C(191)));
                       } else {
                         t130 = f___str_eq_1(r[11], ((Obj*)&S519));
                         t129 = t130;
@@ -32487,88 +32495,88 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
                           r[22] = r[3];
                           for (t134 = 0; t134 < r[22]->s[1].i; t134++) {
                             r[20] = r[22]->s[0].p->s[t134].p;
-                            INK_CALLV(3147879, f_wwrap_266(r[0], r[20]));
+                            INK_CALLV(3147880, f_wwrap_266(r[0], r[20]));
                           }
-                          t135 = (ink_user_loc = 3147880, f_ends_with_23(r[11], ((Obj*)&S704)));
+                          t135 = (ink_user_loc = 3147881, f_ends_with_23(r[11], ((Obj*)&S704)));
                           if (t135) {
                             r[22] = r[4]->s[6].p;
-                            r[23] = (ink_user_loc = 3147881, f_map_get_Int__187(r[22], ((Obj*)&S705)));
-                            if (r[23] == NULL) ink_trap(5, 3147881);
+                            r[23] = (ink_user_loc = 3147882, f_map_get_Int__187(r[22], ((Obj*)&S705)));
+                            if (r[23] == NULL) ink_trap(5, 3147882);
                             t136 = r[23]->s[0].i;
-                            INK_CALLV(3147881, f_call_idx_224(r[0], t136));
+                            INK_CALLV(3147882, f_call_idx_224(r[0], t136));
                           } else {
                             r[22] = r[4]->s[6].p;
-                            r[23] = (ink_user_loc = 3147883, f_map_get_Int__187(r[22], ((Obj*)&S706)));
-                            if (r[23] == NULL) ink_trap(5, 3147883);
+                            r[23] = (ink_user_loc = 3147884, f_map_get_Int__187(r[22], ((Obj*)&S706)));
+                            if (r[23] == NULL) ink_trap(5, 3147884);
                             t137 = r[23]->s[0].i;
-                            INK_CALLV(3147883, f_call_idx_224(r[0], t137));
+                            INK_CALLV(3147884, f_call_idx_224(r[0], t137));
                           }
-                          INK_CALLV(3147885, f_op1_215(r[0], INT64_C(173)));
+                          INK_CALLV(3147886, f_op1_215(r[0], INT64_C(173)));
                         } else {
                           t138 = f___str_eq_1(r[11], ((Obj*)&S546));
                           if (t138) {
-                            INK_CALLV(3147888, f_i32c_222(r[0], INT64_C(3)));
-                            INK_CALLV(3147889, f_i32c_222(r[0], INT64_C(0)));
-                            INK_BOUNDS(r[3], INT64_C(0), 3147890);
+                            INK_CALLV(3147889, f_i32c_222(r[0], INT64_C(3)));
+                            INK_CALLV(3147890, f_i32c_222(r[0], INT64_C(0)));
+                            INK_BOUNDS(r[3], INT64_C(0), 3147891);
                             r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                            INK_CALLV(3147890, f_wwrap_266(r[0], r[22]));
-                            INK_BOUNDS(r[3], INT64_C(1), 3147891);
-                            r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
                             INK_CALLV(3147891, f_wwrap_266(r[0], r[22]));
-                            INK_BOUNDS(r[3], INT64_C(2), 3147892);
-                            r[22] = r[3]->s[0].p->s[INT64_C(2)].p;
+                            INK_BOUNDS(r[3], INT64_C(1), 3147892);
+                            r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
                             INK_CALLV(3147892, f_wwrap_266(r[0], r[22]));
-                            INK_BOUNDS(r[3], INT64_C(3), 3147893);
-                            r[22] = r[3]->s[0].p->s[INT64_C(3)].p;
-                            r[23] = r[22]->s[1].p;
-                            INK_CALLV(3147893, f_wexpr_246(r[0], r[23]));
+                            INK_BOUNDS(r[3], INT64_C(2), 3147893);
+                            r[22] = r[3]->s[0].p->s[INT64_C(2)].p;
+                            INK_CALLV(3147893, f_wwrap_266(r[0], r[22]));
                             INK_BOUNDS(r[3], INT64_C(3), 3147894);
                             r[22] = r[3]->s[0].p->s[INT64_C(3)].p;
                             r[23] = r[22]->s[1].p;
                             INK_CALLV(3147894, f_wexpr_246(r[0], r[23]));
-                            INK_CALLV(3147895, f_i32c_222(r[0], INT64_C(0)));
-                            INK_CALLV(3147896, f_i32c_222(r[0], INT64_C(12)));
+                            INK_BOUNDS(r[3], INT64_C(3), 3147895);
+                            r[22] = r[3]->s[0].p->s[INT64_C(3)].p;
+                            r[23] = r[22]->s[1].p;
+                            INK_CALLV(3147895, f_wexpr_246(r[0], r[23]));
+                            INK_CALLV(3147896, f_i32c_222(r[0], INT64_C(0)));
+                            INK_CALLV(3147897, f_i32c_222(r[0], INT64_C(12)));
                             r[22] = r[4]->s[6].p;
-                            r[23] = (ink_user_loc = 3147897, f_map_get_Int__187(r[22], ((Obj*)&S707)));
-                            if (r[23] == NULL) ink_trap(5, 3147897);
+                            r[23] = (ink_user_loc = 3147898, f_map_get_Int__187(r[22], ((Obj*)&S707)));
+                            if (r[23] == NULL) ink_trap(5, 3147898);
                             t139 = r[23]->s[0].i;
-                            INK_CALLV(3147897, f_call_idx_224(r[0], t139));
-                            INK_CALLV(3147898, f_op1_215(r[0], INT64_C(173)));
+                            INK_CALLV(3147898, f_call_idx_224(r[0], t139));
+                            INK_CALLV(3147899, f_op1_215(r[0], INT64_C(173)));
                           } else {
                             t140 = f___str_eq_1(r[11], ((Obj*)&S540));
                             if (t140) {
-                              INK_BOUNDS(r[3], INT64_C(0), 3147900);
+                              INK_BOUNDS(r[3], INT64_C(0), 3147901);
                               r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                              INK_CALLV(3147900, f_wwrap_266(r[0], r[22]));
+                              INK_CALLV(3147901, f_wwrap_266(r[0], r[22]));
                               r[22] = r[4]->s[6].p;
-                              r[23] = (ink_user_loc = 3147901, f_map_get_Int__187(r[22], ((Obj*)&S708)));
-                              if (r[23] == NULL) ink_trap(5, 3147901);
+                              r[23] = (ink_user_loc = 3147902, f_map_get_Int__187(r[22], ((Obj*)&S708)));
+                              if (r[23] == NULL) ink_trap(5, 3147902);
                               t141 = r[23]->s[0].i;
-                              INK_CALLV(3147901, f_call_idx_224(r[0], t141));
-                              INK_CALLV(3147902, f_op1_215(r[0], INT64_C(173)));
+                              INK_CALLV(3147902, f_call_idx_224(r[0], t141));
+                              INK_CALLV(3147903, f_op1_215(r[0], INT64_C(173)));
                             } else {
                               t142 = f___str_eq_1(r[11], ((Obj*)&S543));
                               if (t142) {
-                                INK_CALLV(3147905, f_i64c_223(r[0], (-INT64_C(1))));
+                                INK_CALLV(3147906, f_i64c_223(r[0], (-INT64_C(1))));
                               } else {
-                                t146 = (ink_user_loc = 3147906, f_starts_with_22(r[11], ((Obj*)&S558)));
+                                t146 = (ink_user_loc = 3147907, f_starts_with_22(r[11], ((Obj*)&S558)));
                                 t145 = t146;
                                 if (!t145) {
-                                  t147 = (ink_user_loc = 3147906, f_starts_with_22(r[11], ((Obj*)&S709)));
+                                  t147 = (ink_user_loc = 3147907, f_starts_with_22(r[11], ((Obj*)&S709)));
                                   t145 = t147;
                                 }
                                 t144 = t145;
                                 if (!t144) {
-                                  t148 = (ink_user_loc = 3147906, f_starts_with_22(r[11], ((Obj*)&S557)));
+                                  t148 = (ink_user_loc = 3147907, f_starts_with_22(r[11], ((Obj*)&S557)));
                                   t144 = t148;
                                 }
                                 t143 = t144;
                                 if (!t143) {
-                                  t149 = (ink_user_loc = 3147906, f_starts_with_22(r[11], ((Obj*)&S554)));
+                                  t149 = (ink_user_loc = 3147907, f_starts_with_22(r[11], ((Obj*)&S554)));
                                   t143 = t149;
                                 }
                                 if (t143) {
-                                  INK_CALLV(3147908, f_i64c_223(r[0], (-INT64_C(8))));
+                                  INK_CALLV(3147909, f_i64c_223(r[0], (-INT64_C(8))));
                                 } else {
                                   t152 = f___str_eq_1(r[11], ((Obj*)&S559));
                                   t151 = t152;
@@ -32582,12 +32590,12 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
                                     t150 = t154;
                                   }
                                   if (t150) {
-                                    INK_BOUNDS(r[3], INT64_C(0), 3147910);
+                                    INK_BOUNDS(r[3], INT64_C(0), 3147911);
                                     r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                                    INK_CALLV(3147910, f_wwrap_266(r[0], r[22]));
-                                    INK_BOUNDS(r[3], INT64_C(1), 3147911);
-                                    r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
                                     INK_CALLV(3147911, f_wwrap_266(r[0], r[22]));
+                                    INK_BOUNDS(r[3], INT64_C(1), 3147912);
+                                    r[22] = r[3]->s[0].p->s[INT64_C(1)].p;
+                                    INK_CALLV(3147912, f_wwrap_266(r[0], r[22]));
                                     r[21] = ((Obj*)&S710);
                                     t155 = f___str_eq_1(r[11], ((Obj*)&S559));
                                     if (t155) {
@@ -32598,11 +32606,11 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
                                       r[21] = ((Obj*)&S712);
                                     }
                                     r[22] = r[4]->s[6].p;
-                                    r[23] = (ink_user_loc = 3147915, f_map_get_Int__187(r[22], r[21]));
-                                    if (r[23] == NULL) ink_trap(5, 3147915);
+                                    r[23] = (ink_user_loc = 3147916, f_map_get_Int__187(r[22], r[21]));
+                                    if (r[23] == NULL) ink_trap(5, 3147916);
                                     t157 = r[23]->s[0].i;
-                                    INK_CALLV(3147915, f_call_idx_224(r[0], t157));
-                                    INK_CALLV(3147916, f_op1_215(r[0], INT64_C(173)));
+                                    INK_CALLV(3147916, f_call_idx_224(r[0], t157));
+                                    INK_CALLV(3147917, f_op1_215(r[0], INT64_C(173)));
                                   } else {
                                     t163 = f___str_eq_1(r[11], ((Obj*)&S529));
                                     t162 = t163;
@@ -32631,7 +32639,7 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
                                       t158 = t168;
                                     }
                                     if (t158) {
-                                      INK_CALLV(3147918, f_i64c_223(r[0], (-INT64_C(8))));
+                                      INK_CALLV(3147919, f_i64c_223(r[0], (-INT64_C(8))));
                                     } else {
                                       t170 = f___str_eq_1(r[11], ((Obj*)&S525));
                                       t169 = t170;
@@ -32642,24 +32650,24 @@ static void f_wcall_265(Obj* p0, Obj* p1, Obj* p2, Obj* p3, int64_t p4) {
                                       if (t169) {
                                         t172 = f___str_eq_1(r[11], ((Obj*)&S527));
                                         if (t172) {
-                                          INK_CALLV(3147921, f_i32c_222(r[0], INT64_C(0)));
+                                          INK_CALLV(3147922, f_i32c_222(r[0], INT64_C(0)));
                                         } else {
-                                          INK_CALLV(3147921, f_i32c_222(r[0], INT64_C(1)));
+                                          INK_CALLV(3147922, f_i32c_222(r[0], INT64_C(1)));
                                         }
-                                        INK_CALLV(3147922, f_i64c_223(r[0], INT64_C(1)));
-                                        INK_BOUNDS(r[3], INT64_C(0), 3147923);
+                                        INK_CALLV(3147923, f_i64c_223(r[0], INT64_C(1)));
+                                        INK_BOUNDS(r[3], INT64_C(0), 3147924);
                                         r[22] = r[3]->s[0].p->s[INT64_C(0)].p;
-                                        INK_CALLV(3147923, f_wwrap_266(r[0], r[22]));
+                                        INK_CALLV(3147924, f_wwrap_266(r[0], r[22]));
                                         r[22] = r[4]->s[6].p;
-                                        r[23] = (ink_user_loc = 3147924, f_map_get_Int__187(r[22], ((Obj*)&S713)));
-                                        if (r[23] == NULL) ink_trap(5, 3147924);
+                                        r[23] = (ink_user_loc = 3147925, f_map_get_Int__187(r[22], ((Obj*)&S713)));
+                                        if (r[23] == NULL) ink_trap(5, 3147925);
                                         t173 = r[23]->s[0].i;
-                                        INK_CALLV(3147924, f_call_idx_224(r[0], t173));
-                                        INK_CALLV(3147925, f_op1_215(r[0], INT64_C(173)));
+                                        INK_CALLV(3147925, f_call_idx_224(r[0], t173));
+                                        INK_CALLV(3147926, f_op1_215(r[0], INT64_C(173)));
                                       } else {
                                         r[22] = f___str_concat_0(((Obj*)&S714), r[11]);
                                         f___panic_store_4(r[22]);
-                                        ink_trap(6, 3147927);
+                                        ink_trap(6, 3147928);
                                       }
                                     }
                                   }
@@ -32692,7 +32700,7 @@ static void f_wblock_255(Obj* p0, Obj* p1) {
     r[3] = r[1];
     for (t0 = 0; t0 < r[3]->s[1].i; t0++) {
       r[2] = r[3]->s[0].p->s[t0].p;
-      INK_CALLV(3147934, f_wstmt_268(r[0], r[2]));
+      INK_CALLV(3147935, f_wstmt_268(r[0], r[2]));
     }
   INK_LEAVE();
 #undef INK_LEAVE
@@ -32812,96 +32820,96 @@ static void f_wstmt_268(Obj* p0, Obj* p1) {
     r[25] = r[0]->s[0].p;
     r[2] = r[25];
     r[25] = r[1]->s[1].p;
-    t0 = INK_CALL(3147939, f_wloc_233(r[0], r[25]));
+    t0 = INK_CALL(3147940, f_wloc_233(r[0], r[25]));
     l3 = t0;
     r[25] = r[1]->s[0].p;
     if (r[25]->s[0].i == 0) {
       l4 = (int32_t)r[25]->s[1].i;
       r[3] = r[25]->s[2].p;
       r[4] = r[25]->s[4].p;
-      INK_CALLV(3147942, f_wexpr_246(r[0], r[4]));
+      INK_CALLV(3147943, f_wexpr_246(r[0], r[4]));
       r[26] = r[4]->s[2].p;
-      t1 = INK_CALL(3147943, f_tk_78(r[26]));
+      t1 = INK_CALL(3147944, f_tk_78(r[26]));
       if ((t1 == INT64_C(6))) {
         { INK_LEAVE(); return; }
       }
       t3 = (!l4);
       if (t3) {
         r[26] = r[4]->s[2].p;
-        t4 = INK_CALL(3147944, f_tk_78(r[26]));
+        t4 = INK_CALL(3147945, f_tk_78(r[26]));
         t3 = (t4 == INT64_C(1));
       }
       t2 = t3;
       if (t2) {
-        t5 = INK_CALL(3147944, f_rng_239(r[0], r[4]));
+        t5 = INK_CALL(3147945, f_rng_239(r[0], r[4]));
         t2 = t5;
       }
       if (t2) {
         r[27] = r[0]->s[7].p;
         t6 = r[1]->s[2].i;
-        INK_BOUNDS(r[27], t6, 3147945);
+        INK_BOUNDS(r[27], t6, 3147946);
         BYTES(r[27]->s[0].p)[t6] = 1;
         r[27] = r[0]->s[8].p;
         t7 = r[1]->s[2].i;
         t8 = r[4]->s[10].i;
-        INK_BOUNDS(r[27], t7, 3147946);
+        INK_BOUNDS(r[27], t7, 3147947);
         r[27]->s[0].p->s[t7].i = t8;
         r[27] = r[0]->s[9].p;
         t9 = r[1]->s[2].i;
         t10 = r[4]->s[11].i;
-        INK_BOUNDS(r[27], t9, 3147947);
+        INK_BOUNDS(r[27], t9, 3147948);
         r[27]->s[0].p->s[t9].i = t10;
       }
       t11 = f___str_eq_1(r[3], ((Obj*)&S323));
       if (t11) {
-        INK_CALLV(3147949, f_op1_215(r[0], INT64_C(26)));
+        INK_CALLV(3147950, f_op1_215(r[0], INT64_C(26)));
       } else {
         r[26] = r[0]->s[4].p;
         t12 = r[1]->s[2].i;
-        INK_BOUNDS(r[26], t12, 3147949);
+        INK_BOUNDS(r[26], t12, 3147950);
         t13 = r[26]->s[0].p->s[t12].i;
-        INK_CALLV(3147949, f_lset_220(r[0], t13));
+        INK_CALLV(3147950, f_lset_220(r[0], t13));
       }
     } else if (r[25]->s[0].i == 1) {
       r[5] = r[25]->s[1].p;
       r[6] = r[25]->s[2].p;
       r[7] = r[25]->s[3].p;
-      INK_CALLV(3147951, f_wassign_269(r[0], r[1], r[5], r[6], r[7], l3));
+      INK_CALLV(3147952, f_wassign_269(r[0], r[1], r[5], r[6], r[7], l3));
     } else if (r[25]->s[0].i == 2) {
       r[8] = r[25]->s[1].p;
       r[9] = r[25]->s[2].p;
       r[10] = r[25]->s[3].p;
-      INK_CALLV(3147953, f_wexpr_246(r[0], r[8]));
-      INK_CALLV(3147954, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
+      INK_CALLV(3147954, f_wexpr_246(r[0], r[8]));
+      INK_CALLV(3147955, f_op2_216(r[0], INT64_C(4), INT64_C(64)));
       t14 = r[0]->s[15].i;
-      t15 = ink_add(t14, INT64_C(1), 3147955);
+      t15 = ink_add(t14, INT64_C(1), 3147956);
       r[0]->s[15].i = t15;
-      INK_CALLV(3147956, f_wblock_255(r[0], r[9]));
+      INK_CALLV(3147957, f_wblock_255(r[0], r[9]));
       if (r[10] != NULL) {
         r[11] = r[10];
-        INK_CALLV(3147959, f_op1_215(r[0], INT64_C(5)));
-        INK_CALLV(3147960, f_wblock_255(r[0], r[11]));
+        INK_CALLV(3147960, f_op1_215(r[0], INT64_C(5)));
+        INK_CALLV(3147961, f_wblock_255(r[0], r[11]));
       } else if (r[10] == NULL) {
       }
-      INK_CALLV(3147964, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147965, f_op1_215(r[0], INT64_C(11)));
       t16 = r[0]->s[15].i;
-      t17 = ink_sub(t16, INT64_C(1), 3147965);
+      t17 = ink_sub(t16, INT64_C(1), 3147966);
       r[0]->s[15].i = t17;
     } else if (r[25]->s[0].i == 3) {
       r[12] = r[25]->s[1].p;
       r[13] = r[25]->s[2].p;
-      INK_CALLV(3147968, f_hoist_invariants_253(r[0], r[13], r[12], (-INT64_C(1))));
-      INK_CALLV(3147969, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+      INK_CALLV(3147969, f_hoist_invariants_253(r[0], r[13], r[12], (-INT64_C(1))));
+      INK_CALLV(3147970, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
       t18 = r[0]->s[15].i;
-      t19 = ink_add(t18, INT64_C(1), 3147970);
+      t19 = ink_add(t18, INT64_C(1), 3147971);
       r[0]->s[15].i = t19;
-      INK_CALLV(3147971, f_op2_216(r[0], INT64_C(3), INT64_C(64)));
+      INK_CALLV(3147972, f_op2_216(r[0], INT64_C(3), INT64_C(64)));
       t20 = r[0]->s[15].i;
-      t21 = ink_add(t20, INT64_C(1), 3147972);
+      t21 = ink_add(t20, INT64_C(1), 3147973);
       r[0]->s[15].i = t21;
       r[26] = r[0]->s[10].p;
       t22 = r[0]->s[15].i;
-      t23 = ink_sub(t22, INT64_C(1), 3147973);
+      t23 = ink_sub(t22, INT64_C(1), 3147974);
       ink_push(r[26], VI(t23), 0);
       r[26] = r[0]->s[11].p;
       t24 = r[0]->s[15].i;
@@ -32914,22 +32922,22 @@ static void f_wstmt_268(Obj* p0, Obj* p1) {
       } else {
       }
       if ((!l16)) {
-        INK_CALLV(3147981, f_wexpr_246(r[0], r[12]));
-        INK_CALLV(3147982, f_op3_217(r[0], INT64_C(69), INT64_C(13), INT64_C(1)));
+        INK_CALLV(3147982, f_wexpr_246(r[0], r[12]));
+        INK_CALLV(3147983, f_op3_217(r[0], INT64_C(69), INT64_C(13), INT64_C(1)));
       }
-      INK_CALLV(3147984, f_wblock_255(r[0], r[13]));
-      INK_CALLV(3147985, f_op2_216(r[0], INT64_C(12), INT64_C(0)));
+      INK_CALLV(3147985, f_wblock_255(r[0], r[13]));
+      INK_CALLV(3147986, f_op2_216(r[0], INT64_C(12), INT64_C(0)));
       r[26] = r[0]->s[10].p;
-      t25 = ink_pop(r[26], 0, 3147986).i;
+      t25 = ink_pop(r[26], 0, 3147987).i;
       r[26] = r[0]->s[11].p;
-      t26 = ink_pop(r[26], 0, 3147987).i;
-      INK_CALLV(3147988, f_op1_215(r[0], INT64_C(11)));
+      t26 = ink_pop(r[26], 0, 3147988).i;
+      INK_CALLV(3147989, f_op1_215(r[0], INT64_C(11)));
       t27 = r[0]->s[15].i;
-      t28 = ink_sub(t27, INT64_C(1), 3147989);
+      t28 = ink_sub(t27, INT64_C(1), 3147990);
       r[0]->s[15].i = t28;
-      INK_CALLV(3147990, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3147991, f_op1_215(r[0], INT64_C(11)));
       t29 = r[0]->s[15].i;
-      t30 = ink_sub(t29, INT64_C(1), 3147991);
+      t30 = ink_sub(t29, INT64_C(1), 3147992);
       r[0]->s[15].i = t30;
     } else if (r[25]->s[0].i == 4) {
       r[14] = r[25]->s[2].p;
@@ -32937,40 +32945,40 @@ static void f_wstmt_268(Obj* p0, Obj* p1) {
       r[16] = r[25]->s[4].p;
       r[26] = r[0]->s[4].p;
       t31 = r[1]->s[2].i;
-      INK_BOUNDS(r[26], t31, 3147994);
+      INK_BOUNDS(r[26], t31, 3147995);
       t32 = r[26]->s[0].p->s[t31].i;
       l23 = t32;
       r[26] = ink_list(1, 0);
       r[26]->s[0].p->s[0].i = INT64_C(126);
       r[26]->s[1].i = 1;
-      t33 = INK_CALL(3147995, f_wtmp_231(r[0], r[26]));
+      t33 = INK_CALL(3147996, f_wtmp_231(r[0], r[26]));
       l24 = t33;
-      INK_CALLV(3147996, f_wexpr_246(r[0], r[14]));
-      INK_CALLV(3147997, f_lset_220(r[0], l23));
-      INK_CALLV(3147998, f_wexpr_246(r[0], r[15]));
-      INK_CALLV(3147999, f_lset_220(r[0], l24));
+      INK_CALLV(3147997, f_wexpr_246(r[0], r[14]));
+      INK_CALLV(3147998, f_lset_220(r[0], l23));
+      INK_CALLV(3147999, f_wexpr_246(r[0], r[15]));
+      INK_CALLV(3148000, f_lset_220(r[0], l24));
       l25 = INT64_MIN;
-      t34 = INK_CALL(3148002, f_rng_239(r[0], r[14]));
+      t34 = INK_CALL(3148003, f_rng_239(r[0], r[14]));
       if (t34) {
         t35 = r[14]->s[10].i;
         l25 = t35;
       }
-      t36 = ink_sub(INT64_C(9223372036854775807), INT64_C(1), 3148003);
+      t36 = ink_sub(INT64_C(9223372036854775807), INT64_C(1), 3148004);
       l26 = t36;
-      t37 = INK_CALL(3148004, f_rng_239(r[0], r[15]));
+      t37 = INK_CALL(3148005, f_rng_239(r[0], r[15]));
       if (t37) {
         t38 = r[15]->s[11].i;
         if ((t38 == INT64_MIN)) {
           l26 = INT64_MIN;
         } else {
           t39 = r[15]->s[11].i;
-          t40 = ink_sub(t39, INT64_C(1), 3148006);
+          t40 = ink_sub(t39, INT64_C(1), 3148007);
           l26 = t40;
         }
       }
       t41 = (l25 <= l26);
       if (t41) {
-        t43 = INK_CALL(3148008, f_rng_239(r[0], r[15]));
+        t43 = INK_CALL(3148009, f_rng_239(r[0], r[15]));
         t42 = t43;
         if (t42) {
           t44 = r[15]->s[11].i;
@@ -32981,151 +32989,151 @@ static void f_wstmt_268(Obj* p0, Obj* p1) {
       if (t41) {
         r[26] = r[0]->s[7].p;
         t45 = r[1]->s[2].i;
-        INK_BOUNDS(r[26], t45, 3148009);
+        INK_BOUNDS(r[26], t45, 3148010);
         BYTES(r[26]->s[0].p)[t45] = 1;
         r[26] = r[0]->s[8].p;
         t46 = r[1]->s[2].i;
-        INK_BOUNDS(r[26], t46, 3148010);
+        INK_BOUNDS(r[26], t46, 3148011);
         r[26]->s[0].p->s[t46].i = l25;
         r[26] = r[0]->s[9].p;
         t47 = r[1]->s[2].i;
-        INK_BOUNDS(r[26], t47, 3148011);
+        INK_BOUNDS(r[26], t47, 3148012);
         r[26]->s[0].p->s[t47].i = l26;
       }
       t48 = r[1]->s[2].i;
-      INK_CALLV(3148013, f_hoist_invariants_253(r[0], r[16], NULL, t48));
-      t49 = INK_CALL(3148014, f_wfor_versioned_256(r[0], r[1], l23, l24, r[16]));
+      INK_CALLV(3148014, f_hoist_invariants_253(r[0], r[16], NULL, t48));
+      t49 = INK_CALL(3148015, f_wfor_versioned_256(r[0], r[1], l23, l24, r[16]));
       if ((!t49)) {
-        INK_CALLV(3148014, f_wfor_loop_254(r[0], l23, l24, r[16]));
+        INK_CALLV(3148015, f_wfor_loop_254(r[0], l23, l24, r[16]));
       }
     } else if (r[25]->s[0].i == 5) {
       r[17] = r[25]->s[2].p;
       r[18] = r[25]->s[3].p;
       r[26] = r[17]->s[2].p;
-      r[27] = INK_CALL(3148017, f_inner_of_143(r[26]));
+      r[27] = INK_CALL(3148018, f_inner_of_143(r[26]));
       r[19] = r[27];
-      t50 = INK_CALL(3148018, f_list_idx_188(r[2], r[19]));
+      t50 = INK_CALL(3148019, f_list_idx_188(r[2], r[19]));
       l30 = t50;
-      t51 = INK_CALL(3148019, f_array_idx_186(r[2], r[19]));
+      t51 = INK_CALL(3148020, f_array_idx_186(r[2], r[19]));
       l31 = t51;
       r[26] = r[0]->s[4].p;
       t52 = r[1]->s[2].i;
-      INK_BOUNDS(r[26], t52, 3148020);
+      INK_BOUNDS(r[26], t52, 3148021);
       t53 = r[26]->s[0].p->s[t52].i;
       l32 = t53;
-      r[26] = INK_CALL(3148021, f_ref_type_177(l30));
-      t54 = INK_CALL(3148021, f_wtmp_231(r[0], r[26]));
+      r[26] = INK_CALL(3148022, f_ref_type_177(l30));
+      t54 = INK_CALL(3148022, f_wtmp_231(r[0], r[26]));
       l33 = t54;
       r[26] = ink_list(1, 0);
       r[26]->s[0].p->s[0].i = INT64_C(127);
       r[26]->s[1].i = 1;
-      t55 = INK_CALL(3148022, f_wtmp_231(r[0], r[26]));
+      t55 = INK_CALL(3148023, f_wtmp_231(r[0], r[26]));
       l34 = t55;
-      INK_CALLV(3148023, f_wexpr_246(r[0], r[17]));
-      INK_CALLV(3148024, f_lset_220(r[0], l33));
+      INK_CALLV(3148024, f_wexpr_246(r[0], r[17]));
+      INK_CALLV(3148025, f_lset_220(r[0], l33));
       t56 = r[1]->s[2].i;
-      INK_CALLV(3148025, f_hoist_invariants_253(r[0], r[18], NULL, t56));
-      INK_CALLV(3148026, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+      INK_CALLV(3148026, f_hoist_invariants_253(r[0], r[18], NULL, t56));
+      INK_CALLV(3148027, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
       t57 = r[0]->s[15].i;
-      t58 = ink_add(t57, INT64_C(1), 3148027);
+      t58 = ink_add(t57, INT64_C(1), 3148028);
       r[0]->s[15].i = t58;
-      INK_CALLV(3148028, f_op2_216(r[0], INT64_C(3), INT64_C(64)));
+      INK_CALLV(3148029, f_op2_216(r[0], INT64_C(3), INT64_C(64)));
       t59 = r[0]->s[15].i;
-      t60 = ink_add(t59, INT64_C(1), 3148029);
+      t60 = ink_add(t59, INT64_C(1), 3148030);
       r[0]->s[15].i = t60;
-      INK_CALLV(3148030, f_lget_219(r[0], l34));
-      INK_CALLV(3148031, f_lget_219(r[0], l33));
-      INK_CALLV(3148032, f_gc2_227(r[0], INT64_C(2), l30, INT64_C(1)));
-      INK_CALLV(3148033, f_op3_217(r[0], INT64_C(79), INT64_C(13), INT64_C(1)));
-      INK_CALLV(3148034, f_lget_219(r[0], l33));
-      INK_CALLV(3148035, f_gc2_227(r[0], INT64_C(2), l30, INT64_C(0)));
-      INK_CALLV(3148036, f_lget_219(r[0], l34));
-      t61 = INK_CALL(3148037, f_get_op_183(r[19]));
-      INK_CALLV(3148037, f_gc1_226(r[0], t61, l31));
-      INK_CALLV(3148038, f_lset_220(r[0], l32));
-      INK_CALLV(3148039, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+      INK_CALLV(3148031, f_lget_219(r[0], l34));
+      INK_CALLV(3148032, f_lget_219(r[0], l33));
+      INK_CALLV(3148033, f_gc2_227(r[0], INT64_C(2), l30, INT64_C(1)));
+      INK_CALLV(3148034, f_op3_217(r[0], INT64_C(79), INT64_C(13), INT64_C(1)));
+      INK_CALLV(3148035, f_lget_219(r[0], l33));
+      INK_CALLV(3148036, f_gc2_227(r[0], INT64_C(2), l30, INT64_C(0)));
+      INK_CALLV(3148037, f_lget_219(r[0], l34));
+      t61 = INK_CALL(3148038, f_get_op_183(r[19]));
+      INK_CALLV(3148038, f_gc1_226(r[0], t61, l31));
+      INK_CALLV(3148039, f_lset_220(r[0], l32));
+      INK_CALLV(3148040, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
       t62 = r[0]->s[15].i;
-      t63 = ink_add(t62, INT64_C(1), 3148040);
+      t63 = ink_add(t62, INT64_C(1), 3148041);
       r[0]->s[15].i = t63;
       r[26] = r[0]->s[10].p;
       t64 = r[0]->s[15].i;
-      t65 = ink_sub(t64, INT64_C(2), 3148041);
+      t65 = ink_sub(t64, INT64_C(2), 3148042);
       ink_push(r[26], VI(t65), 0);
       r[26] = r[0]->s[11].p;
       t66 = r[0]->s[15].i;
       ink_push(r[26], VI(t66), 0);
-      INK_CALLV(3148043, f_wblock_255(r[0], r[18]));
+      INK_CALLV(3148044, f_wblock_255(r[0], r[18]));
       r[26] = r[0]->s[10].p;
-      t67 = ink_pop(r[26], 0, 3148044).i;
+      t67 = ink_pop(r[26], 0, 3148045).i;
       r[26] = r[0]->s[11].p;
-      t68 = ink_pop(r[26], 0, 3148045).i;
-      INK_CALLV(3148046, f_op1_215(r[0], INT64_C(11)));
+      t68 = ink_pop(r[26], 0, 3148046).i;
+      INK_CALLV(3148047, f_op1_215(r[0], INT64_C(11)));
       t69 = r[0]->s[15].i;
-      t70 = ink_sub(t69, INT64_C(1), 3148047);
+      t70 = ink_sub(t69, INT64_C(1), 3148048);
       r[0]->s[15].i = t70;
-      INK_CALLV(3148048, f_lget_219(r[0], l34));
-      INK_CALLV(3148049, f_i32c_222(r[0], INT64_C(1)));
-      INK_CALLV(3148050, f_op1_215(r[0], INT64_C(106)));
-      INK_CALLV(3148051, f_lset_220(r[0], l34));
-      INK_CALLV(3148052, f_op2_216(r[0], INT64_C(12), INT64_C(0)));
-      INK_CALLV(3148053, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3148049, f_lget_219(r[0], l34));
+      INK_CALLV(3148050, f_i32c_222(r[0], INT64_C(1)));
+      INK_CALLV(3148051, f_op1_215(r[0], INT64_C(106)));
+      INK_CALLV(3148052, f_lset_220(r[0], l34));
+      INK_CALLV(3148053, f_op2_216(r[0], INT64_C(12), INT64_C(0)));
+      INK_CALLV(3148054, f_op1_215(r[0], INT64_C(11)));
       t71 = r[0]->s[15].i;
-      t72 = ink_sub(t71, INT64_C(1), 3148054);
+      t72 = ink_sub(t71, INT64_C(1), 3148055);
       r[0]->s[15].i = t72;
-      INK_CALLV(3148055, f_op1_215(r[0], INT64_C(11)));
+      INK_CALLV(3148056, f_op1_215(r[0], INT64_C(11)));
       t73 = r[0]->s[15].i;
-      t74 = ink_sub(t73, INT64_C(1), 3148056);
+      t74 = ink_sub(t73, INT64_C(1), 3148057);
       r[0]->s[15].i = t74;
-      INK_CALLV(3148058, f_i32c_222(r[0], INT64_C(0)));
-      INK_CALLV(3148059, f_lset_220(r[0], l34));
+      INK_CALLV(3148059, f_i32c_222(r[0], INT64_C(0)));
+      INK_CALLV(3148060, f_lset_220(r[0], l34));
     } else if (r[25]->s[0].i == 6) {
       r[20] = r[25]->s[1].p;
       if (r[20] != NULL) {
         r[21] = r[20];
-        INK_CALLV(3148063, f_wexpr_246(r[0], r[21]));
+        INK_CALLV(3148064, f_wexpr_246(r[0], r[21]));
       } else if (r[20] == NULL) {
       }
-      INK_CALLV(3148066, f_op1_215(r[0], INT64_C(15)));
+      INK_CALLV(3148067, f_op1_215(r[0], INT64_C(15)));
     } else if (r[25]->s[0].i == 7) {
-      INK_CALLV(3148069, f_op1_215(r[0], INT64_C(12)));
+      INK_CALLV(3148070, f_op1_215(r[0], INT64_C(12)));
       t75 = r[0]->s[15].i;
       r[26] = r[0]->s[10].p;
       r[27] = r[0]->s[10].p;
       t76 = r[27]->s[1].i;
-      t77 = ink_sub(t76, INT64_C(1), 3148070);
-      INK_BOUNDS(r[26], t77, 3148070);
+      t77 = ink_sub(t76, INT64_C(1), 3148071);
+      INK_BOUNDS(r[26], t77, 3148071);
       t78 = r[26]->s[0].p->s[t77].i;
-      t79 = ink_sub(t75, t78, 3148070);
-      INK_CALLV(3148070, f_wu_218(r[0], t79));
+      t79 = ink_sub(t75, t78, 3148071);
+      INK_CALLV(3148071, f_wu_218(r[0], t79));
     } else if (r[25]->s[0].i == 8) {
-      INK_CALLV(3148073, f_op1_215(r[0], INT64_C(12)));
+      INK_CALLV(3148074, f_op1_215(r[0], INT64_C(12)));
       t80 = r[0]->s[15].i;
       r[26] = r[0]->s[11].p;
       r[27] = r[0]->s[11].p;
       t81 = r[27]->s[1].i;
-      t82 = ink_sub(t81, INT64_C(1), 3148074);
-      INK_BOUNDS(r[26], t82, 3148074);
+      t82 = ink_sub(t81, INT64_C(1), 3148075);
+      INK_BOUNDS(r[26], t82, 3148075);
       t83 = r[26]->s[0].p->s[t82].i;
-      t84 = ink_sub(t80, t83, 3148074);
-      INK_CALLV(3148074, f_wu_218(r[0], t84));
+      t84 = ink_sub(t80, t83, 3148075);
+      INK_CALLV(3148075, f_wu_218(r[0], t84));
     } else if (r[25]->s[0].i == 10) {
       r[22] = r[25]->s[1].p;
-      INK_CALLV(3148077, f_wexpr_246(r[0], r[22]));
+      INK_CALLV(3148078, f_wexpr_246(r[0], r[22]));
       r[26] = r[22]->s[2].p;
-      t86 = INK_CALL(3148078, f_tk_78(r[26]));
+      t86 = INK_CALL(3148079, f_tk_78(r[26]));
       t85 = (t86 != INT64_C(5));
       if (t85) {
         r[27] = r[22]->s[2].p;
-        t87 = INK_CALL(3148078, f_tk_78(r[27]));
+        t87 = INK_CALL(3148079, f_tk_78(r[27]));
         t85 = (t87 != INT64_C(6));
       }
       if (t85) {
-        INK_CALLV(3148078, f_op1_215(r[0], INT64_C(26)));
+        INK_CALLV(3148079, f_op1_215(r[0], INT64_C(26)));
       }
     } else if (r[25]->s[0].i == 9) {
       r[23] = r[25]->s[1].p;
       r[24] = r[25]->s[2].p;
-      INK_CALLV(3148080, f_wmatch_270(r[0], r[1], r[23], r[24]));
+      INK_CALLV(3148081, f_wmatch_270(r[0], r[1], r[23], r[24]));
     }
   INK_LEAVE();
 #undef INK_LEAVE
@@ -33139,7 +33147,7 @@ static void lam_3(Obj* self) {
   int64_t l1 = 0;
   r[0] = self->s[1].p;
   l1 = self->s[2].i;
-    INK_CALLV(3148093, f_lget_219(r[0], l1));
+    INK_CALLV(3148094, f_lget_219(r[0], l1));
   INK_LEAVE();
 #undef INK_LEAVE
 }
@@ -33156,32 +33164,41 @@ static void lam_4(Obj* self) {
   l1 = self->s[2].i;
   l2 = self->s[3].i;
   l3 = self->s[4].i;
-    INK_CALLV(3148110, f_lget_219(r[0], l1));
-    INK_CALLV(3148111, f_gc2_227(r[0], INT64_C(2), l2, l3));
+    INK_CALLV(3148111, f_lget_219(r[0], l1));
+    INK_CALLV(3148112, f_gc2_227(r[0], INT64_C(2), l2, l3));
   INK_LEAVE();
 #undef INK_LEAVE
 }
 
 static void lam_5(Obj* self) {
-  Obj* r[3] = { 0 }; Frame fr = { ink_top, r, 3 }; ink_top = &fr;
+  Obj* r[4] = { 0 }; Frame fr = { ink_top, r, 4 }; ink_top = &fr;
 #define INK_LEAVE() (ink_top = fr.prev)
   (void)self;
   INK_ENTER();
   int64_t l1 = 0;
-  int64_t l3 = 0;
+  int64_t l4 = 0;
   int64_t t0 = 0;
-  int64_t t1 = 0;
+  int32_t t1 = 0;
+  int64_t t2 = 0;
+  int64_t t3 = 0;
   r[0] = self->s[1].p;
   l1 = self->s[2].i;
   r[1] = self->s[3].p;
-  l3 = self->s[4].i;
-    r[2] = r[0]->s[17].p;
-    INK_BOUNDS(r[2], l1, 3148128);
-    t0 = r[2]->s[0].p->s[l1].i;
-    INK_CALLV(3148128, f_lget_219(r[0], t0));
-    INK_CALLV(3148129, f_fast_index_259(r[0], l1));
-    t1 = INK_CALL(3148130, f_get_op_183(r[1]));
-    INK_CALLV(3148130, f_gc1_226(r[0], t1, l3));
+  r[2] = self->s[4].p;
+  l4 = self->s[5].i;
+    r[3] = r[0]->s[17].p;
+    INK_BOUNDS(r[3], l1, 3148129);
+    t0 = r[3]->s[0].p->s[l1].i;
+    INK_CALLV(3148129, f_lget_219(r[0], t0));
+    INK_CALLV(3148130, f_fast_index_259(r[0], l1));
+    t1 = (int32_t)r[1]->s[18].i;
+    if (t1) {
+      t2 = INT64_C(120);
+    } else {
+      t3 = INK_CALL(3148131, f_get_op_183(r[2]));
+      t2 = t3;
+    }
+    INK_CALLV(3148131, f_gc1_226(r[0], t2, l4));
   INK_LEAVE();
 #undef INK_LEAVE
 }
@@ -33204,12 +33221,12 @@ static void lam_6(Obj* self) {
   l4 = self->s[5].i;
   l5 = self->s[6].i;
   l6 = self->s[7].i;
-    INK_CALLV(3148158, f_bounds_check_261(r[0], l1, l2, l3, (-INT64_C(1)), l4));
-    INK_CALLV(3148159, f_lget_219(r[0], l2));
-    INK_CALLV(3148160, f_gc2_227(r[0], INT64_C(2), l3, INT64_C(0)));
-    INK_CALLV(3148161, f_lget_219(r[0], l1));
-    INK_CALLV(3148162, f_op1_215(r[0], INT64_C(167)));
-    INK_CALLV(3148163, f_gc1_226(r[0], l5, l6));
+    INK_CALLV(3148159, f_bounds_check_261(r[0], l1, l2, l3, (-INT64_C(1)), l4));
+    INK_CALLV(3148160, f_lget_219(r[0], l2));
+    INK_CALLV(3148161, f_gc2_227(r[0], INT64_C(2), l3, INT64_C(0)));
+    INK_CALLV(3148162, f_lget_219(r[0], l1));
+    INK_CALLV(3148163, f_op1_215(r[0], INT64_C(167)));
+    INK_CALLV(3148164, f_gc1_226(r[0], l5, l6));
   INK_LEAVE();
 #undef INK_LEAVE
 }
@@ -33246,12 +33263,14 @@ static void f_wassign_269(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
   int64_t t13 = 0;
   int64_t t14 = 0;
   int32_t t15 = 0;
-  int64_t t16 = 0;
+  int32_t t16 = 0;
   int64_t t17 = 0;
-  int32_t t18 = 0;
+  int64_t t18 = 0;
   int64_t t19 = 0;
-  int64_t t20 = 0;
+  int32_t t20 = 0;
   int64_t t21 = 0;
+  int64_t t22 = 0;
+  int64_t t23 = 0;
   r[0] = p0;
   r[1] = p1;
   r[2] = p2;
@@ -33259,47 +33278,47 @@ static void f_wassign_269(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
   r[4] = p4;
     r[11] = r[0]->s[0].p;
     r[5] = r[11];
-    t0 = ink_sub(((int64_t)r[2]->n), INT64_C(1), 3148086);
-    r[11] = (ink_user_loc = 3148086, f_substr_14(r[2], INT64_C(0), t0));
+    t0 = ink_sub(((int64_t)r[2]->n), INT64_C(1), 3148087);
+    r[11] = (ink_user_loc = 3148087, f_substr_14(r[2], INT64_C(0), t0));
     r[6] = r[11];
     r[11] = r[3]->s[0].p;
     if (r[11]->s[0].i == 6) {
       r[12] = r[0]->s[4].p;
       t1 = r[3]->s[4].i;
-      INK_BOUNDS(r[12], t1, 3148089);
+      INK_BOUNDS(r[12], t1, 3148090);
       t2 = r[12]->s[0].p->s[t1].i;
       l8 = t2;
       t3 = f___str_eq_1(r[2], ((Obj*)&S596));
       if (t3) {
-        INK_CALLV(3148091, f_wexpr_246(r[0], r[4]));
+        INK_CALLV(3148092, f_wexpr_246(r[0], r[4]));
       } else {
         r[12] = r[1]->s[3].p;
         r[13] = ink_obj(3, M12);
         r[13]->s[0].i = (int64_t)(intptr_t)&lam_3;
         r[13]->s[1] = VP(r[0]);
         r[13]->s[2] = VI(l8);
-        INK_CALLV(3148093, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
+        INK_CALLV(3148094, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
       }
-      INK_CALLV(3148095, f_lset_220(r[0], l8));
+      INK_CALLV(3148096, f_lset_220(r[0], l8));
     } else if (r[11]->s[0].i == 11) {
       r[7] = r[11]->s[1].p;
       r[12] = r[3]->s[5].p;
-      t4 = INK_CALL(3148098, f_struct_idx_189(r[5], r[12]));
+      t4 = INK_CALL(3148099, f_struct_idx_189(r[5], r[12]));
       l10 = t4;
       t5 = r[3]->s[4].i;
       l11 = t5;
       t6 = f___str_eq_1(r[2], ((Obj*)&S596));
       if (t6) {
-        INK_CALLV(3148101, f_wexpr_246(r[0], r[7]));
-        INK_CALLV(3148102, f_wexpr_246(r[0], r[4]));
-        INK_CALLV(3148103, f_gc2_227(r[0], INT64_C(5), l10, l11));
+        INK_CALLV(3148102, f_wexpr_246(r[0], r[7]));
+        INK_CALLV(3148103, f_wexpr_246(r[0], r[4]));
+        INK_CALLV(3148104, f_gc2_227(r[0], INT64_C(5), l10, l11));
         { INK_LEAVE(); return; }
       }
-      r[12] = INK_CALL(3148106, f_ref_type_177(l10));
-      t7 = INK_CALL(3148106, f_wtmp_231(r[0], r[12]));
+      r[12] = INK_CALL(3148107, f_ref_type_177(l10));
+      t7 = INK_CALL(3148107, f_wtmp_231(r[0], r[12]));
       l12 = t7;
-      INK_CALLV(3148107, f_wexpr_246(r[0], r[7]));
-      INK_CALLV(3148108, f_ltee_221(r[0], l12));
+      INK_CALLV(3148108, f_wexpr_246(r[0], r[7]));
+      INK_CALLV(3148109, f_ltee_221(r[0], l12));
       r[12] = r[1]->s[3].p;
       r[13] = ink_obj(5, M13);
       r[13]->s[0].i = (int64_t)(intptr_t)&lam_4;
@@ -33307,17 +33326,17 @@ static void f_wassign_269(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
       r[13]->s[2] = VI(l12);
       r[13]->s[3] = VI(l10);
       r[13]->s[4] = VI(l11);
-      INK_CALLV(3148109, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
-      INK_CALLV(3148113, f_gc2_227(r[0], INT64_C(5), l10, l11));
+      INK_CALLV(3148110, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
+      INK_CALLV(3148114, f_gc2_227(r[0], INT64_C(5), l10, l11));
     } else if (r[11]->s[0].i == 10) {
       r[8] = r[11]->s[1].p;
       r[9] = r[11]->s[2].p;
       r[12] = r[8]->s[2].p;
-      r[13] = INK_CALL(3148116, f_inner_of_143(r[12]));
+      r[13] = INK_CALL(3148117, f_inner_of_143(r[12]));
       r[10] = r[13];
-      t8 = INK_CALL(3148117, f_list_idx_188(r[5], r[10]));
+      t8 = INK_CALL(3148118, f_list_idx_188(r[5], r[10]));
       l16 = t8;
-      t9 = INK_CALL(3148118, f_array_idx_186(r[5], r[10]));
+      t9 = INK_CALL(3148119, f_array_idx_186(r[5], r[10]));
       l17 = t9;
       t11 = (int32_t)r[0]->s[16].i;
       t10 = t11;
@@ -33329,59 +33348,66 @@ static void f_wassign_269(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
         t13 = r[3]->s[15].i;
         l18 = t13;
         r[12] = r[0]->s[17].p;
-        INK_BOUNDS(r[12], l18, 3148122);
+        INK_BOUNDS(r[12], l18, 3148123);
         t14 = r[12]->s[0].p->s[l18].i;
-        INK_CALLV(3148122, f_lget_219(r[0], t14));
-        INK_CALLV(3148123, f_fast_index_259(r[0], l18));
+        INK_CALLV(3148123, f_lget_219(r[0], t14));
+        INK_CALLV(3148124, f_fast_index_259(r[0], l18));
         t15 = f___str_eq_1(r[2], ((Obj*)&S596));
         if (t15) {
-          INK_CALLV(3148125, f_wexpr_246(r[0], r[4]));
+          INK_CALLV(3148126, f_wexpr_246(r[0], r[4]));
         } else {
           r[12] = r[1]->s[3].p;
-          r[13] = ink_obj(5, M14);
+          r[13] = ink_obj(6, M14);
           r[13]->s[0].i = (int64_t)(intptr_t)&lam_5;
           r[13]->s[1] = VP(r[0]);
           r[13]->s[2] = VI(l18);
-          r[13]->s[3] = VP(r[10]);
-          r[13]->s[4] = VI(l17);
-          INK_CALLV(3148127, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
+          r[13]->s[3] = VP(r[5]);
+          r[13]->s[4] = VP(r[10]);
+          r[13]->s[5] = VI(l17);
+          INK_CALLV(3148128, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
         }
-        INK_CALLV(3148133, f_gc1_226(r[0], INT64_C(14), l17));
+        t16 = (int32_t)r[5]->s[18].i;
+        if (t16) {
+          t17 = INT64_C(121);
+        } else {
+          t17 = INT64_C(14);
+        }
+        INK_CALLV(3148134, f_gc1_226(r[0], t17, l17));
         { INK_LEAVE(); return; }
       }
-      r[12] = INK_CALL(3148136, f_ref_type_177(l16));
-      t16 = INK_CALL(3148136, f_wtmp_231(r[0], r[12]));
-      l19 = t16;
+      r[12] = INK_CALL(3148137, f_ref_type_177(l16));
+      t18 = INK_CALL(3148137, f_wtmp_231(r[0], r[12]));
+      l19 = t18;
       r[12] = ink_list(1, 0);
       r[12]->s[0].p->s[0].i = INT64_C(126);
       r[12]->s[1].i = 1;
-      t17 = INK_CALL(3148137, f_wtmp_231(r[0], r[12]));
-      l20 = t17;
-      INK_CALLV(3148138, f_wexpr_246(r[0], r[8]));
-      INK_CALLV(3148139, f_lset_220(r[0], l19));
-      INK_CALLV(3148140, f_wexpr_246(r[0], r[9]));
-      INK_CALLV(3148141, f_lset_220(r[0], l20));
-      t18 = f___str_eq_1(r[2], ((Obj*)&S596));
-      if (t18) {
-        r[12] = INK_CALL(3148143, f_vt_181(r[5], r[10]));
-        t19 = INK_CALL(3148143, f_wtmp_231(r[0], r[12]));
-        l21 = t19;
-        INK_CALLV(3148144, f_wexpr_246(r[0], r[4]));
-        INK_CALLV(3148145, f_lset_220(r[0], l21));
-        INK_CALLV(3148146, f_bounds_check_261(r[0], l20, l19, l16, (-INT64_C(1)), p5));
-        INK_CALLV(3148147, f_lget_219(r[0], l19));
-        INK_CALLV(3148148, f_gc2_227(r[0], INT64_C(2), l16, INT64_C(0)));
-        INK_CALLV(3148149, f_lget_219(r[0], l20));
-        INK_CALLV(3148150, f_op1_215(r[0], INT64_C(167)));
-        INK_CALLV(3148151, f_lget_219(r[0], l21));
-        INK_CALLV(3148152, f_gc1_226(r[0], INT64_C(14), l17));
+      t19 = INK_CALL(3148138, f_wtmp_231(r[0], r[12]));
+      l20 = t19;
+      INK_CALLV(3148139, f_wexpr_246(r[0], r[8]));
+      INK_CALLV(3148140, f_lset_220(r[0], l19));
+      INK_CALLV(3148141, f_wexpr_246(r[0], r[9]));
+      INK_CALLV(3148142, f_lset_220(r[0], l20));
+      t20 = f___str_eq_1(r[2], ((Obj*)&S596));
+      if (t20) {
+        r[12] = INK_CALL(3148144, f_vt_181(r[5], r[10]));
+        t21 = INK_CALL(3148144, f_wtmp_231(r[0], r[12]));
+        l21 = t21;
+        INK_CALLV(3148145, f_wexpr_246(r[0], r[4]));
+        INK_CALLV(3148146, f_lset_220(r[0], l21));
+        INK_CALLV(3148147, f_bounds_check_261(r[0], l20, l19, l16, (-INT64_C(1)), p5));
+        INK_CALLV(3148148, f_lget_219(r[0], l19));
+        INK_CALLV(3148149, f_gc2_227(r[0], INT64_C(2), l16, INT64_C(0)));
+        INK_CALLV(3148150, f_lget_219(r[0], l20));
+        INK_CALLV(3148151, f_op1_215(r[0], INT64_C(167)));
+        INK_CALLV(3148152, f_lget_219(r[0], l21));
+        INK_CALLV(3148153, f_gc1_226(r[0], INT64_C(14), l17));
         { INK_LEAVE(); return; }
       }
-      r[12] = INK_CALL(3148155, f_vt_181(r[5], r[10]));
-      t20 = INK_CALL(3148155, f_wtmp_231(r[0], r[12]));
-      l22 = t20;
-      t21 = INK_CALL(3148156, f_get_op_183(r[10]));
-      l23 = t21;
+      r[12] = INK_CALL(3148156, f_vt_181(r[5], r[10]));
+      t22 = INK_CALL(3148156, f_wtmp_231(r[0], r[12]));
+      l22 = t22;
+      t23 = INK_CALL(3148157, f_get_op_183(r[10]));
+      l23 = t23;
       r[12] = r[1]->s[3].p;
       r[13] = ink_obj(8, M15);
       r[13]->s[0].i = (int64_t)(intptr_t)&lam_6;
@@ -33392,18 +33418,18 @@ static void f_wassign_269(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4, int64_t p
       r[13]->s[5] = VI(p5);
       r[13]->s[6] = VI(l23);
       r[13]->s[7] = VI(l17);
-      INK_CALLV(3148157, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
-      INK_CALLV(3148165, f_lset_220(r[0], l22));
-      INK_CALLV(3148167, f_bounds_check_261(r[0], l20, l19, l16, (-INT64_C(1)), p5));
-      INK_CALLV(3148168, f_lget_219(r[0], l19));
-      INK_CALLV(3148169, f_gc2_227(r[0], INT64_C(2), l16, INT64_C(0)));
-      INK_CALLV(3148170, f_lget_219(r[0], l20));
-      INK_CALLV(3148171, f_op1_215(r[0], INT64_C(167)));
-      INK_CALLV(3148172, f_lget_219(r[0], l22));
-      INK_CALLV(3148173, f_gc1_226(r[0], INT64_C(14), l17));
+      INK_CALLV(3148158, f_wcompound_247(r[0], r[6], r[12], r[13], r[4], p5));
+      INK_CALLV(3148166, f_lset_220(r[0], l22));
+      INK_CALLV(3148168, f_bounds_check_261(r[0], l20, l19, l16, (-INT64_C(1)), p5));
+      INK_CALLV(3148169, f_lget_219(r[0], l19));
+      INK_CALLV(3148170, f_gc2_227(r[0], INT64_C(2), l16, INT64_C(0)));
+      INK_CALLV(3148171, f_lget_219(r[0], l20));
+      INK_CALLV(3148172, f_op1_215(r[0], INT64_C(167)));
+      INK_CALLV(3148173, f_lget_219(r[0], l22));
+      INK_CALLV(3148174, f_gc1_226(r[0], INT64_C(14), l17));
     } else {
       f___panic_store_4(((Obj*)&S715));
-      ink_trap(6, 3148175);
+      ink_trap(6, 3148176);
     }
   INK_LEAVE();
 #undef INK_LEAVE
@@ -33491,21 +33517,21 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
     r[4] = r[12];
     r[12] = r[2]->s[2].p;
     r[5] = r[12];
-    r[12] = INK_CALL(3148182, f_vt_181(r[4], r[5]));
-    t0 = INK_CALL(3148182, f_wtmp_231(r[0], r[12]));
+    r[12] = INK_CALL(3148183, f_vt_181(r[4], r[5]));
+    t0 = INK_CALL(3148183, f_wtmp_231(r[0], r[12]));
     l6 = t0;
-    INK_CALLV(3148183, f_wexpr_246(r[0], r[2]));
-    INK_CALLV(3148184, f_lset_220(r[0], l6));
-    INK_CALLV(3148185, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+    INK_CALLV(3148184, f_wexpr_246(r[0], r[2]));
+    INK_CALLV(3148185, f_lset_220(r[0], l6));
+    INK_CALLV(3148186, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
     t1 = r[0]->s[15].i;
-    t2 = ink_add(t1, INT64_C(1), 3148186);
+    t2 = ink_add(t1, INT64_C(1), 3148187);
     r[0]->s[15].i = t2;
     t3 = r[0]->s[15].i;
     l7 = t3;
     t4 = r[1]->s[5].i;
     if ((t4 == INT64_C(4))) {
-      r[12] = INK_CALL(3148189, f_inner_of_143(r[5]));
-      t5 = INK_CALL(3148189, f_res_idx_193(r[4], r[12]));
+      r[12] = INK_CALL(3148190, f_inner_of_143(r[5]));
+      t5 = INK_CALL(3148190, f_res_idx_193(r[4], r[12]));
       l8 = t5;
       r[12] = r[3];
       for (t6 = 0; t6 < r[12]->s[1].i; t6++) {
@@ -33521,53 +33547,53 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
         }
         if (l10) {
           r[13] = r[6]->s[1].p;
-          INK_CALLV(3148199, f_wblock_255(r[0], r[13]));
+          INK_CALLV(3148200, f_wblock_255(r[0], r[13]));
           continue;
         }
-        INK_CALLV(3148202, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+        INK_CALLV(3148203, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
         t7 = r[0]->s[15].i;
-        t8 = ink_add(t7, INT64_C(1), 3148203);
+        t8 = ink_add(t7, INT64_C(1), 3148204);
         r[0]->s[15].i = t8;
-        INK_CALLV(3148204, f_lget_219(r[0], l6));
-        INK_CALLV(3148205, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(0)));
-        INK_CALLV(3148206, f_op1_215(r[0], INT64_C(209)));
+        INK_CALLV(3148205, f_lget_219(r[0], l6));
+        INK_CALLV(3148206, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(0)));
+        INK_CALLV(3148207, f_op1_215(r[0], INT64_C(209)));
         if (l11) {
-          INK_CALLV(3148207, f_op1_215(r[0], INT64_C(69)));
+          INK_CALLV(3148208, f_op1_215(r[0], INT64_C(69)));
         }
-        INK_CALLV(3148208, f_op2_216(r[0], INT64_C(13), INT64_C(0)));
+        INK_CALLV(3148209, f_op2_216(r[0], INT64_C(13), INT64_C(0)));
         r[13] = r[6]->s[3].p;
-        INK_BOUNDS(r[13], INT64_C(0), 3148209);
+        INK_BOUNDS(r[13], INT64_C(0), 3148210);
         t9 = r[13]->s[0].p->s[INT64_C(0)].i;
         if ((t9 >= INT64_C(0))) {
-          INK_CALLV(3148210, f_lget_219(r[0], l6));
+          INK_CALLV(3148211, f_lget_219(r[0], l6));
           if (l11) {
-            INK_CALLV(3148211, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(1)));
+            INK_CALLV(3148212, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(1)));
           } else {
-            INK_CALLV(3148211, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(0)));
+            INK_CALLV(3148212, f_gc2_227(r[0], INT64_C(2), l8, INT64_C(0)));
           }
           r[14] = r[0]->s[4].p;
           r[15] = r[6]->s[3].p;
-          INK_BOUNDS(r[15], INT64_C(0), 3148212);
+          INK_BOUNDS(r[15], INT64_C(0), 3148213);
           t10 = r[15]->s[0].p->s[INT64_C(0)].i;
-          INK_BOUNDS(r[14], t10, 3148212);
+          INK_BOUNDS(r[14], t10, 3148213);
           t11 = r[14]->s[0].p->s[t10].i;
-          INK_CALLV(3148212, f_lset_220(r[0], t11));
+          INK_CALLV(3148213, f_lset_220(r[0], t11));
         }
         r[13] = r[6]->s[1].p;
-        INK_CALLV(3148214, f_wblock_255(r[0], r[13]));
-        INK_CALLV(3148215, f_op1_215(r[0], INT64_C(12)));
+        INK_CALLV(3148215, f_wblock_255(r[0], r[13]));
+        INK_CALLV(3148216, f_op1_215(r[0], INT64_C(12)));
         t12 = r[0]->s[15].i;
-        t13 = ink_sub(t12, l7, 3148216);
-        INK_CALLV(3148216, f_wu_218(r[0], t13));
-        INK_CALLV(3148217, f_op1_215(r[0], INT64_C(11)));
+        t13 = ink_sub(t12, l7, 3148217);
+        INK_CALLV(3148217, f_wu_218(r[0], t13));
+        INK_CALLV(3148218, f_op1_215(r[0], INT64_C(11)));
         t14 = r[0]->s[15].i;
-        t15 = ink_sub(t14, INT64_C(1), 3148218);
+        t15 = ink_sub(t14, INT64_C(1), 3148219);
         r[0]->s[15].i = t15;
       }
     } else {
       t16 = r[1]->s[5].i;
       if ((t16 == INT64_C(3))) {
-        r[12] = INK_CALL(3148221, f_inner_of_143(r[5]));
+        r[12] = INK_CALL(3148222, f_inner_of_143(r[5]));
         r[7] = r[12];
         r[12] = r[3];
         for (t17 = 0; t17 < r[12]->s[1].i; t17++) {
@@ -33583,58 +33609,58 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
           }
           if (l14) {
             r[13] = r[8]->s[1].p;
-            INK_CALLV(3148231, f_wblock_255(r[0], r[13]));
+            INK_CALLV(3148232, f_wblock_255(r[0], r[13]));
             continue;
           }
-          INK_CALLV(3148234, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+          INK_CALLV(3148235, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
           t18 = r[0]->s[15].i;
-          t19 = ink_add(t18, INT64_C(1), 3148235);
+          t19 = ink_add(t18, INT64_C(1), 3148236);
           r[0]->s[15].i = t19;
-          INK_CALLV(3148236, f_lget_219(r[0], l6));
-          INK_CALLV(3148237, f_op1_215(r[0], INT64_C(209)));
+          INK_CALLV(3148237, f_lget_219(r[0], l6));
+          INK_CALLV(3148238, f_op1_215(r[0], INT64_C(209)));
           if (l15) {
-            INK_CALLV(3148238, f_op1_215(r[0], INT64_C(69)));
+            INK_CALLV(3148239, f_op1_215(r[0], INT64_C(69)));
           }
-          INK_CALLV(3148239, f_op2_216(r[0], INT64_C(13), INT64_C(0)));
+          INK_CALLV(3148240, f_op2_216(r[0], INT64_C(13), INT64_C(0)));
           t20 = (!l15);
           if (t20) {
             r[13] = r[8]->s[3].p;
-            INK_BOUNDS(r[13], INT64_C(0), 3148240);
+            INK_BOUNDS(r[13], INT64_C(0), 3148241);
             t21 = r[13]->s[0].p->s[INT64_C(0)].i;
             t20 = (t21 >= INT64_C(0));
           }
           if (t20) {
-            INK_CALLV(3148241, f_lget_219(r[0], l6));
-            t22 = INK_CALL(3148242, f_w_is_ref_179(r[4], r[7]));
+            INK_CALLV(3148242, f_lget_219(r[0], l6));
+            t22 = INK_CALL(3148243, f_w_is_ref_179(r[4], r[7]));
             if ((!t22)) {
-              t23 = INK_CALL(3148242, f_box_idx_195(r[4], r[7]));
-              INK_CALLV(3148242, f_gc2_227(r[0], INT64_C(2), t23, INT64_C(0)));
+              t23 = INK_CALL(3148243, f_box_idx_195(r[4], r[7]));
+              INK_CALLV(3148243, f_gc2_227(r[0], INT64_C(2), t23, INT64_C(0)));
             }
             r[14] = r[0]->s[4].p;
             r[15] = r[8]->s[3].p;
-            INK_BOUNDS(r[15], INT64_C(0), 3148243);
+            INK_BOUNDS(r[15], INT64_C(0), 3148244);
             t24 = r[15]->s[0].p->s[INT64_C(0)].i;
-            INK_BOUNDS(r[14], t24, 3148243);
+            INK_BOUNDS(r[14], t24, 3148244);
             t25 = r[14]->s[0].p->s[t24].i;
-            INK_CALLV(3148243, f_lset_220(r[0], t25));
+            INK_CALLV(3148244, f_lset_220(r[0], t25));
           }
           r[13] = r[8]->s[1].p;
-          INK_CALLV(3148245, f_wblock_255(r[0], r[13]));
-          INK_CALLV(3148246, f_op1_215(r[0], INT64_C(12)));
+          INK_CALLV(3148246, f_wblock_255(r[0], r[13]));
+          INK_CALLV(3148247, f_op1_215(r[0], INT64_C(12)));
           t26 = r[0]->s[15].i;
-          t27 = ink_sub(t26, l7, 3148247);
-          INK_CALLV(3148247, f_wu_218(r[0], t27));
-          INK_CALLV(3148248, f_op1_215(r[0], INT64_C(11)));
+          t27 = ink_sub(t26, l7, 3148248);
+          INK_CALLV(3148248, f_wu_218(r[0], t27));
+          INK_CALLV(3148249, f_op1_215(r[0], INT64_C(11)));
           t28 = r[0]->s[15].i;
-          t29 = ink_sub(t28, INT64_C(1), 3148249);
+          t29 = ink_sub(t28, INT64_C(1), 3148250);
           r[0]->s[15].i = t29;
         }
       } else {
         r[12] = r[4]->s[0].p;
         r[13] = r[12]->s[5].p;
         r[14] = r[1]->s[6].p;
-        r[15] = (ink_user_loc = 3148252, f_map_get_EnumInfo__113(r[13], r[14]));
-        if (r[15] == NULL) ink_trap(5, 3148252);
+        r[15] = (ink_user_loc = 3148253, f_map_get_EnumInfo__113(r[13], r[14]));
+        if (r[15] == NULL) ink_trap(5, 3148253);
         r[9] = r[15];
         l17 = l6;
         t30 = r[1]->s[5].i;
@@ -33642,13 +33668,13 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
           r[12] = ink_list(1, 0);
           r[12]->s[0].p->s[0].i = INT64_C(127);
           r[12]->s[1].i = 1;
-          t31 = INK_CALL(3148255, f_wtmp_231(r[0], r[12]));
+          t31 = INK_CALL(3148256, f_wtmp_231(r[0], r[12]));
           l17 = t31;
-          INK_CALLV(3148256, f_lget_219(r[0], l6));
+          INK_CALLV(3148257, f_lget_219(r[0], l6));
           r[12] = r[9]->s[0].p;
-          t32 = INK_CALL(3148257, f_enum_base_191(r[4], r[12]));
-          INK_CALLV(3148257, f_gc2_227(r[0], INT64_C(2), t32, INT64_C(0)));
-          INK_CALLV(3148258, f_lset_220(r[0], l17));
+          t32 = INK_CALL(3148258, f_enum_base_191(r[4], r[12]));
+          INK_CALLV(3148258, f_gc2_227(r[0], INT64_C(2), t32, INT64_C(0)));
+          INK_CALLV(3148259, f_lset_220(r[0], l17));
         }
         r[12] = r[3];
         for (t33 = 0; t33 < r[12]->s[1].i; t33++) {
@@ -33661,20 +33687,20 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
           }
           if (l19) {
             r[13] = r[10]->s[1].p;
-            INK_CALLV(3148267, f_wblock_255(r[0], r[13]));
+            INK_CALLV(3148268, f_wblock_255(r[0], r[13]));
             continue;
           }
-          INK_CALLV(3148270, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
+          INK_CALLV(3148271, f_op2_216(r[0], INT64_C(2), INT64_C(64)));
           t34 = r[0]->s[15].i;
-          t35 = ink_add(t34, INT64_C(1), 3148271);
+          t35 = ink_add(t34, INT64_C(1), 3148272);
           r[0]->s[15].i = t35;
-          INK_CALLV(3148272, f_lget_219(r[0], l17));
+          INK_CALLV(3148273, f_lget_219(r[0], l17));
           t36 = r[10]->s[2].i;
-          INK_CALLV(3148273, f_i32c_222(r[0], t36));
-          INK_CALLV(3148274, f_op3_217(r[0], INT64_C(71), INT64_C(13), INT64_C(0)));
+          INK_CALLV(3148274, f_i32c_222(r[0], t36));
+          INK_CALLV(3148275, f_op3_217(r[0], INT64_C(71), INT64_C(13), INT64_C(0)));
           r[13] = r[9]->s[2].p;
           t37 = r[10]->s[2].i;
-          INK_BOUNDS(r[13], t37, 3148275);
+          INK_BOUNDS(r[13], t37, 3148276);
           r[14] = r[13]->s[0].p->s[t37].p;
           r[15] = r[14]->s[1].p;
           r[11] = r[15];
@@ -33695,55 +33721,55 @@ static void f_wmatch_270(Obj* p0, Obj* p1, Obj* p2, Obj* p3) {
           if (t39) {
             r[13] = r[9]->s[0].p;
             t41 = r[10]->s[2].i;
-            t42 = INK_CALL(3148281, f_variant_idx_192(r[4], r[13], t41));
+            t42 = INK_CALL(3148282, f_variant_idx_192(r[4], r[13], t41));
             l23 = t42;
-            r[13] = INK_CALL(3148282, f_ref_type_177(l23));
-            t43 = INK_CALL(3148282, f_wtmp_231(r[0], r[13]));
+            r[13] = INK_CALL(3148283, f_ref_type_177(l23));
+            t43 = INK_CALL(3148283, f_wtmp_231(r[0], r[13]));
             l24 = t43;
-            INK_CALLV(3148283, f_lget_219(r[0], l6));
-            INK_CALLV(3148284, f_op2_216(r[0], INT64_C(251), INT64_C(22)));
+            INK_CALLV(3148284, f_lget_219(r[0], l6));
+            INK_CALLV(3148285, f_op2_216(r[0], INT64_C(251), INT64_C(22)));
             r[13] = r[0]->s[2].p;
-            r[14] = INK_CALL(3148285, f_sleb_170(l23));
-            INK_CALLV(3148285, f_append_171(r[13], r[14]));
-            INK_CALLV(3148286, f_lset_220(r[0], l24));
+            r[14] = INK_CALL(3148286, f_sleb_170(l23));
+            INK_CALLV(3148286, f_append_171(r[13], r[14]));
+            INK_CALLV(3148287, f_lset_220(r[0], l24));
             l25 = INT64_C(0);
             r[13] = r[10]->s[3].p;
             t45 = r[13]->s[1].i;
             t44 = t45;
             for (; l25 < t44; l25++) {
               r[14] = r[10]->s[3].p;
-              INK_BOUNDS(r[14], l25, 3148288);
+              INK_BOUNDS(r[14], l25, 3148289);
               t46 = r[14]->s[0].p->s[l25].i;
               if ((t46 >= INT64_C(0))) {
-                INK_CALLV(3148289, f_lget_219(r[0], l24));
-                t47 = ink_add(l25, INT64_C(1), 3148290);
-                INK_CALLV(3148290, f_gc2_227(r[0], INT64_C(2), l23, t47));
+                INK_CALLV(3148290, f_lget_219(r[0], l24));
+                t47 = ink_add(l25, INT64_C(1), 3148291);
+                INK_CALLV(3148291, f_gc2_227(r[0], INT64_C(2), l23, t47));
                 r[15] = r[0]->s[4].p;
                 r[16] = r[10]->s[3].p;
-                INK_BOUNDS(r[16], l25, 3148291);
+                INK_BOUNDS(r[16], l25, 3148292);
                 t48 = r[16]->s[0].p->s[l25].i;
-                INK_BOUNDS(r[15], t48, 3148291);
+                INK_BOUNDS(r[15], t48, 3148292);
                 t49 = r[15]->s[0].p->s[t48].i;
-                INK_CALLV(3148291, f_lset_220(r[0], t49));
+                INK_CALLV(3148292, f_lset_220(r[0], t49));
               }
             }
           }
           r[13] = r[10]->s[1].p;
-          INK_CALLV(3148295, f_wblock_255(r[0], r[13]));
-          INK_CALLV(3148296, f_op1_215(r[0], INT64_C(12)));
+          INK_CALLV(3148296, f_wblock_255(r[0], r[13]));
+          INK_CALLV(3148297, f_op1_215(r[0], INT64_C(12)));
           t50 = r[0]->s[15].i;
-          t51 = ink_sub(t50, l7, 3148297);
-          INK_CALLV(3148297, f_wu_218(r[0], t51));
-          INK_CALLV(3148298, f_op1_215(r[0], INT64_C(11)));
+          t51 = ink_sub(t50, l7, 3148298);
+          INK_CALLV(3148298, f_wu_218(r[0], t51));
+          INK_CALLV(3148299, f_op1_215(r[0], INT64_C(11)));
           t52 = r[0]->s[15].i;
-          t53 = ink_sub(t52, INT64_C(1), 3148299);
+          t53 = ink_sub(t52, INT64_C(1), 3148300);
           r[0]->s[15].i = t53;
         }
       }
     }
-    INK_CALLV(3148302, f_op1_215(r[0], INT64_C(11)));
+    INK_CALLV(3148303, f_op1_215(r[0], INT64_C(11)));
     t54 = r[0]->s[15].i;
-    t55 = ink_sub(t54, INT64_C(1), 3148303);
+    t55 = ink_sub(t54, INT64_C(1), 3148304);
     r[0]->s[15].i = t55;
   INK_LEAVE();
 #undef INK_LEAVE
@@ -33813,17 +33839,17 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
     t1 = t2;
     for (; l9 < t1; l9++) {
       if ((l9 < l4)) {
-        t3 = ink_add(l9, l5, 3148319);
+        t3 = ink_add(l9, l5, 3148320);
         ink_push(r[4], VI(t3), 0);
       } else {
-        t4 = ink_add(l4, l5, 3148321);
+        t4 = ink_add(l4, l5, 3148322);
         t5 = r[3]->s[1].i;
-        t6 = ink_add(t4, t5, 3148321);
+        t6 = ink_add(t4, t5, 3148322);
         ink_push(r[4], VI(t6), 0);
         r[12] = r[1]->s[10].p;
-        INK_BOUNDS(r[12], l9, 3148322);
+        INK_BOUNDS(r[12], l9, 3148323);
         r[13] = r[12]->s[0].p->s[l9].p;
-        t7 = INK_CALL(3148322, f_tk_78(r[13]));
+        t7 = INK_CALL(3148323, f_tk_78(r[13]));
         l10 = t7;
         t9 = (l10 == INT64_C(7));
         if (!t9) {
@@ -33840,9 +33866,9 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
           ink_push(r[3], VP(r[12]), 1);
         } else {
           r[12] = r[1]->s[10].p;
-          INK_BOUNDS(r[12], l9, 3148323);
+          INK_BOUNDS(r[12], l9, 3148324);
           r[13] = r[12]->s[0].p->s[l9].p;
-          r[14] = INK_CALL(3148323, f_vt_181(r[0], r[13]));
+          r[14] = INK_CALL(3148324, f_vt_181(r[0], r[13]));
           ink_push(r[3], VP(r[14]), 1);
         }
       }
@@ -33853,19 +33879,19 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
     r[11] = ink_list(0, 0);
     r[11]->s[1].i = 0;
     r[6] = r[11];
-    t10 = ink_add(l4, l5, 3148328);
+    t10 = ink_add(l4, l5, 3148329);
     r[11] = r[1]->s[10].p;
     t11 = r[11]->s[1].i;
-    r[12] = ink_repeat(VI(0), t11, 2, 3148329);
+    r[12] = ink_repeat(VI(0), t11, 2, 3148330);
     r[13] = r[1]->s[10].p;
     t12 = r[13]->s[1].i;
-    r[14] = ink_repeat(VI(INT64_C(0)), t12, 0, 3148329);
+    r[14] = ink_repeat(VI(INT64_C(0)), t12, 0, 3148330);
     r[15] = r[1]->s[10].p;
     t13 = r[15]->s[1].i;
-    r[16] = ink_repeat(VI(INT64_C(0)), t13, 0, 3148329);
-    r[17] = INK_CALL(3148330, f_no_ints_53());
-    r[18] = INK_CALL(3148331, f_no_ints_53());
-    r[19] = INK_CALL(3148331, f_no_ints_53());
+    r[16] = ink_repeat(VI(INT64_C(0)), t13, 0, 3148330);
+    r[17] = INK_CALL(3148331, f_no_ints_53());
+    r[18] = INK_CALL(3148332, f_no_ints_53());
+    r[19] = INK_CALL(3148332, f_no_ints_53());
     r[20] = ink_obj(20, M16);
     r[20]->s[0] = VP(r[0]);
     r[20]->s[1] = VP(r[1]);
@@ -33895,42 +33921,42 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
       t14 = (t15 > INT64_C(0));
     }
     if (t14) {
-      r[12] = INK_CALL(3148334, f_ref_type_177(p2));
-      t16 = INK_CALL(3148334, f_wtmp_231(r[7], r[12]));
+      r[12] = INK_CALL(3148335, f_ref_type_177(p2));
+      t16 = INK_CALL(3148335, f_wtmp_231(r[7], r[12]));
       l14 = t16;
-      INK_CALLV(3148335, f_lget_219(r[7], INT64_C(0)));
-      INK_CALLV(3148336, f_op2_216(r[7], INT64_C(251), INT64_C(22)));
-      r[12] = INK_CALL(3148337, f_sleb_170(p2));
-      INK_CALLV(3148337, f_append_171(r[2], r[12]));
-      INK_CALLV(3148338, f_lset_220(r[7], l14));
+      INK_CALLV(3148336, f_lget_219(r[7], INT64_C(0)));
+      INK_CALLV(3148337, f_op2_216(r[7], INT64_C(251), INT64_C(22)));
+      r[12] = INK_CALL(3148338, f_sleb_170(p2));
+      INK_CALLV(3148338, f_append_171(r[2], r[12]));
+      INK_CALLV(3148339, f_lset_220(r[7], l14));
       l15 = INT64_C(0);
       r[12] = r[1]->s[11].p;
       t18 = r[12]->s[1].i;
       t17 = t18;
       for (; l15 < t17; l15++) {
-        INK_CALLV(3148340, f_lget_219(r[7], l14));
-        t19 = ink_add(l15, INT64_C(1), 3148341);
-        INK_CALLV(3148341, f_gc2_227(r[7], INT64_C(2), p2, t19));
+        INK_CALLV(3148341, f_lget_219(r[7], l14));
+        t19 = ink_add(l15, INT64_C(1), 3148342);
+        INK_CALLV(3148342, f_gc2_227(r[7], INT64_C(2), p2, t19));
         r[13] = r[1]->s[11].p;
-        INK_BOUNDS(r[13], l15, 3148342);
+        INK_BOUNDS(r[13], l15, 3148343);
         r[14] = r[13]->s[0].p->s[l15].p;
         t20 = r[14]->s[1].i;
-        INK_BOUNDS(r[4], t20, 3148342);
+        INK_BOUNDS(r[4], t20, 3148343);
         t21 = r[4]->s[0].p->s[t20].i;
-        INK_CALLV(3148342, f_lset_220(r[7], t21));
+        INK_CALLV(3148343, f_lset_220(r[7], t21));
       }
     }
     r[11] = r[1]->s[1].p;
     r[12] = r[11]->s[6].p;
-    INK_CALLV(3148345, f_wblock_255(r[7], r[12]));
+    INK_CALLV(3148346, f_wblock_255(r[7], r[12]));
     r[11] = r[1]->s[6].p;
-    t22 = INK_CALL(3148346, f_tk_78(r[11]));
+    t22 = INK_CALL(3148347, f_tk_78(r[11]));
     if ((t22 != INT64_C(5))) {
-      INK_CALLV(3148346, f_op1_215(r[7], INT64_C(0)));
+      INK_CALLV(3148347, f_op1_215(r[7], INT64_C(0)));
     }
-    t24 = ink_add(l4, l5, 3148347);
+    t24 = ink_add(l4, l5, 3148348);
     t25 = r[3]->s[1].i;
-    t26 = ink_add(t24, t25, 3148347);
+    t26 = ink_add(t24, t25, 3148348);
     t23 = (t26 > INT64_C(50000));
     if (t23) {
       r[11] = r[0]->s[17].p;
@@ -33940,7 +33966,7 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
       r[12] = r[1]->s[0].p;
       r[0]->s[17].p = r[12];
     }
-    INK_CALLV(3148348, f_op1_215(r[7], INT64_C(11)));
+    INK_CALLV(3148349, f_op1_215(r[7], INT64_C(11)));
     if ((p2 >= INT64_C(0))) {
       r[11] = r[1]->s[0].p;
       r[12] = ink_obj(5, M9);
@@ -33959,21 +33985,21 @@ static Obj* f_wgen_fn_263(Obj* p0, Obj* p1, int64_t p2, int64_t p3) {
     for (t27 = 0; t27 < r[11]->s[1].i; t27++) {
       r[9] = r[11]->s[0].p->s[t27].p;
       r[13] = r[9]->s[1].p;
-      r[14] = INK_CALL(3148351, f_vt_181(r[0], r[13]));
+      r[14] = INK_CALL(3148352, f_vt_181(r[0], r[13]));
       ink_push(r[8], VP(r[14]), 1);
     }
     r[11] = ink_list(0, 1);
     r[11]->s[1].i = 0;
     r[10] = r[11];
     r[11] = r[1]->s[6].p;
-    t28 = INK_CALL(3148353, f_tk_78(r[11]));
+    t28 = INK_CALL(3148354, f_tk_78(r[11]));
     if ((t28 != INT64_C(5))) {
       r[12] = r[1]->s[6].p;
-      r[13] = INK_CALL(3148353, f_vt_181(r[0], r[12]));
+      r[13] = INK_CALL(3148354, f_vt_181(r[0], r[12]));
       ink_push(r[10], VP(r[13]), 1);
     }
     r[11] = r[1]->s[0].p;
-    t29 = INK_CALL(3148354, f_ftype_198(r[0], r[8], r[10]));
+    t29 = INK_CALL(3148355, f_ftype_198(r[0], r[8], r[10]));
     r[12] = ink_obj(5, M9);
     r[12]->s[0] = VP(r[11]);
     r[12]->s[1] = VI(t29);
@@ -34004,7 +34030,7 @@ static void f_add_import64_271(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     for (t0 = 0; t0 < r[6]->s[1].i; t0++) {
       r[5] = r[6]->s[0].p->s[t0].p;
       r[7] = r[0]->s[14].p;
-      t1 = INK_CALL(3148361, f_contains_50(r[7], r[5]));
+      t1 = INK_CALL(3148362, f_contains_50(r[7], r[5]));
       if (t1) {
         l5 = 1;
       }
@@ -34015,7 +34041,7 @@ static void f_add_import64_271(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     r[6] = r[0]->s[6].p;
     r[7] = r[0]->s[5].p;
     t2 = r[7]->s[1].i;
-    (ink_user_loc = 3148364, f_map_set_Int__185(r[6], r[1], t2));
+    (ink_user_loc = 3148365, f_map_set_Int__185(r[6], r[1], t2));
     r[6] = r[0]->s[5].p;
     r[7] = ink_list(1, 0);
     r[7]->s[0].p->s[0].i = INT64_C(126);
@@ -34023,7 +34049,7 @@ static void f_add_import64_271(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     r[8] = ink_list(1, 1);
     r[8]->s[0].p->s[0].p = r[7];
     r[8]->s[1].i = 1;
-    t3 = INK_CALL(3148365, f_ftype_198(r[0], r[3], r[8]));
+    t3 = INK_CALL(3148366, f_ftype_198(r[0], r[3], r[8]));
     r[9] = ink_obj(2, M1);
     r[9]->s[0] = VP(r[2]);
     r[9]->s[1] = VI(t3);
@@ -34051,7 +34077,7 @@ static void f_add_import_272(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     for (t0 = 0; t0 < r[6]->s[1].i; t0++) {
       r[5] = r[6]->s[0].p->s[t0].p;
       r[7] = r[0]->s[14].p;
-      t1 = INK_CALL(3148371, f_contains_50(r[7], r[5]));
+      t1 = INK_CALL(3148372, f_contains_50(r[7], r[5]));
       if (t1) {
         l5 = 1;
       }
@@ -34062,7 +34088,7 @@ static void f_add_import_272(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     r[6] = r[0]->s[6].p;
     r[7] = r[0]->s[5].p;
     t2 = r[7]->s[1].i;
-    (ink_user_loc = 3148374, f_map_set_Int__185(r[6], r[1], t2));
+    (ink_user_loc = 3148375, f_map_set_Int__185(r[6], r[1], t2));
     r[6] = r[0]->s[5].p;
     r[7] = ink_list(1, 0);
     r[7]->s[0].p->s[0].i = INT64_C(127);
@@ -34070,7 +34096,7 @@ static void f_add_import_272(Obj* p0, Obj* p1, Obj* p2, Obj* p3, Obj* p4) {
     r[8] = ink_list(1, 1);
     r[8]->s[0].p->s[0].p = r[7];
     r[8]->s[1].i = 1;
-    t3 = INK_CALL(3148375, f_ftype_198(r[0], r[3], r[8]));
+    t3 = INK_CALL(3148376, f_ftype_198(r[0], r[3], r[8]));
     r[9] = ink_obj(2, M1);
     r[9]->s[0] = VP(r[2]);
     r[9]->s[1] = VI(t3);
@@ -34085,7 +34111,7 @@ static Obj* f_generate_wasm_92(Obj* p0, Obj* p1) {
   INK_ENTER();
   r[0] = p0;
   r[1] = p1;
-    r[2] = INK_CALL(3148381, f_generate_wasm_for_273(r[0], r[1], 0));
+    r[2] = INK_CALL(3148382, f_generate_wasm_for_273(r[0], r[1], 0));
     { INK_LEAVE(); return r[2]; }
   ink_trap(0, 0);
 #undef INK_LEAVE
@@ -34097,7 +34123,7 @@ static Obj* f_generate_wasm_native_68(Obj* p0, Obj* p1) {
   INK_ENTER();
   r[0] = p0;
   r[1] = p1;
-    r[2] = INK_CALL(3148385, f_generate_wasm_for_273(r[0], r[1], 1));
+    r[2] = INK_CALL(3148386, f_generate_wasm_for_273(r[0], r[1], 1));
     { INK_LEAVE(); return r[2]; }
   ink_trap(0, 0);
 #undef INK_LEAVE
@@ -34279,14 +34305,14 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[63] = ink_list(0, 1);
     r[63]->s[1].i = 0;
     r[9] = r[63];
-    r[63] = (ink_user_loc = 3148396, f_map_new_Int__274());
-    r[64] = (ink_user_loc = 3148396, f_map_new_Int__274());
-    r[65] = (ink_user_loc = 3148397, f_map_new_Int__274());
-    r[66] = (ink_user_loc = 3148397, f_map_new_Int__274());
-    r[67] = (ink_user_loc = 3148397, f_map_new_Int__274());
-    r[68] = (ink_user_loc = 3148398, f_map_new_Int__274());
-    r[69] = INK_CALL(3148399, f_no_strs_275());
-    r[70] = INK_CALL(3148399, f_no_ints_53());
+    r[63] = (ink_user_loc = 3148397, f_map_new_Int__274());
+    r[64] = (ink_user_loc = 3148397, f_map_new_Int__274());
+    r[65] = (ink_user_loc = 3148398, f_map_new_Int__274());
+    r[66] = (ink_user_loc = 3148398, f_map_new_Int__274());
+    r[67] = (ink_user_loc = 3148398, f_map_new_Int__274());
+    r[68] = (ink_user_loc = 3148399, f_map_new_Int__274());
+    r[69] = INK_CALL(3148400, f_no_strs_275());
+    r[70] = INK_CALL(3148400, f_no_ints_53());
     r[71] = ink_obj(21, M17);
     r[71]->s[0] = VP(r[0]);
     r[71]->s[1] = VP(r[2]);
@@ -34310,7 +34336,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[71]->s[19] = VP(r[69]);
     r[71]->s[20] = VP(r[70]);
     r[10] = r[71];
-    r[63] = (ink_user_loc = 3148402, f_map_new_Bool__44());
+    r[63] = (ink_user_loc = 3148403, f_map_new_Bool__44());
     r[11] = r[63];
     r[63] = ink_list(0, 1);
     r[63]->s[1].i = 0;
@@ -34356,14 +34382,14 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
         t11 = t12;
         if (t11) {
           r[66] = r[14]->s[0].p;
-          t14 = (ink_user_loc = 3148411, f_starts_with_22(r[66], ((Obj*)&S716)));
+          t14 = (ink_user_loc = 3148412, f_starts_with_22(r[66], ((Obj*)&S716)));
           t11 = t14;
         }
         t5 = t11;
       }
       if (t5) {
         r[67] = r[14]->s[0].p;
-        (ink_user_loc = 3148412, f_map_set_Bool__45(r[11], r[67], 1));
+        (ink_user_loc = 3148413, f_map_set_Bool__45(r[11], r[67], 1));
         ink_push(r[12], VP(r[14]), 1);
       }
     }
@@ -34373,18 +34399,18 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       for (;;) {
         t15 = r[12]->s[1].i;
         if (!(t15 > INT64_C(0))) break;
-        r[63] = ink_pop(r[12], 1, 3148419).p;
+        r[63] = ink_pop(r[12], 1, 3148420).p;
         r[15] = r[63];
         r[64] = r[15]->s[8].p;
         r[63] = r[64];
         for (t16 = 0; t16 < r[63]->s[1].i; t16++) {
           r[16] = r[63]->s[0].p->s[t16].p;
-          t17 = (ink_user_loc = 3148421, f_map_has_Bool__46(r[11], r[16]));
+          t17 = (ink_user_loc = 3148422, f_map_has_Bool__46(r[11], r[16]));
           if ((!t17)) {
-            (ink_user_loc = 3148422, f_map_set_Bool__45(r[11], r[16], 1));
+            (ink_user_loc = 3148423, f_map_set_Bool__45(r[11], r[16], 1));
             r[65] = r[0]->s[6].p;
-            r[66] = (ink_user_loc = 3148423, f_map_get_FnInfo__47(r[65], r[16]));
-            if (r[66] == NULL) ink_trap(5, 3148423);
+            r[66] = (ink_user_loc = 3148424, f_map_get_FnInfo__47(r[65], r[16]));
+            if (r[66] == NULL) ink_trap(5, 3148424);
             ink_push(r[12], VP(r[66]), 1);
           }
         }
@@ -34400,7 +34426,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
             r[65] = r[66];
             for (t19 = 0; t19 < r[65]->s[1].i; t19++) {
               r[18] = r[65]->s[0].p->s[t19].p;
-              r[67] = (ink_user_loc = 3148430, f_substr_14(r[17], INT64_C(2), ((int64_t)r[17]->n)));
+              r[67] = (ink_user_loc = 3148431, f_substr_14(r[17], INT64_C(2), ((int64_t)r[17]->n)));
               r[68] = f___str_concat_0(r[18], r[67]);
               r[19] = r[68];
               t21 = f___str_eq_1(r[19], ((Obj*)&S718));
@@ -34419,18 +34445,18 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
               r[67] = r[68];
               for (t20 = 0; t20 < r[67]->s[1].i; t20++) {
                 r[20] = r[67]->s[0].p->s[t20].p;
-                t23 = (ink_user_loc = 3148433, f_map_has_Bool__46(r[11], r[20]));
+                t23 = (ink_user_loc = 3148434, f_map_has_Bool__46(r[11], r[20]));
                 t22 = (!t23);
                 if (t22) {
                   r[71] = r[0]->s[6].p;
-                  t24 = (ink_user_loc = 3148433, f_map_has_FnInfo__276(r[71], r[20]));
+                  t24 = (ink_user_loc = 3148434, f_map_has_FnInfo__276(r[71], r[20]));
                   t22 = t24;
                 }
                 if (t22) {
-                  (ink_user_loc = 3148434, f_map_set_Bool__45(r[11], r[20], 1));
+                  (ink_user_loc = 3148435, f_map_set_Bool__45(r[11], r[20], 1));
                   r[72] = r[0]->s[6].p;
-                  r[73] = (ink_user_loc = 3148435, f_map_get_FnInfo__47(r[72], r[20]));
-                  if (r[73] == NULL) ink_trap(5, 3148435);
+                  r[73] = (ink_user_loc = 3148436, f_map_get_FnInfo__47(r[72], r[20]));
+                  if (r[73] == NULL) ink_trap(5, 3148436);
                   ink_push(r[12], VP(r[73]), 1);
                 }
               }
@@ -34448,18 +34474,18 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     for (t25 = 0; t25 < r[63]->s[1].i; t25++) {
       r[22] = r[63]->s[0].p->s[t25].p;
       r[65] = r[22]->s[0].p;
-      t26 = (ink_user_loc = 3148446, f_map_has_Bool__46(r[11], r[65]));
+      t26 = (ink_user_loc = 3148447, f_map_has_Bool__46(r[11], r[65]));
       if (t26) {
         ink_push(r[21], VP(r[22]), 1);
         r[67] = r[22]->s[9].p;
         r[66] = r[67];
         for (t27 = 0; t27 < r[66]->s[1].i; t27++) {
           r[23] = r[66]->s[0].p->s[t27].p;
-          INK_CALLV(3148448, f_add_unique_277(r[9], r[23]));
+          INK_CALLV(3148449, f_add_unique_277(r[9], r[23]));
         }
       }
     }
-    t28 = INK_CALL(3148453, f_reserve_type_184(r[10], ((Obj*)&S720)));
+    t28 = INK_CALL(3148454, f_reserve_type_184(r[10], ((Obj*)&S720)));
     l27 = t28;
     r[63] = r[10]->s[1].p;
     r[64] = ink_list(3, 0);
@@ -34467,7 +34493,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64]->s[0].p->s[1].i = INT64_C(120);
     r[64]->s[0].p->s[2].i = INT64_C(1);
     r[64]->s[1].i = 3;
-    INK_BOUNDS(r[63], l27, 3148454);
+    INK_BOUNDS(r[63], l27, 3148455);
     r[63]->s[0].p->s[l27].p = r[64];
     r[63] = ink_list(1, 0);
     r[63]->s[0].p->s[0].i = INT64_C(127);
@@ -34483,7 +34509,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64]->s[0].p->s[0].p = ((Obj*)&S519);
     r[64]->s[0].p->s[1].p = ((Obj*)&S515);
     r[64]->s[1].i = 2;
-    INK_CALLV(3148458, f_add_import_272(r[10], ((Obj*)&S705), ((Obj*)&S705), r[63], r[64]));
+    INK_CALLV(3148459, f_add_import_272(r[10], ((Obj*)&S705), ((Obj*)&S705), r[63], r[64]));
     r[63] = ink_list(4, 1);
     r[63]->s[0].p->s[0].p = r[24];
     r[63]->s[0].p->s[1].p = r[24];
@@ -34494,7 +34520,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64]->s[0].p->s[0].p = ((Obj*)&S522);
     r[64]->s[0].p->s[1].p = ((Obj*)&S517);
     r[64]->s[1].i = 2;
-    INK_CALLV(3148459, f_add_import_272(r[10], ((Obj*)&S706), ((Obj*)&S706), r[63], r[64]));
+    INK_CALLV(3148460, f_add_import_272(r[10], ((Obj*)&S706), ((Obj*)&S706), r[63], r[64]));
     r[63] = ink_list(1, 0);
     r[63]->s[0].p->s[0].i = INT64_C(126);
     r[63]->s[1].i = 1;
@@ -34507,7 +34533,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[65]->s[0].p->s[0].p = ((Obj*)&S525);
     r[65]->s[0].p->s[1].p = ((Obj*)&S527);
     r[65]->s[1].i = 2;
-    INK_CALLV(3148460, f_add_import_272(r[10], ((Obj*)&S713), ((Obj*)&S721), r[64], r[65]));
+    INK_CALLV(3148461, f_add_import_272(r[10], ((Obj*)&S713), ((Obj*)&S721), r[64], r[65]));
     r[63] = ink_list(1, 0);
     r[63]->s[0].p->s[0].i = INT64_C(126);
     r[63]->s[1].i = 1;
@@ -34528,14 +34554,14 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[66] = ink_list(1, 1);
     r[66]->s[0].p->s[0].p = ((Obj*)&S546);
     r[66]->s[1].i = 1;
-    INK_CALLV(3148461, f_add_import_272(r[10], ((Obj*)&S707), ((Obj*)&S707), r[65], r[66]));
+    INK_CALLV(3148462, f_add_import_272(r[10], ((Obj*)&S707), ((Obj*)&S707), r[65], r[66]));
     r[63] = ink_list(1, 1);
     r[63]->s[0].p->s[0].p = r[24];
     r[63]->s[1].i = 1;
     r[64] = ink_list(1, 1);
     r[64]->s[0].p->s[0].p = ((Obj*)&S540);
     r[64]->s[1].i = 1;
-    INK_CALLV(3148462, f_add_import_272(r[10], ((Obj*)&S708), ((Obj*)&S708), r[63], r[64]));
+    INK_CALLV(3148463, f_add_import_272(r[10], ((Obj*)&S708), ((Obj*)&S708), r[63], r[64]));
     r[63] = ink_list(2, 1);
     r[63]->s[0].p->s[0].p = r[24];
     r[63]->s[0].p->s[1].p = r[24];
@@ -34543,7 +34569,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64] = ink_list(1, 1);
     r[64]->s[0].p->s[0].p = ((Obj*)&S559);
     r[64]->s[1].i = 1;
-    INK_CALLV(3148463, f_add_import_272(r[10], ((Obj*)&S711), ((Obj*)&S722), r[63], r[64]));
+    INK_CALLV(3148464, f_add_import_272(r[10], ((Obj*)&S711), ((Obj*)&S722), r[63], r[64]));
     r[63] = ink_list(2, 1);
     r[63]->s[0].p->s[0].p = r[24];
     r[63]->s[0].p->s[1].p = r[24];
@@ -34551,7 +34577,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64] = ink_list(1, 1);
     r[64]->s[0].p->s[0].p = ((Obj*)&S561);
     r[64]->s[1].i = 1;
-    INK_CALLV(3148464, f_add_import_272(r[10], ((Obj*)&S712), ((Obj*)&S712), r[63], r[64]));
+    INK_CALLV(3148465, f_add_import_272(r[10], ((Obj*)&S712), ((Obj*)&S712), r[63], r[64]));
     r[63] = ink_list(2, 1);
     r[63]->s[0].p->s[0].p = r[24];
     r[63]->s[0].p->s[1].p = r[24];
@@ -34559,7 +34585,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[64] = ink_list(1, 1);
     r[64]->s[0].p->s[0].p = ((Obj*)&S563);
     r[64]->s[1].i = 1;
-    INK_CALLV(3148465, f_add_import_272(r[10], ((Obj*)&S710), ((Obj*)&S723), r[63], r[64]));
+    INK_CALLV(3148466, f_add_import_272(r[10], ((Obj*)&S710), ((Obj*)&S723), r[63], r[64]));
     if (p2) {
       r[63] = ink_list(1, 0);
       r[63]->s[0].p->s[0].i = INT64_C(126);
@@ -34577,7 +34603,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S690);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148468, f_add_import64_271(r[10], ((Obj*)&S724), ((Obj*)&S724), r[63], r[64]));
+      INK_CALLV(3148469, f_add_import64_271(r[10], ((Obj*)&S724), ((Obj*)&S724), r[63], r[64]));
       r[63] = ink_list(11, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[0].p->s[1].p = r[25];
@@ -34594,49 +34620,49 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S691);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148469, f_add_import64_271(r[10], ((Obj*)&S725), ((Obj*)&S725), r[63], r[64]));
+      INK_CALLV(3148470, f_add_import64_271(r[10], ((Obj*)&S725), ((Obj*)&S725), r[63], r[64]));
       r[63] = ink_list(1, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[1].i = 1;
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S692);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148470, f_add_import64_271(r[10], ((Obj*)&S726), ((Obj*)&S726), r[63], r[64]));
-      r[63] = INK_CALL(3148471, f_no_locals_202());
+      INK_CALLV(3148471, f_add_import64_271(r[10], ((Obj*)&S726), ((Obj*)&S726), r[63], r[64]));
+      r[63] = INK_CALL(3148472, f_no_locals_202());
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S693);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148471, f_add_import64_271(r[10], ((Obj*)&S727), ((Obj*)&S727), r[63], r[64]));
-      r[63] = INK_CALL(3148472, f_no_locals_202());
+      INK_CALLV(3148472, f_add_import64_271(r[10], ((Obj*)&S727), ((Obj*)&S727), r[63], r[64]));
+      r[63] = INK_CALL(3148473, f_no_locals_202());
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S694);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148472, f_add_import64_271(r[10], ((Obj*)&S728), ((Obj*)&S728), r[63], r[64]));
-      r[63] = INK_CALL(3148473, f_no_locals_202());
+      INK_CALLV(3148473, f_add_import64_271(r[10], ((Obj*)&S728), ((Obj*)&S728), r[63], r[64]));
+      r[63] = INK_CALL(3148474, f_no_locals_202());
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S695);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148473, f_add_import64_271(r[10], ((Obj*)&S729), ((Obj*)&S729), r[63], r[64]));
-      r[63] = INK_CALL(3148474, f_ref_type_177(INT64_C(0)));
+      INK_CALLV(3148474, f_add_import64_271(r[10], ((Obj*)&S729), ((Obj*)&S729), r[63], r[64]));
+      r[63] = INK_CALL(3148475, f_ref_type_177(INT64_C(0)));
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = r[63];
       r[64]->s[1].i = 1;
       r[65] = ink_list(1, 1);
       r[65]->s[0].p->s[0].p = ((Obj*)&S696);
       r[65]->s[1].i = 1;
-      INK_CALLV(3148474, f_add_import64_271(r[10], ((Obj*)&S730), ((Obj*)&S730), r[64], r[65]));
-      r[63] = INK_CALL(3148475, f_no_locals_202());
+      INK_CALLV(3148475, f_add_import64_271(r[10], ((Obj*)&S730), ((Obj*)&S730), r[64], r[65]));
+      r[63] = INK_CALL(3148476, f_no_locals_202());
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S700);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148475, f_add_import64_271(r[10], ((Obj*)&S731), ((Obj*)&S731), r[63], r[64]));
+      INK_CALLV(3148476, f_add_import64_271(r[10], ((Obj*)&S731), ((Obj*)&S731), r[63], r[64]));
       r[63] = ink_list(1, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[1].i = 1;
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S702);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148476, f_add_import64_271(r[10], ((Obj*)&S732), ((Obj*)&S732), r[63], r[64]));
+      INK_CALLV(3148477, f_add_import64_271(r[10], ((Obj*)&S732), ((Obj*)&S732), r[63], r[64]));
       r[64] = ink_list(3, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S675);
       r[64]->s[0].p->s[1].p = ((Obj*)&S676);
@@ -34645,15 +34671,15 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[63] = r[64];
       for (t29 = 0; t29 < r[63]->s[1].i; t29++) {
         r[26] = r[63]->s[0].p->s[t29].p;
-        r[65] = (ink_user_loc = 3148477, f_substr_14(r[26], INT64_C(1), ((int64_t)r[26]->n)));
+        r[65] = (ink_user_loc = 3148478, f_substr_14(r[26], INT64_C(1), ((int64_t)r[26]->n)));
         r[66] = f___str_concat_0(((Obj*)&S686), r[65]);
-        r[67] = (ink_user_loc = 3148477, f_substr_14(r[26], INT64_C(1), ((int64_t)r[26]->n)));
+        r[67] = (ink_user_loc = 3148478, f_substr_14(r[26], INT64_C(1), ((int64_t)r[26]->n)));
         r[68] = f___str_concat_0(((Obj*)&S686), r[67]);
-        r[69] = INK_CALL(3148477, f_no_locals_202());
+        r[69] = INK_CALL(3148478, f_no_locals_202());
         r[70] = ink_list(1, 1);
         r[70]->s[0].p->s[0].p = r[26];
         r[70]->s[1].i = 1;
-        INK_CALLV(3148477, f_add_import64_271(r[10], r[66], r[68], r[69], r[70]));
+        INK_CALLV(3148478, f_add_import64_271(r[10], r[66], r[68], r[69], r[70]));
       }
       r[64] = ink_list(4, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S678);
@@ -34664,9 +34690,9 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[63] = r[64];
       for (t30 = 0; t30 < r[63]->s[1].i; t30++) {
         r[27] = r[63]->s[0].p->s[t30].p;
-        r[65] = (ink_user_loc = 3148478, f_substr_14(r[27], INT64_C(1), ((int64_t)r[27]->n)));
+        r[65] = (ink_user_loc = 3148479, f_substr_14(r[27], INT64_C(1), ((int64_t)r[27]->n)));
         r[66] = f___str_concat_0(((Obj*)&S686), r[65]);
-        r[67] = (ink_user_loc = 3148478, f_substr_14(r[27], INT64_C(1), ((int64_t)r[27]->n)));
+        r[67] = (ink_user_loc = 3148479, f_substr_14(r[27], INT64_C(1), ((int64_t)r[27]->n)));
         r[68] = f___str_concat_0(((Obj*)&S686), r[67]);
         r[69] = ink_list(1, 1);
         r[69]->s[0].p->s[0].p = r[25];
@@ -34674,7 +34700,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
         r[70] = ink_list(1, 1);
         r[70]->s[0].p->s[0].p = r[27];
         r[70]->s[1].i = 1;
-        INK_CALLV(3148478, f_add_import64_271(r[10], r[66], r[68], r[69], r[70]));
+        INK_CALLV(3148479, f_add_import64_271(r[10], r[66], r[68], r[69], r[70]));
       }
       r[63] = ink_list(2, 0);
       r[63]->s[0].p->s[0].i = INT64_C(99);
@@ -34687,7 +34713,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S682);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148481, f_add_import64_271(r[10], ((Obj*)&S733), ((Obj*)&S733), r[63], r[64]));
+      INK_CALLV(3148482, f_add_import64_271(r[10], ((Obj*)&S733), ((Obj*)&S733), r[63], r[64]));
       r[63] = ink_list(2, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[0].p->s[1].p = r[28];
@@ -34695,7 +34721,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S683);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148482, f_add_import64_271(r[10], ((Obj*)&S734), ((Obj*)&S734), r[63], r[64]));
+      INK_CALLV(3148483, f_add_import64_271(r[10], ((Obj*)&S734), ((Obj*)&S734), r[63], r[64]));
       r[63] = ink_list(3, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[0].p->s[1].p = r[25];
@@ -34704,7 +34730,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S684);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148483, f_add_import64_271(r[10], ((Obj*)&S735), ((Obj*)&S735), r[63], r[64]));
+      INK_CALLV(3148484, f_add_import64_271(r[10], ((Obj*)&S735), ((Obj*)&S735), r[63], r[64]));
       r[63] = ink_list(4, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[0].p->s[1].p = r[25];
@@ -34714,7 +34740,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S685);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148484, f_add_import64_271(r[10], ((Obj*)&S736), ((Obj*)&S736), r[63], r[64]));
+      INK_CALLV(3148485, f_add_import64_271(r[10], ((Obj*)&S736), ((Obj*)&S736), r[63], r[64]));
       r[63] = ink_list(9, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[0].p->s[1].p = r[25];
@@ -34729,7 +34755,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S701);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148485, f_add_import64_271(r[10], ((Obj*)&S737), ((Obj*)&S737), r[63], r[64]));
+      INK_CALLV(3148486, f_add_import64_271(r[10], ((Obj*)&S737), ((Obj*)&S737), r[63], r[64]));
       r[64] = ink_list(3, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S687);
       r[64]->s[0].p->s[1].p = ((Obj*)&S688);
@@ -34739,22 +34765,22 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       for (t31 = 0; t31 < r[63]->s[1].i; t31++) {
         r[29] = r[63]->s[0].p->s[t31].p;
         r[65] = r[10]->s[14].p;
-        t32 = INK_CALL(3148487, f_contains_50(r[65], r[29]));
+        t32 = INK_CALL(3148488, f_contains_50(r[65], r[29]));
         if (t32) {
-          r[66] = (ink_user_loc = 3148488, f_substr_14(r[29], INT64_C(1), ((int64_t)r[29]->n)));
+          r[66] = (ink_user_loc = 3148489, f_substr_14(r[29], INT64_C(1), ((int64_t)r[29]->n)));
           r[67] = f___str_concat_0(((Obj*)&S686), r[66]);
           r[30] = r[67];
           r[66] = r[10]->s[6].p;
           r[67] = r[10]->s[5].p;
           t33 = r[67]->s[1].i;
-          (ink_user_loc = 3148489, f_map_set_Int__185(r[66], r[30], t33));
+          (ink_user_loc = 3148490, f_map_set_Int__185(r[66], r[30], t33));
           r[66] = r[10]->s[5].p;
           r[67] = ink_list(2, 1);
           r[67]->s[0].p->s[0].p = r[25];
           r[67]->s[0].p->s[1].p = r[25];
           r[67]->s[1].i = 2;
-          r[68] = INK_CALL(3148490, f_no_locals_202());
-          t34 = INK_CALL(3148490, f_ftype_198(r[10], r[67], r[68]));
+          r[68] = INK_CALL(3148491, f_no_locals_202());
+          t34 = INK_CALL(3148491, f_ftype_198(r[10], r[67], r[68]));
           r[69] = ink_obj(2, M1);
           r[69]->s[0] = VP(r[30]);
           r[69]->s[1] = VI(t34);
@@ -34767,34 +34793,34 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S697);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148493, f_add_import64_271(r[10], ((Obj*)&S738), ((Obj*)&S738), r[63], r[64]));
+      INK_CALLV(3148494, f_add_import64_271(r[10], ((Obj*)&S738), ((Obj*)&S738), r[63], r[64]));
       r[63] = ink_list(1, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[1].i = 1;
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S698);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148494, f_add_import64_271(r[10], ((Obj*)&S739), ((Obj*)&S739), r[63], r[64]));
+      INK_CALLV(3148495, f_add_import64_271(r[10], ((Obj*)&S739), ((Obj*)&S739), r[63], r[64]));
       r[63] = ink_list(1, 1);
       r[63]->s[0].p->s[0].p = r[25];
       r[63]->s[1].i = 1;
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = ((Obj*)&S699);
       r[64]->s[1].i = 1;
-      INK_CALLV(3148495, f_add_import64_271(r[10], ((Obj*)&S740), ((Obj*)&S740), r[63], r[64]));
+      INK_CALLV(3148496, f_add_import64_271(r[10], ((Obj*)&S740), ((Obj*)&S740), r[63], r[64]));
     }
-    t35 = INK_CALL(3148497, f_contains_50(r[9], ((Obj*)&S741)));
+    t35 = INK_CALL(3148498, f_contains_50(r[9], ((Obj*)&S741)));
     if (t35) {
       r[63] = r[10]->s[6].p;
       r[64] = r[10]->s[5].p;
       t36 = r[64]->s[1].i;
-      (ink_user_loc = 3148498, f_map_set_Int__185(r[63], ((Obj*)&S673), t36));
+      (ink_user_loc = 3148499, f_map_set_Int__185(r[63], ((Obj*)&S673), t36));
       r[63] = r[10]->s[5].p;
       r[64] = ink_list(1, 1);
       r[64]->s[0].p->s[0].p = r[24];
       r[64]->s[1].i = 1;
-      r[65] = INK_CALL(3148499, f_no_locals_202());
-      t37 = INK_CALL(3148499, f_ftype_198(r[10], r[64], r[65]));
+      r[65] = INK_CALL(3148500, f_no_locals_202());
+      t37 = INK_CALL(3148500, f_ftype_198(r[10], r[64], r[65]));
       r[66] = ink_obj(2, M1);
       r[66]->s[0] = VP(((Obj*)&S673));
       r[66]->s[1] = VI(t37);
@@ -34805,15 +34831,15 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     t38 = t39;
     for (; l35 < t38; l35++) {
       r[63] = r[10]->s[8].p;
-      INK_BOUNDS(r[21], l35, 3148504);
+      INK_BOUNDS(r[21], l35, 3148505);
       r[64] = r[21]->s[0].p->s[l35].p;
       r[65] = r[64]->s[0].p;
       r[66] = r[10]->s[5].p;
       t40 = r[66]->s[1].i;
-      t41 = ink_add(t40, l35, 3148504);
-      (ink_user_loc = 3148504, f_map_set_Int__185(r[63], r[65], t41));
+      t41 = ink_add(t40, l35, 3148505);
+      (ink_user_loc = 3148505, f_map_set_Int__185(r[63], r[65], t41));
       r[63] = r[10]->s[7].p;
-      r[64] = INK_CALL(3148505, f_placeholder_func_199());
+      r[64] = INK_CALL(3148506, f_placeholder_func_199());
       ink_push(r[63], VP(r[64]), 1);
     }
     l36 = INT64_C(0);
@@ -34821,10 +34847,10 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     t42 = t43;
     for (; l36 < t42; l36++) {
       r[63] = r[10]->s[7].p;
-      INK_BOUNDS(r[21], l36, 3148507);
+      INK_BOUNDS(r[21], l36, 3148508);
       r[64] = r[21]->s[0].p->s[l36].p;
-      r[65] = INK_CALL(3148507, f_wgen_fn_263(r[10], r[64], (-INT64_C(1)), (-INT64_C(1))));
-      INK_BOUNDS(r[63], l36, 3148507);
+      r[65] = INK_CALL(3148508, f_wgen_fn_263(r[10], r[64], (-INT64_C(1)), (-INT64_C(1))));
+      INK_BOUNDS(r[63], l36, 3148508);
       r[63]->s[0].p->s[l36].p = r[65];
     }
     r[63] = r[10]->s[17].p;
@@ -34847,27 +34873,27 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       t45 = t46;
       for (; l39 < t45; l39++) {
         r[65] = r[10]->s[10].p;
-        INK_BOUNDS(r[65], l39, 3148516);
+        INK_BOUNDS(r[65], l39, 3148517);
         r[66] = r[65]->s[0].p->s[l39].p;
         r[67] = r[66]->s[2].p;
-        INK_CALLV(3148516, f_append_171(r[31], r[67]));
+        INK_CALLV(3148517, f_append_171(r[31], r[67]));
         ink_push(r[31], VI(INT64_C(36)), 0);
-        t47 = ink_add(INT64_C(2), l39, 3148518);
-        r[65] = INK_CALL(3148518, f_uleb_169(t47));
-        INK_CALLV(3148518, f_append_171(r[31], r[65]));
+        t47 = ink_add(INT64_C(2), l39, 3148519);
+        r[65] = INK_CALL(3148519, f_uleb_169(t47));
+        INK_CALLV(3148519, f_append_171(r[31], r[65]));
       }
       ink_push(r[31], VI(INT64_C(11)), 0);
       r[64] = r[10]->s[5].p;
       t48 = r[64]->s[1].i;
       r[65] = r[10]->s[7].p;
       t49 = r[65]->s[1].i;
-      t50 = ink_add(t48, t49, 3148521);
+      t50 = ink_add(t48, t49, 3148522);
       l37 = t50;
       r[64] = r[10]->s[7].p;
-      r[65] = INK_CALL(3148522, f_no_locals_202());
-      r[66] = INK_CALL(3148522, f_no_locals_202());
-      t51 = INK_CALL(3148522, f_ftype_198(r[10], r[65], r[66]));
-      r[67] = INK_CALL(3148522, f_no_locals_202());
+      r[65] = INK_CALL(3148523, f_no_locals_202());
+      r[66] = INK_CALL(3148523, f_no_locals_202());
+      t51 = INK_CALL(3148523, f_ftype_198(r[10], r[65], r[66]));
+      r[67] = INK_CALL(3148523, f_no_locals_202());
       r[68] = ink_obj(5, M9);
       r[68]->s[0] = VP(((Obj*)&S742));
       r[68]->s[1] = VI(t51);
@@ -34892,55 +34918,55 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     l41 = t52;
     r[63] = r[10]->s[3].p;
     t53 = r[63]->s[1].i;
-    t54 = ink_add(INT64_C(1), t53, 3148528);
-    r[64] = INK_CALL(3148528, f_uleb_169(t54));
+    t54 = ink_add(INT64_C(1), t53, 3148529);
+    r[64] = INK_CALL(3148529, f_uleb_169(t54));
     r[33] = r[64];
     ink_push(r[33], VI(INT64_C(78)), 0);
-    r[63] = INK_CALL(3148530, f_uleb_169(l41));
-    INK_CALLV(3148530, f_append_171(r[33], r[63]));
+    r[63] = INK_CALL(3148531, f_uleb_169(l41));
+    INK_CALLV(3148531, f_append_171(r[33], r[63]));
     r[64] = r[10]->s[1].p;
     r[63] = r[64];
     for (t55 = 0; t55 < r[63]->s[1].i; t55++) {
       r[34] = r[63]->s[0].p->s[t55].p;
-      INK_CALLV(3148531, f_append_171(r[33], r[34]));
+      INK_CALLV(3148532, f_append_171(r[33], r[34]));
     }
     r[64] = r[10]->s[3].p;
     r[63] = r[64];
     for (t56 = 0; t56 < r[63]->s[1].i; t56++) {
       r[35] = r[63]->s[0].p->s[t56].p;
-      INK_CALLV(3148532, f_append_171(r[33], r[35]));
+      INK_CALLV(3148533, f_append_171(r[33], r[35]));
     }
-    r[63] = INK_CALL(3148533, f_section_174(INT64_C(1), r[33]));
-    INK_CALLV(3148533, f_append_171(r[32], r[63]));
+    r[63] = INK_CALL(3148534, f_section_174(INT64_C(1), r[33]));
+    INK_CALLV(3148534, f_append_171(r[32], r[63]));
     r[36] = ((Obj*)&S743);
     r[63] = r[10]->s[5].p;
     t57 = r[63]->s[1].i;
     if ((t57 > INT64_C(0))) {
       r[64] = r[10]->s[5].p;
       t58 = r[64]->s[1].i;
-      r[65] = INK_CALL(3148536, f_uleb_169(t58));
+      r[65] = INK_CALL(3148537, f_uleb_169(t58));
       r[37] = r[65];
       r[65] = r[10]->s[5].p;
       r[64] = r[65];
       for (t59 = 0; t59 < r[64]->s[1].i; t59++) {
         r[38] = r[64]->s[0].p->s[t59].p;
-        r[66] = INK_CALL(3148538, f_wname_173(r[36]));
-        INK_CALLV(3148538, f_append_171(r[37], r[66]));
+        r[66] = INK_CALL(3148539, f_wname_173(r[36]));
+        INK_CALLV(3148539, f_append_171(r[37], r[66]));
         r[66] = r[38]->s[0].p;
-        r[67] = INK_CALL(3148539, f_wname_173(r[66]));
-        INK_CALLV(3148539, f_append_171(r[37], r[67]));
+        r[67] = INK_CALL(3148540, f_wname_173(r[66]));
+        INK_CALLV(3148540, f_append_171(r[37], r[67]));
         ink_push(r[37], VI(INT64_C(0)), 0);
         t60 = r[38]->s[1].i;
-        t61 = ink_add(l41, t60, 3148541);
-        r[66] = INK_CALL(3148541, f_uleb_169(t61));
-        INK_CALLV(3148541, f_append_171(r[37], r[66]));
+        t61 = ink_add(l41, t60, 3148542);
+        r[66] = INK_CALL(3148542, f_uleb_169(t61));
+        INK_CALLV(3148542, f_append_171(r[37], r[66]));
       }
-      r[64] = INK_CALL(3148543, f_section_174(INT64_C(2), r[37]));
-      INK_CALLV(3148543, f_append_171(r[32], r[64]));
+      r[64] = INK_CALL(3148544, f_section_174(INT64_C(2), r[37]));
+      INK_CALLV(3148544, f_append_171(r[32], r[64]));
     }
     r[63] = r[10]->s[7].p;
     t62 = r[63]->s[1].i;
-    r[64] = INK_CALL(3148545, f_uleb_169(t62));
+    r[64] = INK_CALL(3148546, f_uleb_169(t62));
     r[39] = r[64];
     r[64] = r[10]->s[7].p;
     r[63] = r[64];
@@ -34949,29 +34975,29 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       t64 = r[40]->s[2].i;
       if ((t64 >= INT64_C(0))) {
         t65 = r[40]->s[2].i;
-        r[65] = INK_CALL(3148547, f_uleb_169(t65));
-        INK_CALLV(3148547, f_append_171(r[39], r[65]));
+        r[65] = INK_CALL(3148548, f_uleb_169(t65));
+        INK_CALLV(3148548, f_append_171(r[39], r[65]));
       } else {
         t66 = r[40]->s[1].i;
-        t67 = ink_add(l41, t66, 3148547);
-        r[65] = INK_CALL(3148547, f_uleb_169(t67));
-        INK_CALLV(3148547, f_append_171(r[39], r[65]));
+        t67 = ink_add(l41, t66, 3148548);
+        r[65] = INK_CALL(3148548, f_uleb_169(t67));
+        INK_CALLV(3148548, f_append_171(r[39], r[65]));
       }
     }
-    r[63] = INK_CALL(3148549, f_section_174(INT64_C(3), r[39]));
-    INK_CALLV(3148549, f_append_171(r[32], r[63]));
+    r[63] = INK_CALL(3148550, f_section_174(INT64_C(3), r[39]));
+    INK_CALLV(3148550, f_append_171(r[32], r[63]));
     r[63] = ink_list(4, 0);
     r[63]->s[0].p->s[0].i = INT64_C(1);
     r[63]->s[0].p->s[1].i = INT64_C(1);
     r[63]->s[0].p->s[2].i = INT64_C(1);
     r[63]->s[0].p->s[3].i = INT64_C(1);
     r[63]->s[1].i = 4;
-    r[64] = INK_CALL(3148550, f_section_174(INT64_C(5), r[63]));
-    INK_CALLV(3148550, f_append_171(r[32], r[64]));
+    r[64] = INK_CALL(3148551, f_section_174(INT64_C(5), r[63]));
+    INK_CALLV(3148551, f_append_171(r[32], r[64]));
     r[63] = r[10]->s[10].p;
     t68 = r[63]->s[1].i;
-    t69 = ink_add(INT64_C(2), t68, 3148551);
-    r[64] = INK_CALL(3148551, f_uleb_169(t69));
+    t69 = ink_add(INT64_C(2), t68, 3148552);
+    r[64] = INK_CALL(3148552, f_uleb_169(t69));
     r[41] = r[64];
     r[63] = ink_list(10, 0);
     r[63]->s[0].p->s[0].i = INT64_C(127);
@@ -34985,69 +35011,69 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     r[63]->s[0].p->s[8].i = INT64_C(0);
     r[63]->s[0].p->s[9].i = INT64_C(11);
     r[63]->s[1].i = 10;
-    INK_CALLV(3148552, f_append_171(r[41], r[63]));
+    INK_CALLV(3148553, f_append_171(r[41], r[63]));
     r[64] = r[10]->s[10].p;
     r[63] = r[64];
     for (t70 = 0; t70 < r[63]->s[1].i; t70++) {
       r[42] = r[63]->s[0].p->s[t70].p;
       r[65] = r[42]->s[0].p;
-      INK_CALLV(3148554, f_append_171(r[41], r[65]));
+      INK_CALLV(3148555, f_append_171(r[41], r[65]));
       ink_push(r[41], VI(INT64_C(1)), 0);
       ink_push(r[41], VI(INT64_C(208)), 0);
       r[65] = r[42]->s[1].p;
-      INK_CALLV(3148557, f_append_171(r[41], r[65]));
+      INK_CALLV(3148558, f_append_171(r[41], r[65]));
       ink_push(r[41], VI(INT64_C(11)), 0);
     }
-    r[63] = INK_CALL(3148560, f_section_174(INT64_C(6), r[41]));
-    INK_CALLV(3148560, f_append_171(r[32], r[63]));
+    r[63] = INK_CALL(3148561, f_section_174(INT64_C(6), r[41]));
+    INK_CALLV(3148561, f_append_171(r[32], r[63]));
     r[63] = ink_list(0, 0);
     r[63]->s[1].i = 0;
     r[43] = r[63];
     l53 = INT64_C(3);
-    r[63] = INK_CALL(3148563, f_wname_173(((Obj*)&S744)));
-    INK_CALLV(3148563, f_append_171(r[43], r[63]));
+    r[63] = INK_CALL(3148564, f_wname_173(((Obj*)&S744)));
+    INK_CALLV(3148564, f_append_171(r[43], r[63]));
     r[63] = ink_list(2, 0);
     r[63]->s[0].p->s[0].i = INT64_C(2);
     r[63]->s[0].p->s[1].i = INT64_C(0);
     r[63]->s[1].i = 2;
-    INK_CALLV(3148564, f_append_171(r[43], r[63]));
-    r[63] = INK_CALL(3148565, f_wname_173(((Obj*)&S745)));
     INK_CALLV(3148565, f_append_171(r[43], r[63]));
+    r[63] = INK_CALL(3148566, f_wname_173(((Obj*)&S745)));
+    INK_CALLV(3148566, f_append_171(r[43], r[63]));
     r[63] = ink_list(2, 0);
     r[63]->s[0].p->s[0].i = INT64_C(3);
     r[63]->s[0].p->s[1].i = INT64_C(0);
     r[63]->s[1].i = 2;
-    INK_CALLV(3148566, f_append_171(r[43], r[63]));
-    r[63] = INK_CALL(3148567, f_wname_173(((Obj*)&S746)));
     INK_CALLV(3148567, f_append_171(r[43], r[63]));
+    r[63] = INK_CALL(3148568, f_wname_173(((Obj*)&S746)));
+    INK_CALLV(3148568, f_append_171(r[43], r[63]));
     r[63] = ink_list(2, 0);
     r[63]->s[0].p->s[0].i = INT64_C(3);
     r[63]->s[0].p->s[1].i = INT64_C(1);
     r[63]->s[1].i = 2;
-    INK_CALLV(3148568, f_append_171(r[43], r[63]));
+    INK_CALLV(3148569, f_append_171(r[43], r[63]));
     r[63] = r[21];
     for (t71 = 0; t71 < r[63]->s[1].i; t71++) {
       r[44] = r[63]->s[0].p->s[t71].p;
       t72 = (int32_t)r[44]->s[2].i;
       if (t72) {
         r[64] = r[44]->s[0].p;
-        t73 = (ink_user_loc = 3148571, f_starts_with_22(r[64], ((Obj*)&S716)));
+        t73 = (ink_user_loc = 3148572, f_starts_with_22(r[64], ((Obj*)&S716)));
         if (t73) {
           r[65] = r[44]->s[0].p;
           r[66] = r[44]->s[0].p;
-          r[67] = (ink_user_loc = 3148572, f_substr_14(r[65], INT64_C(7), ((int64_t)r[66]->n)));
+          r[67] = (ink_user_loc = 3148573, f_substr_14(r[65], INT64_C(7), ((int64_t)r[66]->n)));
           r[68] = f___str_concat_0(((Obj*)&S545), r[67]);
-          r[69] = INK_CALL(3148572, f_wname_173(r[68]));
-          INK_CALLV(3148572, f_append_171(r[43], r[69]));
+          r[69] = INK_CALL(3148573, f_wname_173(r[68]));
+          INK_CALLV(3148573, f_append_171(r[43], r[69]));
           ink_push(r[43], VI(INT64_C(0)), 0);
           r[65] = r[10]->s[8].p;
           r[66] = r[44]->s[0].p;
-          r[67] = (ink_user_loc = 3148574, f_map_get_Int__187(r[65], r[66]));
-          if (r[67] == NULL) ink_trap(5, 3148574);
+          r[67] = (ink_user_loc = 3148575, f_map_get_Int__187(r[65], r[66]));
+          if (r[67] == NULL) ink_trap(5, 3148575);
           t74 = r[67]->s[0].i;
-          r[68] = INK_CALL(3148574, f_uleb_169(t74));
-          INK_CALLV(3148574, f_append_171(r[43], r[68]));
-          t75 = ink_add(l53, INT64_C(1), 3148575);
+          r[68] = INK_CALL(3148575, f_uleb_169(t74));
+          INK_CALLV(3148575, f_append_171(r[43], r[68]));
+          t75 = ink_add(l53, INT64_C(1), 3148576);
           l53 = t75;
         }
         continue;
@@ -35055,45 +35081,45 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = r[44]->s[0].p;
       t76 = f___str_eq_1(r[64], ((Obj*)&S82));
       if (t76) {
-        r[65] = INK_CALL(3148580, f_wname_173(((Obj*)&S747)));
-        INK_CALLV(3148580, f_append_171(r[43], r[65]));
+        r[65] = INK_CALL(3148581, f_wname_173(((Obj*)&S747)));
+        INK_CALLV(3148581, f_append_171(r[43], r[65]));
         ink_push(r[43], VI(INT64_C(0)), 0);
         r[65] = r[10]->s[8].p;
-        r[66] = (ink_user_loc = 3148582, f_map_get_Int__187(r[65], ((Obj*)&S82)));
-        if (r[66] == NULL) ink_trap(5, 3148582);
+        r[66] = (ink_user_loc = 3148583, f_map_get_Int__187(r[65], ((Obj*)&S82)));
+        if (r[66] == NULL) ink_trap(5, 3148583);
         t77 = r[66]->s[0].i;
-        r[67] = INK_CALL(3148582, f_uleb_169(t77));
-        INK_CALLV(3148582, f_append_171(r[43], r[67]));
-        t78 = ink_add(l53, INT64_C(1), 3148583);
+        r[67] = INK_CALL(3148583, f_uleb_169(t77));
+        INK_CALLV(3148583, f_append_171(r[43], r[67]));
+        t78 = ink_add(l53, INT64_C(1), 3148584);
         l53 = t78;
       } else {
         t79 = (int32_t)r[44]->s[3].i;
         if (t79) {
           r[65] = r[44]->s[0].p;
-          r[66] = INK_CALL(3148585, f_wname_173(r[65]));
-          INK_CALLV(3148585, f_append_171(r[43], r[66]));
+          r[66] = INK_CALL(3148586, f_wname_173(r[65]));
+          INK_CALLV(3148586, f_append_171(r[43], r[66]));
           ink_push(r[43], VI(INT64_C(0)), 0);
           r[65] = r[10]->s[8].p;
           r[66] = r[44]->s[0].p;
-          r[67] = (ink_user_loc = 3148587, f_map_get_Int__187(r[65], r[66]));
-          if (r[67] == NULL) ink_trap(5, 3148587);
+          r[67] = (ink_user_loc = 3148588, f_map_get_Int__187(r[65], r[66]));
+          if (r[67] == NULL) ink_trap(5, 3148588);
           t80 = r[67]->s[0].i;
-          r[68] = INK_CALL(3148587, f_uleb_169(t80));
-          INK_CALLV(3148587, f_append_171(r[43], r[68]));
-          t81 = ink_add(l53, INT64_C(1), 3148588);
+          r[68] = INK_CALL(3148588, f_uleb_169(t80));
+          INK_CALLV(3148588, f_append_171(r[43], r[68]));
+          t81 = ink_add(l53, INT64_C(1), 3148589);
           l53 = t81;
         }
       }
     }
-    r[63] = INK_CALL(3148591, f_uleb_169(l53));
+    r[63] = INK_CALL(3148592, f_uleb_169(l53));
     r[45] = r[63];
-    INK_CALLV(3148592, f_append_171(r[45], r[43]));
-    r[63] = INK_CALL(3148593, f_section_174(INT64_C(7), r[45]));
-    INK_CALLV(3148593, f_append_171(r[32], r[63]));
+    INK_CALLV(3148593, f_append_171(r[45], r[43]));
+    r[63] = INK_CALL(3148594, f_section_174(INT64_C(7), r[45]));
+    INK_CALLV(3148594, f_append_171(r[32], r[63]));
     if ((l37 >= INT64_C(0))) {
-      r[63] = INK_CALL(3148594, f_uleb_169(l37));
-      r[64] = INK_CALL(3148594, f_section_174(INT64_C(8), r[63]));
-      INK_CALLV(3148594, f_append_171(r[32], r[64]));
+      r[63] = INK_CALL(3148595, f_uleb_169(l37));
+      r[64] = INK_CALL(3148595, f_section_174(INT64_C(8), r[63]));
+      INK_CALLV(3148595, f_append_171(r[32], r[64]));
     }
     r[63] = r[10]->s[13].p;
     t82 = r[63]->s[1].i;
@@ -35106,17 +35132,17 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[46] = r[64];
       r[64] = r[10]->s[13].p;
       t83 = r[64]->s[1].i;
-      r[65] = INK_CALL(3148598, f_uleb_169(t83));
-      INK_CALLV(3148598, f_append_171(r[46], r[65]));
+      r[65] = INK_CALL(3148599, f_uleb_169(t83));
+      INK_CALLV(3148599, f_append_171(r[46], r[65]));
       r[65] = r[10]->s[13].p;
       r[64] = r[65];
       for (t84 = 0; t84 < r[64]->s[1].i; t84++) {
         l57 = r[64]->s[0].p->s[t84].i;
-        r[66] = INK_CALL(3148599, f_uleb_169(l57));
-        INK_CALLV(3148599, f_append_171(r[46], r[66]));
+        r[66] = INK_CALL(3148600, f_uleb_169(l57));
+        INK_CALLV(3148600, f_append_171(r[46], r[66]));
       }
-      r[64] = INK_CALL(3148600, f_section_174(INT64_C(9), r[46]));
-      INK_CALLV(3148600, f_append_171(r[32], r[64]));
+      r[64] = INK_CALL(3148601, f_section_174(INT64_C(9), r[46]));
+      INK_CALLV(3148601, f_append_171(r[32], r[64]));
     }
     r[63] = r[10]->s[12].p;
     t85 = r[63]->s[1].i;
@@ -35124,12 +35150,12 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64] = ink_list(1, 0);
       r[64]->s[0].p->s[0].i = INT64_C(1);
       r[64]->s[1].i = 1;
-      r[65] = INK_CALL(3148602, f_section_174(INT64_C(12), r[64]));
-      INK_CALLV(3148602, f_append_171(r[32], r[65]));
+      r[65] = INK_CALL(3148603, f_section_174(INT64_C(12), r[64]));
+      INK_CALLV(3148603, f_append_171(r[32], r[65]));
     }
     r[63] = r[10]->s[7].p;
     t86 = r[63]->s[1].i;
-    r[64] = INK_CALL(3148603, f_uleb_169(t86));
+    r[64] = INK_CALL(3148604, f_uleb_169(t86));
     r[47] = r[64];
     r[64] = r[10]->s[7].p;
     r[63] = r[64];
@@ -35137,24 +35163,24 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[48] = r[63]->s[0].p->s[t87].p;
       r[65] = r[48]->s[3].p;
       t88 = r[65]->s[1].i;
-      r[66] = INK_CALL(3148605, f_uleb_169(t88));
+      r[66] = INK_CALL(3148606, f_uleb_169(t88));
       r[49] = r[66];
       r[66] = r[48]->s[3].p;
       r[65] = r[66];
       for (t89 = 0; t89 < r[65]->s[1].i; t89++) {
         r[50] = r[65]->s[0].p->s[t89].p;
         ink_push(r[49], VI(INT64_C(1)), 0);
-        INK_CALLV(3148608, f_append_171(r[49], r[50]));
+        INK_CALLV(3148609, f_append_171(r[49], r[50]));
       }
       r[65] = r[48]->s[4].p;
-      INK_CALLV(3148610, f_append_171(r[49], r[65]));
+      INK_CALLV(3148611, f_append_171(r[49], r[65]));
       t90 = r[49]->s[1].i;
-      r[65] = INK_CALL(3148611, f_uleb_169(t90));
-      INK_CALLV(3148611, f_append_171(r[47], r[65]));
-      INK_CALLV(3148612, f_append_171(r[47], r[49]));
+      r[65] = INK_CALL(3148612, f_uleb_169(t90));
+      INK_CALLV(3148612, f_append_171(r[47], r[65]));
+      INK_CALLV(3148613, f_append_171(r[47], r[49]));
     }
-    r[63] = INK_CALL(3148614, f_section_174(INT64_C(10), r[47]));
-    INK_CALLV(3148614, f_append_171(r[32], r[63]));
+    r[63] = INK_CALL(3148615, f_section_174(INT64_C(10), r[47]));
+    INK_CALLV(3148615, f_append_171(r[32], r[63]));
     r[63] = r[10]->s[12].p;
     t91 = r[63]->s[1].i;
     if ((t91 > INT64_C(0))) {
@@ -35164,37 +35190,37 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       r[64]->s[1].i = 2;
       r[51] = r[64];
       t92 = r[10]->s[16].i;
-      r[64] = INK_CALL(3148617, f_uleb_169(t92));
-      INK_CALLV(3148617, f_append_171(r[51], r[64]));
+      r[64] = INK_CALL(3148618, f_uleb_169(t92));
+      INK_CALLV(3148618, f_append_171(r[51], r[64]));
       r[65] = r[10]->s[12].p;
       r[64] = r[65];
       for (t93 = 0; t93 < r[64]->s[1].i; t93++) {
         r[52] = r[64]->s[0].p->s[t93].p;
-        INK_CALLV(3148618, f_append_str_172(r[51], r[52]));
+        INK_CALLV(3148619, f_append_str_172(r[51], r[52]));
       }
-      r[64] = INK_CALL(3148619, f_section_174(INT64_C(11), r[51]));
-      INK_CALLV(3148619, f_append_171(r[32], r[64]));
+      r[64] = INK_CALL(3148620, f_section_174(INT64_C(11), r[51]));
+      INK_CALLV(3148620, f_append_171(r[32], r[64]));
     }
     r[63] = r[10]->s[5].p;
     t94 = r[63]->s[1].i;
     r[64] = r[10]->s[7].p;
     t95 = r[64]->s[1].i;
-    t96 = ink_add(t94, t95, 3148622);
-    r[65] = INK_CALL(3148622, f_uleb_169(t96));
+    t96 = ink_add(t94, t95, 3148623);
+    r[65] = INK_CALL(3148623, f_uleb_169(t96));
     r[53] = r[65];
     l65 = INT64_C(0);
     r[63] = r[10]->s[5].p;
     t98 = r[63]->s[1].i;
     t97 = t98;
     for (; l65 < t97; l65++) {
-      r[64] = INK_CALL(3148624, f_uleb_169(l65));
-      INK_CALLV(3148624, f_append_171(r[53], r[64]));
+      r[64] = INK_CALL(3148625, f_uleb_169(l65));
+      INK_CALLV(3148625, f_append_171(r[53], r[64]));
       r[64] = r[10]->s[5].p;
-      INK_BOUNDS(r[64], l65, 3148625);
+      INK_BOUNDS(r[64], l65, 3148626);
       r[65] = r[64]->s[0].p->s[l65].p;
       r[66] = r[65]->s[0].p;
-      r[67] = INK_CALL(3148625, f_wname_173(r[66]));
-      INK_CALLV(3148625, f_append_171(r[53], r[67]));
+      r[67] = INK_CALL(3148626, f_wname_173(r[66]));
+      INK_CALLV(3148626, f_append_171(r[53], r[67]));
     }
     l66 = INT64_C(0);
     r[63] = r[10]->s[7].p;
@@ -35203,86 +35229,86 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
     for (; l66 < t99; l66++) {
       r[64] = r[10]->s[5].p;
       t101 = r[64]->s[1].i;
-      t102 = ink_add(t101, l66, 3148628);
-      r[65] = INK_CALL(3148628, f_uleb_169(t102));
-      INK_CALLV(3148628, f_append_171(r[53], r[65]));
+      t102 = ink_add(t101, l66, 3148629);
+      r[65] = INK_CALL(3148629, f_uleb_169(t102));
+      INK_CALLV(3148629, f_append_171(r[53], r[65]));
       r[64] = r[10]->s[7].p;
-      INK_BOUNDS(r[64], l66, 3148629);
+      INK_BOUNDS(r[64], l66, 3148630);
       r[65] = r[64]->s[0].p->s[l66].p;
       r[66] = r[65]->s[0].p;
-      r[67] = INK_CALL(3148629, f_wname_173(r[66]));
-      INK_CALLV(3148629, f_append_171(r[53], r[67]));
+      r[67] = INK_CALL(3148630, f_wname_173(r[66]));
+      INK_CALLV(3148630, f_append_171(r[53], r[67]));
     }
-    r[63] = INK_CALL(3148631, f_wname_173(((Obj*)&S748)));
+    r[63] = INK_CALL(3148632, f_wname_173(((Obj*)&S748)));
     r[54] = r[63];
     ink_push(r[54], VI(INT64_C(1)), 0);
     t103 = r[53]->s[1].i;
-    r[63] = INK_CALL(3148633, f_uleb_169(t103));
-    INK_CALLV(3148633, f_append_171(r[54], r[63]));
-    INK_CALLV(3148634, f_append_171(r[54], r[53]));
-    r[63] = INK_CALL(3148635, f_section_174(INT64_C(0), r[54]));
-    INK_CALLV(3148635, f_append_171(r[32], r[63]));
+    r[63] = INK_CALL(3148634, f_uleb_169(t103));
+    INK_CALLV(3148634, f_append_171(r[54], r[63]));
+    INK_CALLV(3148635, f_append_171(r[54], r[53]));
+    r[63] = INK_CALL(3148636, f_section_174(INT64_C(0), r[54]));
+    INK_CALLV(3148636, f_append_171(r[32], r[63]));
     r[63] = ink_list(0, 1);
     r[63]->s[1].i = 0;
     r[55] = r[63];
-    t105 = INK_CALL(3148639, f_contains_50(r[9], ((Obj*)&S519)));
+    t105 = INK_CALL(3148640, f_contains_50(r[9], ((Obj*)&S519)));
     t104 = t105;
     if (!t104) {
-      t106 = INK_CALL(3148639, f_contains_50(r[9], ((Obj*)&S522)));
+      t106 = INK_CALL(3148640, f_contains_50(r[9], ((Obj*)&S522)));
       t104 = t106;
     }
     if (t104) {
       ink_push(r[55], VP(((Obj*)&S749)), 1);
     }
-    t107 = INK_CALL(3148640, f_contains_50(r[9], ((Obj*)&S546)));
+    t107 = INK_CALL(3148641, f_contains_50(r[9], ((Obj*)&S546)));
     if (t107) {
       ink_push(r[55], VP(((Obj*)&S750)), 1);
     }
-    t109 = INK_CALL(3148641, f_contains_50(r[9], ((Obj*)&S525)));
+    t109 = INK_CALL(3148642, f_contains_50(r[9], ((Obj*)&S525)));
     t108 = t109;
     if (!t108) {
-      t110 = INK_CALL(3148641, f_contains_50(r[9], ((Obj*)&S527)));
+      t110 = INK_CALL(3148642, f_contains_50(r[9], ((Obj*)&S527)));
       t108 = t110;
     }
     if (t108) {
       ink_push(r[55], VP(((Obj*)&S751)), 1);
     }
-    t112 = INK_CALL(3148642, f_contains_50(r[9], ((Obj*)&S559)));
+    t112 = INK_CALL(3148643, f_contains_50(r[9], ((Obj*)&S559)));
     t111 = t112;
     if (!t111) {
-      t113 = INK_CALL(3148642, f_contains_50(r[9], ((Obj*)&S741)));
+      t113 = INK_CALL(3148643, f_contains_50(r[9], ((Obj*)&S741)));
       t111 = t113;
     }
     if (t111) {
       ink_push(r[55], VP(((Obj*)&S752)), 1);
     }
-    t114 = INK_CALL(3148643, f_contains_50(r[9], ((Obj*)&S563)));
+    t114 = INK_CALL(3148644, f_contains_50(r[9], ((Obj*)&S563)));
     if (t114) {
       ink_push(r[55], VP(((Obj*)&S753)), 1);
     }
-    r[63] = INK_CALL(3148644, f_wname_173(((Obj*)&S754)));
+    r[63] = INK_CALL(3148645, f_wname_173(((Obj*)&S754)));
     r[56] = r[63];
-    r[63] = (ink_user_loc = 3148645, f_join_16(r[55], ((Obj*)&S171)));
-    INK_CALLV(3148645, f_append_str_172(r[56], r[63]));
-    r[63] = INK_CALL(3148646, f_section_174(INT64_C(0), r[56]));
-    INK_CALLV(3148646, f_append_171(r[32], r[63]));
+    r[63] = (ink_user_loc = 3148646, f_join_16(r[55], ((Obj*)&S171)));
+    INK_CALLV(3148646, f_append_str_172(r[56], r[63]));
+    r[63] = INK_CALL(3148647, f_section_174(INT64_C(0), r[56]));
+    INK_CALLV(3148647, f_append_171(r[32], r[63]));
     r[63] = ink_list(0, 1);
     r[63]->s[1].i = 0;
     r[57] = r[63];
     r[63] = r[1];
     for (t115 = 0; t115 < r[63]->s[1].i; t115++) {
       r[58] = r[63]->s[0].p->s[t115].p;
-      r[64] = INK_CALL(3148648, f_json_str_56(r[58]));
+      r[64] = INK_CALL(3148649, f_json_str_56(r[58]));
       ink_push(r[57], VP(r[64]), 1);
     }
-    r[63] = INK_CALL(3148649, f_wname_173(((Obj*)&S755)));
+    r[63] = INK_CALL(3148650, f_wname_173(((Obj*)&S755)));
     r[59] = r[63];
-    r[63] = (ink_user_loc = 3148650, f_join_16(r[57], ((Obj*)&S171)));
+    r[63] = (ink_user_loc = 3148651, f_join_16(r[57], ((Obj*)&S171)));
     r[64] = f___str_concat_0(((Obj*)&S169), r[63]);
     r[65] = f___str_concat_0(r[64], ((Obj*)&S172));
-    INK_CALLV(3148650, f_append_str_172(r[59], r[65]));
-    r[63] = INK_CALL(3148651, f_section_174(INT64_C(0), r[59]));
-    INK_CALLV(3148651, f_append_171(r[32], r[63]));
+    INK_CALLV(3148651, f_append_str_172(r[59], r[65]));
+    r[63] = INK_CALL(3148652, f_section_174(INT64_C(0), r[59]));
+    INK_CALLV(3148652, f_append_171(r[32], r[63]));
     t116 = p2;
     if (t116) {
       r[63] = r[10]->s[19].p;
@@ -35290,7 +35316,7 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       t116 = (t117 > INT64_C(0));
     }
     if (t116) {
-      r[64] = (ink_user_loc = 3148654, f_map_new_Int__274());
+      r[64] = (ink_user_loc = 3148655, f_map_new_Int__274());
       r[60] = r[64];
       l74 = INT64_C(0);
       r[64] = r[10]->s[7].p;
@@ -35298,15 +35324,15 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       t118 = t119;
       for (; l74 < t118; l74++) {
         r[65] = r[10]->s[7].p;
-        INK_BOUNDS(r[65], l74, 3148655);
+        INK_BOUNDS(r[65], l74, 3148656);
         r[66] = r[65]->s[0].p->s[l74].p;
         r[67] = r[66]->s[0].p;
         r[68] = r[10]->s[5].p;
         t120 = r[68]->s[1].i;
-        t121 = ink_add(t120, l74, 3148655);
-        (ink_user_loc = 3148655, f_map_set_Int__185(r[60], r[67], t121));
+        t121 = ink_add(t120, l74, 3148656);
+        (ink_user_loc = 3148656, f_map_set_Int__185(r[60], r[67], t121));
       }
-      r[64] = INK_CALL(3148656, f_wname_173(((Obj*)&S756)));
+      r[64] = INK_CALL(3148657, f_wname_173(((Obj*)&S756)));
       r[61] = r[64];
       r[64] = ink_list(0, 0);
       r[64]->s[1].i = 0;
@@ -35318,36 +35344,36 @@ static Obj* f_generate_wasm_for_273(Obj* p0, Obj* p1, int32_t p2) {
       t122 = t123;
       for (; l78 < t122; l78++) {
         r[65] = r[10]->s[19].p;
-        INK_BOUNDS(r[65], l78, 3148660);
+        INK_BOUNDS(r[65], l78, 3148661);
         r[66] = r[65]->s[0].p->s[l78].p;
-        r[67] = (ink_user_loc = 3148660, f_map_get_Int__187(r[60], r[66]));
+        r[67] = (ink_user_loc = 3148661, f_map_get_Int__187(r[60], r[66]));
         if (r[67] != NULL) {
           l79 = r[67]->s[0].i;
-          r[68] = INK_CALL(3148662, f_uleb_169(l79));
-          INK_CALLV(3148662, f_append_171(r[62], r[68]));
+          r[68] = INK_CALL(3148663, f_uleb_169(l79));
+          INK_CALLV(3148663, f_append_171(r[62], r[68]));
           r[68] = r[10]->s[20].p;
-          t124 = ink_mul(INT64_C(2), l78, 3148663);
-          INK_BOUNDS(r[68], t124, 3148663);
+          t124 = ink_mul(INT64_C(2), l78, 3148664);
+          INK_BOUNDS(r[68], t124, 3148664);
           t125 = r[68]->s[0].p->s[t124].i;
-          r[69] = INK_CALL(3148663, f_uleb_169(t125));
-          INK_CALLV(3148663, f_append_171(r[62], r[69]));
-          r[68] = r[10]->s[20].p;
-          t126 = ink_mul(INT64_C(2), l78, 3148664);
-          t127 = ink_add(t126, INT64_C(1), 3148664);
-          INK_BOUNDS(r[68], t127, 3148664);
-          t128 = r[68]->s[0].p->s[t127].i;
-          r[69] = INK_CALL(3148664, f_uleb_169(t128));
+          r[69] = INK_CALL(3148664, f_uleb_169(t125));
           INK_CALLV(3148664, f_append_171(r[62], r[69]));
-          t129 = ink_add(l77, INT64_C(1), 3148665);
+          r[68] = r[10]->s[20].p;
+          t126 = ink_mul(INT64_C(2), l78, 3148665);
+          t127 = ink_add(t126, INT64_C(1), 3148665);
+          INK_BOUNDS(r[68], t127, 3148665);
+          t128 = r[68]->s[0].p->s[t127].i;
+          r[69] = INK_CALL(3148665, f_uleb_169(t128));
+          INK_CALLV(3148665, f_append_171(r[62], r[69]));
+          t129 = ink_add(l77, INT64_C(1), 3148666);
           l77 = t129;
         } else if (r[67] == NULL) {
         }
       }
-      r[64] = INK_CALL(3148670, f_uleb_169(l77));
-      INK_CALLV(3148670, f_append_171(r[61], r[64]));
-      INK_CALLV(3148671, f_append_171(r[61], r[62]));
-      r[64] = INK_CALL(3148672, f_section_174(INT64_C(0), r[61]));
-      INK_CALLV(3148672, f_append_171(r[32], r[64]));
+      r[64] = INK_CALL(3148671, f_uleb_169(l77));
+      INK_CALLV(3148671, f_append_171(r[61], r[64]));
+      INK_CALLV(3148672, f_append_171(r[61], r[62]));
+      r[64] = INK_CALL(3148673, f_section_174(INT64_C(0), r[61]));
+      INK_CALLV(3148673, f_append_171(r[32], r[64]));
     }
     r[63] = ink_obj(2, M0);
     r[63]->s[1] = VP(r[32]);
@@ -44828,19 +44854,21 @@ static void f_skip_op_393(Obj* p0, Obj* p1, int64_t p2) {
   int32_t t20 = 0;
   int32_t t21 = 0;
   int32_t t22 = 0;
-  int64_t t23 = 0;
+  int32_t t23 = 0;
   int32_t t24 = 0;
-  int32_t t25 = 0;
+  int64_t t25 = 0;
   int32_t t26 = 0;
   int32_t t27 = 0;
   int32_t t28 = 0;
-  int64_t t29 = 0;
-  int64_t t30 = 0;
-  int32_t t31 = 0;
+  int32_t t29 = 0;
+  int32_t t30 = 0;
+  int64_t t31 = 0;
   int64_t t32 = 0;
-  int64_t t33 = 0;
+  int32_t t33 = 0;
   int64_t t34 = 0;
   int64_t t35 = 0;
+  int64_t t36 = 0;
+  int64_t t37 = 0;
   r[0] = p0;
   r[1] = p1;
     t5 = (p2 == INT64_C(12));
@@ -44904,75 +44932,83 @@ static void f_skip_op_393(Obj* p0, Obj* p1, int64_t p2) {
               if ((p2 == INT64_C(251))) {
                 t16 = INK_CALL(11534737, f_r_uleb_396(r[1]));
                 l7 = t16;
-                t21 = (l7 == INT64_C(0));
+                t23 = (l7 == INT64_C(0));
+                if (!t23) {
+                  t23 = (l7 == INT64_C(1));
+                }
+                t22 = t23;
+                if (!t22) {
+                  t22 = (l7 == INT64_C(6));
+                }
+                t21 = t22;
                 if (!t21) {
-                  t21 = (l7 == INT64_C(1));
+                  t21 = (l7 == INT64_C(7));
                 }
                 t20 = t21;
                 if (!t20) {
-                  t20 = (l7 == INT64_C(6));
+                  t24 = (l7 >= INT64_C(11));
+                  if (t24) {
+                    t24 = (l7 <= INT64_C(14));
+                  }
+                  t20 = t24;
                 }
                 t19 = t20;
                 if (!t19) {
-                  t19 = (l7 == INT64_C(7));
+                  t19 = (l7 == INT64_C(16));
                 }
                 t18 = t19;
                 if (!t18) {
-                  t22 = (l7 >= INT64_C(11));
-                  if (t22) {
-                    t22 = (l7 <= INT64_C(14));
-                  }
-                  t18 = t22;
+                  t18 = (l7 == INT64_C(120));
                 }
                 t17 = t18;
                 if (!t17) {
-                  t17 = (l7 == INT64_C(16));
+                  t17 = (l7 == INT64_C(121));
                 }
                 if (t17) {
-                  t23 = INK_CALL(11534739, f_r_uleb_396(r[1]));
+                  t25 = INK_CALL(11534739, f_r_uleb_396(r[1]));
                 } else {
-                  t26 = (l7 >= INT64_C(2));
+                  t28 = (l7 >= INT64_C(2));
+                  if (t28) {
+                    t28 = (l7 <= INT64_C(5));
+                  }
+                  t27 = t28;
+                  if (!t27) {
+                    t29 = (l7 >= INT64_C(8));
+                    if (t29) {
+                      t29 = (l7 <= INT64_C(10));
+                    }
+                    t27 = t29;
+                  }
+                  t26 = t27;
+                  if (!t26) {
+                    t30 = (l7 >= INT64_C(17));
+                    if (t30) {
+                      t30 = (l7 <= INT64_C(19));
+                    }
+                    t26 = t30;
+                  }
                   if (t26) {
-                    t26 = (l7 <= INT64_C(5));
-                  }
-                  t25 = t26;
-                  if (!t25) {
-                    t27 = (l7 >= INT64_C(8));
-                    if (t27) {
-                      t27 = (l7 <= INT64_C(10));
-                    }
-                    t25 = t27;
-                  }
-                  t24 = t25;
-                  if (!t24) {
-                    t28 = (l7 >= INT64_C(17));
-                    if (t28) {
-                      t28 = (l7 <= INT64_C(19));
-                    }
-                    t24 = t28;
-                  }
-                  if (t24) {
-                    t29 = INK_CALL(11534741, f_r_uleb_396(r[1]));
-                    t30 = INK_CALL(11534742, f_r_uleb_396(r[1]));
+                    t31 = INK_CALL(11534741, f_r_uleb_396(r[1]));
+                    t32 = INK_CALL(11534742, f_r_uleb_396(r[1]));
                   } else {
-                    t31 = (l7 >= INT64_C(20));
-                    if (t31) {
-                      t31 = (l7 <= INT64_C(23));
+                    t33 = (l7 >= INT64_C(20));
+                    if (t33) {
+                      t33 = (l7 <= INT64_C(23));
                     }
-                    if (t31) {
+                    if (t33) {
                       INK_CALLV(11534744, f_r_heaptype_397(r[1]));
                     }
                   }
                 }
               } else {
                 if ((p2 == INT64_C(14))) {
-                  t32 = INK_CALL(11534747, f_r_uleb_396(r[1]));
-                  l11 = t32;
+                  t34 = INK_CALL(11534747, f_r_uleb_396(r[1]));
+                  l11 = t34;
                   l12 = INT64_C(0);
-                  t34 = ink_add(l11, INT64_C(1), 11534748);
-                  t33 = t34;
-                  for (; l12 < t33; l12++) {
-                    t35 = INK_CALL(11534748, f_r_uleb_396(r[1]));
+                  t36 = ink_add(l11, INT64_C(1), 11534748);
+                  t35 = t36;
+                  for (; l12 < t35; l12++) {
+                    t37 = INK_CALL(11534748, f_r_uleb_396(r[1]));
                   }
                 }
               }
@@ -48481,7 +48517,7 @@ static void f_pop_to_389(Obj* p0, Obj* p1, int64_t p2) {
 }
 
 static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
-  Obj* r[37] = { 0 }; Frame fr = { ink_top, r, 37 }; ink_top = &fr;
+  Obj* r[39] = { 0 }; Frame fr = { ink_top, r, 39 }; ink_top = &fr;
 #define INK_LEAVE() (ink_top = fr.prev)
   INK_ENTER();
   int64_t l5 = 0;
@@ -48495,23 +48531,24 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   int32_t l23 = 0;
   int64_t l25 = 0;
   int64_t l30 = 0;
-  int64_t l31 = 0;
+  int32_t l31 = 0;
   int64_t l32 = 0;
   int64_t l33 = 0;
   int64_t l34 = 0;
-  int32_t l35 = 0;
-  int64_t l36 = 0;
-  int64_t l39 = 0;
+  int64_t l35 = 0;
+  int32_t l36 = 0;
+  int64_t l37 = 0;
   int64_t l40 = 0;
   int64_t l41 = 0;
-  int64_t l43 = 0;
+  int64_t l42 = 0;
   int64_t l44 = 0;
   int64_t l45 = 0;
   int64_t l46 = 0;
   int64_t l47 = 0;
-  int64_t l49 = 0;
+  int64_t l48 = 0;
   int64_t l50 = 0;
-  int64_t l52 = 0;
+  int64_t l51 = 0;
+  int64_t l53 = 0;
   int64_t t0 = 0;
   int32_t t1 = 0;
   int64_t t2 = 0;
@@ -48625,8 +48662,8 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   int32_t t110 = 0;
   int32_t t111 = 0;
   int32_t t112 = 0;
-  int64_t t113 = 0;
-  int64_t t114 = 0;
+  int32_t t113 = 0;
+  int32_t t114 = 0;
   int64_t t115 = 0;
   int64_t t116 = 0;
   int64_t t117 = 0;
@@ -48644,7 +48681,7 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   int64_t t129 = 0;
   int64_t t130 = 0;
   int64_t t131 = 0;
-  int64_t t132 = 0;
+  int32_t t132 = 0;
   int64_t t133 = 0;
   int64_t t134 = 0;
   int64_t t135 = 0;
@@ -48655,28 +48692,28 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   int64_t t140 = 0;
   int64_t t141 = 0;
   int64_t t142 = 0;
-  int32_t t143 = 0;
-  int32_t t144 = 0;
+  int64_t t143 = 0;
+  int64_t t144 = 0;
   int64_t t145 = 0;
   int64_t t146 = 0;
   int64_t t147 = 0;
-  int32_t t148 = 0;
-  int32_t t149 = 0;
-  int64_t t150 = 0;
-  int64_t t151 = 0;
+  int64_t t148 = 0;
+  int64_t t149 = 0;
+  int32_t t150 = 0;
+  int32_t t151 = 0;
   int64_t t152 = 0;
-  int32_t t153 = 0;
-  int32_t t154 = 0;
-  int64_t t155 = 0;
-  int64_t t156 = 0;
-  int32_t t157 = 0;
+  int64_t t153 = 0;
+  int64_t t154 = 0;
+  int32_t t155 = 0;
+  int32_t t156 = 0;
+  int64_t t157 = 0;
   int64_t t158 = 0;
   int64_t t159 = 0;
-  int64_t t160 = 0;
-  int64_t t161 = 0;
+  int32_t t160 = 0;
+  int32_t t161 = 0;
   int64_t t162 = 0;
   int64_t t163 = 0;
-  int64_t t164 = 0;
+  int32_t t164 = 0;
   int64_t t165 = 0;
   int64_t t166 = 0;
   int64_t t167 = 0;
@@ -48703,6 +48740,13 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   int64_t t188 = 0;
   int64_t t189 = 0;
   int64_t t190 = 0;
+  int64_t t191 = 0;
+  int64_t t192 = 0;
+  int64_t t193 = 0;
+  int64_t t194 = 0;
+  int64_t t195 = 0;
+  int64_t t196 = 0;
+  int64_t t197 = 0;
   r[0] = p0;
   r[1] = p1;
   r[2] = p2;
@@ -49278,410 +49322,443 @@ static int32_t f_xgen_simple_394(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
                                       t104 = t105;
                                       if (t104) {
                                         r[26] = r[2]->s[0].p;
-                                        t113 = r[2]->s[1].i;
-                                        INK_BOUNDS(r[26], t113, 11536062);
-                                        t114 = r[26]->s[0].p->s[t113].i;
-                                        t112 = (t114 == INT64_C(2));
-                                        if (!t112) {
+                                        t115 = r[2]->s[1].i;
+                                        INK_BOUNDS(r[26], t115, 11536062);
+                                        t116 = r[26]->s[0].p->s[t115].i;
+                                        t114 = (t116 == INT64_C(2));
+                                        if (!t114) {
                                           r[27] = r[2]->s[0].p;
-                                          t115 = r[2]->s[1].i;
-                                          INK_BOUNDS(r[27], t115, 11536062);
-                                          t116 = r[27]->s[0].p->s[t115].i;
-                                          t112 = (t116 == INT64_C(5));
+                                          t117 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[27], t117, 11536062);
+                                          t118 = r[27]->s[0].p->s[t117].i;
+                                          t114 = (t118 == INT64_C(5));
+                                        }
+                                        t113 = t114;
+                                        if (!t113) {
+                                          r[28] = r[2]->s[0].p;
+                                          t119 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[28], t119, 11536062);
+                                          t120 = r[28]->s[0].p->s[t119].i;
+                                          t113 = (t120 == INT64_C(11));
+                                        }
+                                        t112 = t113;
+                                        if (!t112) {
+                                          r[29] = r[2]->s[0].p;
+                                          t121 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[29], t121, 11536062);
+                                          t122 = r[29]->s[0].p->s[t121].i;
+                                          t112 = (t122 == INT64_C(13));
                                         }
                                         t111 = t112;
                                         if (!t111) {
-                                          r[28] = r[2]->s[0].p;
-                                          t117 = r[2]->s[1].i;
-                                          INK_BOUNDS(r[28], t117, 11536062);
-                                          t118 = r[28]->s[0].p->s[t117].i;
-                                          t111 = (t118 == INT64_C(11));
+                                          r[30] = r[2]->s[0].p;
+                                          t123 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[30], t123, 11536062);
+                                          t124 = r[30]->s[0].p->s[t123].i;
+                                          t111 = (t124 == INT64_C(14));
                                         }
                                         t110 = t111;
                                         if (!t110) {
-                                          r[29] = r[2]->s[0].p;
-                                          t119 = r[2]->s[1].i;
-                                          INK_BOUNDS(r[29], t119, 11536062);
-                                          t120 = r[29]->s[0].p->s[t119].i;
-                                          t110 = (t120 == INT64_C(13));
+                                          r[31] = r[2]->s[0].p;
+                                          t125 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[31], t125, 11536062);
+                                          t126 = r[31]->s[0].p->s[t125].i;
+                                          t110 = (t126 == INT64_C(15));
                                         }
                                         t109 = t110;
                                         if (!t109) {
-                                          r[30] = r[2]->s[0].p;
-                                          t121 = r[2]->s[1].i;
-                                          INK_BOUNDS(r[30], t121, 11536062);
-                                          t122 = r[30]->s[0].p->s[t121].i;
-                                          t109 = (t122 == INT64_C(14));
+                                          r[32] = r[2]->s[0].p;
+                                          t127 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[32], t127, 11536062);
+                                          t128 = r[32]->s[0].p->s[t127].i;
+                                          t109 = (t128 == INT64_C(120));
                                         }
                                         t108 = t109;
                                         if (!t108) {
-                                          r[31] = r[2]->s[0].p;
-                                          t123 = r[2]->s[1].i;
-                                          INK_BOUNDS(r[31], t123, 11536062);
-                                          t124 = r[31]->s[0].p->s[t123].i;
-                                          t108 = (t124 == INT64_C(15));
+                                          r[33] = r[2]->s[0].p;
+                                          t129 = r[2]->s[1].i;
+                                          INK_BOUNDS(r[33], t129, 11536062);
+                                          t130 = r[33]->s[0].p->s[t129].i;
+                                          t108 = (t130 == INT64_C(121));
                                         }
                                         t104 = t108;
                                       }
                                       if (t104) {
-                                        t125 = INK_CALL(11536064, f_r_uleb_396(r[2]));
-                                        l30 = t125;
+                                        t131 = INK_CALL(11536066, f_r_uleb_396(r[2]));
+                                        l30 = t131;
+                                        t132 = (l30 == INT64_C(120));
+                                        if (!t132) {
+                                          t132 = (l30 == INT64_C(121));
+                                        }
+                                        l31 = t132;
+                                        if ((l30 == INT64_C(120))) {
+                                          l30 = INT64_C(11);
+                                        }
+                                        if ((l30 == INT64_C(121))) {
+                                          l30 = INT64_C(14);
+                                        }
                                         if ((l30 == INT64_C(15))) {
-                                          INK_CALLV(11536066, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536067, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536068, f_null_check_359(r[0], INT64_C(0)));
-                                          INK_CALLV(11536069, f_load_348(r[3], INT64_C(0), INT64_C(0), INT64_C(8)));
-                                          r[32] = ink_obj(3, NULL);
-                                          r[32]->s[0] = VI(INT64_C(1));
-                                          r[32]->s[1] = VI(INT64_C(0));
-                                          r[32]->s[2] = VI(INT64_C(0));
-                                          INK_CALLV(11536070, f_vs_push_498(r[1], r[32]));
+                                          INK_CALLV(11536071, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536072, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536073, f_null_check_359(r[0], INT64_C(0)));
+                                          INK_CALLV(11536074, f_load_348(r[3], INT64_C(0), INT64_C(0), INT64_C(8)));
+                                          r[34] = ink_obj(3, NULL);
+                                          r[34]->s[0] = VI(INT64_C(1));
+                                          r[34]->s[1] = VI(INT64_C(0));
+                                          r[34]->s[2] = VI(INT64_C(0));
+                                          INK_CALLV(11536075, f_vs_push_498(r[1], r[34]));
                                           { INK_LEAVE(); return 1; }
                                         }
-                                        t126 = INK_CALL(11536073, f_r_uleb_396(r[2]));
-                                        l31 = t126;
+                                        t133 = INK_CALL(11536078, f_r_uleb_396(r[2]));
+                                        l32 = t133;
                                         if ((l30 == INT64_C(2))) {
-                                          t127 = INK_CALL(11536075, f_r_uleb_396(r[2]));
-                                          l32 = t127;
-                                          INK_CALLV(11536076, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536077, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536078, f_null_check_359(r[0], INT64_C(0)));
-                                          r[32] = r[0]->s[0].p;
-                                          r[33] = r[32]->s[0].p;
-                                          INK_BOUNDS(r[33], l31, 11536079);
-                                          r[34] = r[33]->s[0].p->s[l31].p;
-                                          r[35] = r[34]->s[3].p;
-                                          INK_BOUNDS(r[35], l32, 11536079);
-                                          t128 = r[35]->s[0].p->s[l32].i;
-                                          if ((t128 == INT64_C(124))) {
-                                            INK_CALLV(11536080, f_spill_xreg_493(r[0], r[1], INT64_C(0)));
-                                            t129 = ink_mul(INT64_C(8), l32, 11536081);
-                                            t130 = ink_add(INT64_C(8), t129, 11536081);
-                                            INK_CALLV(11536081, f_movsd_load_377(r[3], INT64_C(0), INT64_C(0), t130));
-                                            r[36] = ink_obj(3, NULL);
-                                            r[36]->s[0] = VI(INT64_C(5));
-                                            r[36]->s[1] = VI(INT64_C(0));
-                                            r[36]->s[2] = VI(INT64_C(0));
-                                            INK_CALLV(11536082, f_vs_push_498(r[1], r[36]));
+                                          t134 = INK_CALL(11536080, f_r_uleb_396(r[2]));
+                                          l33 = t134;
+                                          INK_CALLV(11536081, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536082, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536083, f_null_check_359(r[0], INT64_C(0)));
+                                          r[34] = r[0]->s[0].p;
+                                          r[35] = r[34]->s[0].p;
+                                          INK_BOUNDS(r[35], l32, 11536084);
+                                          r[36] = r[35]->s[0].p->s[l32].p;
+                                          r[37] = r[36]->s[3].p;
+                                          INK_BOUNDS(r[37], l33, 11536084);
+                                          t135 = r[37]->s[0].p->s[l33].i;
+                                          if ((t135 == INT64_C(124))) {
+                                            INK_CALLV(11536085, f_spill_xreg_493(r[0], r[1], INT64_C(0)));
+                                            t136 = ink_mul(INT64_C(8), l33, 11536086);
+                                            t137 = ink_add(INT64_C(8), t136, 11536086);
+                                            INK_CALLV(11536086, f_movsd_load_377(r[3], INT64_C(0), INT64_C(0), t137));
+                                            r[38] = ink_obj(3, NULL);
+                                            r[38]->s[0] = VI(INT64_C(5));
+                                            r[38]->s[1] = VI(INT64_C(0));
+                                            r[38]->s[2] = VI(INT64_C(0));
+                                            INK_CALLV(11536087, f_vs_push_498(r[1], r[38]));
                                           } else {
-                                            t131 = ink_mul(INT64_C(8), l32, 11536084);
-                                            t132 = ink_add(INT64_C(8), t131, 11536084);
-                                            INK_CALLV(11536084, f_load_348(r[3], INT64_C(0), INT64_C(0), t132));
-                                            r[36] = ink_obj(3, NULL);
-                                            r[36]->s[0] = VI(INT64_C(1));
-                                            r[36]->s[1] = VI(INT64_C(0));
-                                            r[36]->s[2] = VI(INT64_C(0));
-                                            INK_CALLV(11536085, f_vs_push_498(r[1], r[36]));
+                                            t138 = ink_mul(INT64_C(8), l33, 11536089);
+                                            t139 = ink_add(INT64_C(8), t138, 11536089);
+                                            INK_CALLV(11536089, f_load_348(r[3], INT64_C(0), INT64_C(0), t139));
+                                            r[38] = ink_obj(3, NULL);
+                                            r[38]->s[0] = VI(INT64_C(1));
+                                            r[38]->s[1] = VI(INT64_C(0));
+                                            r[38]->s[2] = VI(INT64_C(0));
+                                            INK_CALLV(11536090, f_vs_push_498(r[1], r[38]));
                                           }
                                           { INK_LEAVE(); return 1; }
                                         }
                                         if ((l30 == INT64_C(5))) {
-                                          t133 = INK_CALL(11536090, f_r_uleb_396(r[2]));
-                                          l33 = t133;
-                                          INK_CALLV(11536091, f_vs_sync_386(r[1]));
-                                          r[32] = r[1]->s[11].p;
-                                          t134 = r[1]->s[2].i;
-                                          t135 = ink_sub(t134, INT64_C(1), 11536092);
-                                          INK_BOUNDS(r[32], t135, 11536092);
-                                          r[33] = r[32]->s[0].p->s[t135].p;
-                                          t136 = r[33]->s[0].i;
-                                          if ((t136 == INT64_C(5))) {
-                                            INK_CALLV(11536093, f_pop_to_x_495(r[0], r[1], INT64_C(1)));
-                                            INK_CALLV(11536094, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                            INK_CALLV(11536095, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                            INK_CALLV(11536096, f_null_check_359(r[0], INT64_C(0)));
-                                            t137 = ink_mul(INT64_C(8), l33, 11536097);
-                                            t138 = ink_add(INT64_C(8), t137, 11536097);
-                                            INK_CALLV(11536097, f_movsd_store_374(r[3], INT64_C(0), t138, INT64_C(1)));
+                                          t140 = INK_CALL(11536095, f_r_uleb_396(r[2]));
+                                          l34 = t140;
+                                          INK_CALLV(11536096, f_vs_sync_386(r[1]));
+                                          r[34] = r[1]->s[11].p;
+                                          t141 = r[1]->s[2].i;
+                                          t142 = ink_sub(t141, INT64_C(1), 11536097);
+                                          INK_BOUNDS(r[34], t142, 11536097);
+                                          r[35] = r[34]->s[0].p->s[t142].p;
+                                          t143 = r[35]->s[0].i;
+                                          if ((t143 == INT64_C(5))) {
+                                            INK_CALLV(11536098, f_pop_to_x_495(r[0], r[1], INT64_C(1)));
+                                            INK_CALLV(11536099, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                            INK_CALLV(11536100, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                            INK_CALLV(11536101, f_null_check_359(r[0], INT64_C(0)));
+                                            t144 = ink_mul(INT64_C(8), l34, 11536102);
+                                            t145 = ink_add(INT64_C(8), t144, 11536102);
+                                            INK_CALLV(11536102, f_movsd_store_374(r[3], INT64_C(0), t145, INT64_C(1)));
                                             { INK_LEAVE(); return 1; }
                                           }
-                                          INK_CALLV(11536100, f_pop_to_389(r[0], r[1], INT64_C(1)));
-                                          INK_CALLV(11536101, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536102, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536103, f_null_check_359(r[0], INT64_C(0)));
-                                          t139 = ink_mul(INT64_C(8), l33, 11536104);
-                                          t140 = ink_add(INT64_C(8), t139, 11536104);
-                                          INK_CALLV(11536104, f_store_350(r[3], INT64_C(0), t140, INT64_C(1)));
+                                          INK_CALLV(11536105, f_pop_to_389(r[0], r[1], INT64_C(1)));
+                                          INK_CALLV(11536106, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536107, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536108, f_null_check_359(r[0], INT64_C(0)));
+                                          t146 = ink_mul(INT64_C(8), l34, 11536109);
+                                          t147 = ink_add(INT64_C(8), t146, 11536109);
+                                          INK_CALLV(11536109, f_store_350(r[3], INT64_C(0), t147, INT64_C(1)));
                                           { INK_LEAVE(); return 1; }
                                         }
-                                        t141 = INK_CALL(11536107, f_elem_size_361(r[0], l31));
-                                        l34 = t141;
-                                        r[32] = r[0]->s[0].p;
-                                        r[33] = r[32]->s[0].p;
-                                        INK_BOUNDS(r[33], l31, 11536108);
-                                        r[34] = r[33]->s[0].p->s[l31].p;
-                                        r[35] = r[34]->s[3].p;
-                                        INK_BOUNDS(r[35], INT64_C(0), 11536108);
-                                        t142 = r[35]->s[0].p->s[INT64_C(0)].i;
-                                        l35 = (t142 == INT64_C(124));
-                                        INK_CALLV(11536109, f_vs_sync_386(r[1]));
-                                        t144 = (l30 == INT64_C(14));
-                                        if (t144) {
-                                          t144 = l35;
+                                        t148 = INK_CALL(11536112, f_elem_size_361(r[0], l32));
+                                        l35 = t148;
+                                        r[34] = r[0]->s[0].p;
+                                        r[35] = r[34]->s[0].p;
+                                        INK_BOUNDS(r[35], l32, 11536113);
+                                        r[36] = r[35]->s[0].p->s[l32].p;
+                                        r[37] = r[36]->s[3].p;
+                                        INK_BOUNDS(r[37], INT64_C(0), 11536113);
+                                        t149 = r[37]->s[0].p->s[INT64_C(0)].i;
+                                        l36 = (t149 == INT64_C(124));
+                                        INK_CALLV(11536114, f_vs_sync_386(r[1]));
+                                        t151 = (l30 == INT64_C(14));
+                                        if (t151) {
+                                          t151 = l36;
                                         }
-                                        t143 = t144;
-                                        if (t143) {
-                                          r[32] = r[1]->s[11].p;
-                                          t145 = r[1]->s[2].i;
-                                          t146 = ink_sub(t145, INT64_C(1), 11536110);
-                                          INK_BOUNDS(r[32], t146, 11536110);
-                                          r[33] = r[32]->s[0].p->s[t146].p;
-                                          t147 = r[33]->s[0].i;
-                                          t143 = (t147 == INT64_C(5));
+                                        t150 = t151;
+                                        if (t150) {
+                                          r[34] = r[1]->s[11].p;
+                                          t152 = r[1]->s[2].i;
+                                          t153 = ink_sub(t152, INT64_C(1), 11536115);
+                                          INK_BOUNDS(r[34], t153, 11536115);
+                                          r[35] = r[34]->s[0].p->s[t153].p;
+                                          t154 = r[35]->s[0].i;
+                                          t150 = (t154 == INT64_C(5));
                                         }
-                                        if (t143) {
-                                          INK_CALLV(11536111, f_pop_to_x_495(r[0], r[1], INT64_C(1)));
-                                          INK_CALLV(11536112, f_pop_to_389(r[0], r[1], INT64_C(1)));
-                                          INK_CALLV(11536113, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536114, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536115, f_null_check_359(r[0], INT64_C(0)));
-                                          INK_CALLV(11536116, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
-                                          INK_CALLV(11536117, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
-                                          INK_CALLV(11536118, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
-                                          INK_CALLV(11536119, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
-                                          INK_CALLV(11536120, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                          INK_CALLV(11536121, f_movsd_store_374(r[3], INT64_C(0), INT64_C(16), INT64_C(1)));
+                                        if (t150) {
+                                          INK_CALLV(11536116, f_pop_to_x_495(r[0], r[1], INT64_C(1)));
+                                          INK_CALLV(11536117, f_pop_to_389(r[0], r[1], INT64_C(1)));
+                                          INK_CALLV(11536118, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536119, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536120, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
+                                          if ((!l31)) {
+                                            INK_CALLV(11536122, f_null_check_359(r[0], INT64_C(0)));
+                                            INK_CALLV(11536123, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
+                                            INK_CALLV(11536124, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
+                                          }
+                                          INK_CALLV(11536126, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
+                                          INK_CALLV(11536127, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                          INK_CALLV(11536128, f_movsd_store_374(r[3], INT64_C(0), INT64_C(16), INT64_C(1)));
                                           { INK_LEAVE(); return 1; }
                                         }
                                         if ((l30 == INT64_C(14))) {
-                                          INK_CALLV(11536125, f_pop_to_389(r[0], r[1], INT64_C(2)));
-                                          INK_CALLV(11536126, f_pop_to_389(r[0], r[1], INT64_C(1)));
-                                          INK_CALLV(11536127, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536128, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                          INK_CALLV(11536129, f_null_check_359(r[0], INT64_C(0)));
-                                          INK_CALLV(11536130, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
-                                          INK_CALLV(11536131, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
-                                          INK_CALLV(11536132, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
-                                          if ((l34 == INT64_C(1))) {
-                                            INK_CALLV(11536134, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                            INK_CALLV(11536135, f_store8_434(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
+                                          INK_CALLV(11536132, f_pop_to_389(r[0], r[1], INT64_C(2)));
+                                          INK_CALLV(11536133, f_pop_to_389(r[0], r[1], INT64_C(1)));
+                                          INK_CALLV(11536134, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536135, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          INK_CALLV(11536136, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
+                                          if ((!l31)) {
+                                            INK_CALLV(11536138, f_null_check_359(r[0], INT64_C(0)));
+                                            INK_CALLV(11536139, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
+                                            INK_CALLV(11536140, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
+                                          }
+                                          if ((l35 == INT64_C(1))) {
+                                            INK_CALLV(11536143, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                            INK_CALLV(11536144, f_store8_434(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
                                           } else {
-                                            if ((l34 == INT64_C(2))) {
-                                              INK_CALLV(11536137, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                              INK_CALLV(11536138, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                              INK_CALLV(11536139, f_store16_433(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
+                                            if ((l35 == INT64_C(2))) {
+                                              INK_CALLV(11536146, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536147, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536148, f_store16_433(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
                                             } else {
-                                              INK_CALLV(11536141, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
-                                              INK_CALLV(11536142, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                              INK_CALLV(11536143, f_store_350(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
+                                              INK_CALLV(11536150, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
+                                              INK_CALLV(11536151, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536152, f_store_350(r[3], INT64_C(0), INT64_C(16), INT64_C(2)));
                                             }
                                           }
                                           { INK_LEAVE(); return 1; }
                                         }
-                                        INK_CALLV(11536148, f_pop_to_389(r[0], r[1], INT64_C(1)));
-                                        INK_CALLV(11536149, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                        INK_CALLV(11536150, f_spill_reg_496(r[0], r[1], INT64_C(0)));
-                                        INK_CALLV(11536151, f_null_check_359(r[0], INT64_C(0)));
-                                        INK_CALLV(11536152, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
-                                        INK_CALLV(11536153, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
-                                        INK_CALLV(11536154, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
-                                        if ((l34 == INT64_C(1))) {
-                                          INK_CALLV(11536156, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                          INK_CALLV(11536157, f_load8_427(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
+                                        INK_CALLV(11536157, f_pop_to_389(r[0], r[1], INT64_C(1)));
+                                        INK_CALLV(11536158, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                        INK_CALLV(11536159, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                        INK_CALLV(11536160, f_mov32_426(r[3], INT64_C(1), INT64_C(1)));
+                                        if ((!l31)) {
+                                          INK_CALLV(11536162, f_null_check_359(r[0], INT64_C(0)));
+                                          INK_CALLV(11536163, f_alu_rm_373(r[3], INT64_C(7), INT64_C(1), INT64_C(0), INT64_C(8)));
+                                          INK_CALLV(11536164, f_trap_if_357(r[0], INT64_C(3), INT64_C(2)));
+                                        }
+                                        if ((l35 == INT64_C(1))) {
+                                          INK_CALLV(11536167, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                          INK_CALLV(11536168, f_load8_427(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
                                         } else {
-                                          if ((l34 == INT64_C(2))) {
-                                            INK_CALLV(11536159, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                            INK_CALLV(11536160, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                            INK_CALLV(11536161, f_load16_429(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
+                                          if ((l35 == INT64_C(2))) {
+                                            INK_CALLV(11536170, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                            INK_CALLV(11536171, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                            INK_CALLV(11536172, f_load16_429(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
                                           } else {
-                                            if (l35) {
-                                              INK_CALLV(11536163, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
-                                              INK_CALLV(11536164, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                              INK_CALLV(11536165, f_spill_xreg_493(r[0], r[1], INT64_C(0)));
-                                              INK_CALLV(11536166, f_movsd_load_377(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
-                                              r[32] = ink_obj(3, NULL);
-                                              r[32]->s[0] = VI(INT64_C(5));
-                                              r[32]->s[1] = VI(INT64_C(0));
-                                              r[32]->s[2] = VI(INT64_C(0));
-                                              INK_CALLV(11536167, f_vs_push_498(r[1], r[32]));
+                                            if (l36) {
+                                              INK_CALLV(11536174, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
+                                              INK_CALLV(11536175, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536176, f_spill_xreg_493(r[0], r[1], INT64_C(0)));
+                                              INK_CALLV(11536177, f_movsd_load_377(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
+                                              r[34] = ink_obj(3, NULL);
+                                              r[34]->s[0] = VI(INT64_C(5));
+                                              r[34]->s[1] = VI(INT64_C(0));
+                                              r[34]->s[2] = VI(INT64_C(0));
+                                              INK_CALLV(11536178, f_vs_push_498(r[1], r[34]));
                                               { INK_LEAVE(); return 1; }
                                             } else {
-                                              INK_CALLV(11536170, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
-                                              INK_CALLV(11536171, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
-                                              INK_CALLV(11536172, f_load_348(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
+                                              INK_CALLV(11536181, f_shift_i_458(r[3], INT64_C(4), INT64_C(1), INT64_C(3), 1));
+                                              INK_CALLV(11536182, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536183, f_load_348(r[3], INT64_C(0), INT64_C(0), INT64_C(16)));
                                             }
                                           }
                                         }
-                                        r[32] = ink_obj(3, NULL);
-                                        r[32]->s[0] = VI(INT64_C(1));
-                                        r[32]->s[1] = VI(INT64_C(0));
-                                        r[32]->s[2] = VI(INT64_C(0));
-                                        INK_CALLV(11536174, f_vs_push_498(r[1], r[32]));
+                                        r[34] = ink_obj(3, NULL);
+                                        r[34]->s[0] = VI(INT64_C(1));
+                                        r[34]->s[1] = VI(INT64_C(0));
+                                        r[34]->s[2] = VI(INT64_C(0));
+                                        INK_CALLV(11536185, f_vs_push_498(r[1], r[34]));
                                       } else {
-                                        t149 = (p3 == INT64_C(197));
-                                        if (!t149) {
-                                          t149 = (p3 == INT64_C(198));
+                                        t156 = (p3 == INT64_C(197));
+                                        if (!t156) {
+                                          t156 = (p3 == INT64_C(198));
                                         }
-                                        t148 = t149;
-                                        if (!t148) {
-                                          t148 = (p3 == INT64_C(199));
+                                        t155 = t156;
+                                        if (!t155) {
+                                          t155 = (p3 == INT64_C(199));
                                         }
-                                        if (t148) {
-                                          t150 = INK_CALL(11536178, f_r_uleb_396(r[2]));
-                                          l36 = t150;
-                                          INK_CALLV(11536179, f_vs_sync_386(r[1]));
-                                          r[32] = r[1]->s[11].p;
-                                          t151 = r[1]->s[2].i;
-                                          t152 = ink_sub(t151, INT64_C(1), 11536180);
-                                          INK_BOUNDS(r[32], t152, 11536180);
-                                          r[33] = r[32]->s[0].p->s[t152].p;
-                                          r[19] = r[33];
-                                          t154 = (p3 != INT64_C(199));
-                                          if (t154) {
-                                            t155 = r[19]->s[0].i;
-                                            t154 = (t155 == INT64_C(2));
+                                        if (t155) {
+                                          t157 = INK_CALL(11536189, f_r_uleb_396(r[2]));
+                                          l37 = t157;
+                                          INK_CALLV(11536190, f_vs_sync_386(r[1]));
+                                          r[34] = r[1]->s[11].p;
+                                          t158 = r[1]->s[2].i;
+                                          t159 = ink_sub(t158, INT64_C(1), 11536191);
+                                          INK_BOUNDS(r[34], t159, 11536191);
+                                          r[35] = r[34]->s[0].p->s[t159].p;
+                                          r[19] = r[35];
+                                          t161 = (p3 != INT64_C(199));
+                                          if (t161) {
+                                            t162 = r[19]->s[0].i;
+                                            t161 = (t162 == INT64_C(2));
                                           }
-                                          t153 = t154;
-                                          if (t153) {
-                                            t156 = r[19]->s[2].i;
-                                            t157 = INK_CALL(11536181, f_fits32_436(t156));
-                                            t153 = t157;
+                                          t160 = t161;
+                                          if (t160) {
+                                            t163 = r[19]->s[2].i;
+                                            t164 = INK_CALL(11536192, f_fits32_436(t163));
+                                            t160 = t164;
                                           }
-                                          if (t153) {
-                                            r[32] = INK_CALL(11536182, f_vs_pop_387(r[1]));
-                                            INK_CALLV(11536183, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                            INK_CALLV(11536184, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                          if (t160) {
+                                            r[34] = INK_CALL(11536193, f_vs_pop_387(r[1]));
+                                            INK_CALLV(11536194, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                            INK_CALLV(11536195, f_spill_reg_496(r[0], r[1], INT64_C(0)));
                                             if ((p3 == INT64_C(197))) {
-                                              t158 = INT64_C(0);
+                                              t165 = INT64_C(0);
                                             } else {
-                                              t158 = INT64_C(5);
+                                              t165 = INT64_C(5);
                                             }
-                                            t159 = r[19]->s[2].i;
-                                            INK_CALLV(11536185, f_alu_ri_447(r[3], t158, INT64_C(0), t159));
+                                            t166 = r[19]->s[2].i;
+                                            INK_CALLV(11536196, f_alu_ri_447(r[3], t165, INT64_C(0), t166));
                                           } else {
-                                            INK_CALLV(11536187, f_pop_to_389(r[0], r[1], INT64_C(1)));
-                                            INK_CALLV(11536188, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                            INK_CALLV(11536189, f_spill_reg_496(r[0], r[1], INT64_C(0)));
+                                            INK_CALLV(11536198, f_pop_to_389(r[0], r[1], INT64_C(1)));
+                                            INK_CALLV(11536199, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                            INK_CALLV(11536200, f_spill_reg_496(r[0], r[1], INT64_C(0)));
                                             if ((p3 == INT64_C(197))) {
-                                              INK_CALLV(11536190, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
+                                              INK_CALLV(11536201, f_alu_rr_416(r[3], INT64_C(0), INT64_C(0), INT64_C(1)));
                                             } else {
                                               if ((p3 == INT64_C(198))) {
-                                                INK_CALLV(11536190, f_alu_rr_416(r[3], INT64_C(5), INT64_C(0), INT64_C(1)));
+                                                INK_CALLV(11536201, f_alu_rr_416(r[3], INT64_C(5), INT64_C(0), INT64_C(1)));
                                               } else {
-                                                INK_CALLV(11536190, f_imul_rr_452(r[3], INT64_C(0), INT64_C(1)));
+                                                INK_CALLV(11536201, f_imul_rr_452(r[3], INT64_C(0), INT64_C(1)));
                                               }
                                             }
                                           }
-                                          t160 = INK_CALL(11536192, f_new_label_365(r[3]));
-                                          l39 = t160;
-                                          INK_CALLV(11536193, f_jcc_358(r[3], INT64_C(1), l39));
-                                          INK_CALLV(11536194, f_store_i_435(r[3], INT64_C(15), INT64_C(65536), INT64_C(1)));
-                                          t161 = ink_add(INT64_C(65536), INT64_C(8), 11536195);
-                                          INK_CALLV(11536195, f_store_i_435(r[3], INT64_C(15), t161, l36));
-                                          r[32] = r[0]->s[7].p;
-                                          INK_BOUNDS(r[32], INT64_C(0), 11536196);
-                                          t162 = r[32]->s[0].p->s[INT64_C(0)].i;
-                                          INK_CALLV(11536196, f_jmp_356(r[3], t162));
-                                          INK_CALLV(11536197, f_place_363(r[3], l39));
-                                          r[32] = ink_obj(3, NULL);
-                                          r[32]->s[0] = VI(INT64_C(1));
-                                          r[32]->s[1] = VI(INT64_C(0));
-                                          r[32]->s[2] = VI(INT64_C(0));
-                                          INK_CALLV(11536198, f_vs_push_498(r[1], r[32]));
+                                          t167 = INK_CALL(11536203, f_new_label_365(r[3]));
+                                          l40 = t167;
+                                          INK_CALLV(11536204, f_jcc_358(r[3], INT64_C(1), l40));
+                                          INK_CALLV(11536205, f_store_i_435(r[3], INT64_C(15), INT64_C(65536), INT64_C(1)));
+                                          t168 = ink_add(INT64_C(65536), INT64_C(8), 11536206);
+                                          INK_CALLV(11536206, f_store_i_435(r[3], INT64_C(15), t168, l37));
+                                          r[34] = r[0]->s[7].p;
+                                          INK_BOUNDS(r[34], INT64_C(0), 11536207);
+                                          t169 = r[34]->s[0].p->s[INT64_C(0)].i;
+                                          INK_CALLV(11536207, f_jmp_356(r[3], t169));
+                                          INK_CALLV(11536208, f_place_363(r[3], l40));
+                                          r[34] = ink_obj(3, NULL);
+                                          r[34]->s[0] = VI(INT64_C(1));
+                                          r[34]->s[1] = VI(INT64_C(0));
+                                          r[34]->s[2] = VI(INT64_C(0));
+                                          INK_CALLV(11536209, f_vs_push_498(r[1], r[34]));
                                         } else {
                                           if ((p3 == INT64_C(16))) {
-                                            t163 = r[2]->s[1].i;
-                                            t164 = ink_sub(t163, INT64_C(1), 11536202);
-                                            t165 = r[1]->s[10].i;
-                                            t166 = ink_sub(t164, t165, 11536202);
-                                            l40 = t166;
-                                            t167 = INK_CALL(11536203, f_r_uleb_396(r[2]));
-                                            l41 = t167;
-                                            r[32] = r[0]->s[0].p;
-                                            r[33] = r[32]->s[0].p;
-                                            t168 = INK_CALL(11536204, f_func_type_418(r[0], l41));
-                                            INK_BOUNDS(r[33], t168, 11536204);
-                                            r[34] = r[33]->s[0].p->s[t168].p;
-                                            r[21] = r[34];
-                                            r[32] = r[21]->s[1].p;
-                                            t169 = r[32]->s[1].i;
-                                            l43 = t169;
-                                            INK_CALLV(11536206, f_vs_sync_386(r[1]));
-                                            l44 = INT64_C(0);
-                                            t171 = r[1]->s[2].i;
-                                            t172 = ink_sub(t171, l43, 11536207);
-                                            t170 = t172;
-                                            for (; l44 < t170; l44++) {
-                                              INK_CALLV(11536207, f_spill_entry_494(r[0], r[1], l44));
-                                            }
+                                            t170 = r[2]->s[1].i;
+                                            t171 = ink_sub(t170, INT64_C(1), 11536213);
+                                            t172 = r[1]->s[10].i;
+                                            t173 = ink_sub(t171, t172, 11536213);
+                                            l41 = t173;
+                                            t174 = INK_CALL(11536214, f_r_uleb_396(r[2]));
+                                            l42 = t174;
+                                            r[34] = r[0]->s[0].p;
+                                            r[35] = r[34]->s[0].p;
+                                            t175 = INK_CALL(11536215, f_func_type_418(r[0], l42));
+                                            INK_BOUNDS(r[35], t175, 11536215);
+                                            r[36] = r[35]->s[0].p->s[t175].p;
+                                            r[21] = r[36];
+                                            r[34] = r[21]->s[1].p;
+                                            t176 = r[34]->s[1].i;
+                                            l44 = t176;
+                                            INK_CALLV(11536217, f_vs_sync_386(r[1]));
                                             l45 = INT64_C(0);
-                                            t173 = l43;
-                                            for (; l45 < t173; l45++) {
-                                              t174 = r[1]->s[2].i;
-                                              t175 = ink_sub(t174, l43, 11536209);
-                                              t176 = ink_add(t175, l45, 11536209);
-                                              l46 = t176;
-                                              r[32] = r[1]->s[11].p;
-                                              INK_BOUNDS(r[32], l46, 11536211);
-                                              r[33] = r[32]->s[0].p->s[l46].p;
-                                              INK_CALLV(11536211, f_mat_490(r[0], r[1], r[33], l46, INT64_C(11)));
-                                              t177 = ink_mul(INT64_C(8), l45, 11536212);
-                                              INK_CALLV(11536212, f_store_350(r[3], INT64_C(4), t177, INT64_C(11)));
+                                            t178 = r[1]->s[2].i;
+                                            t179 = ink_sub(t178, l44, 11536218);
+                                            t177 = t179;
+                                            for (; l45 < t177; l45++) {
+                                              INK_CALLV(11536218, f_spill_entry_494(r[0], r[1], l45));
                                             }
-                                            t178 = r[1]->s[4].i;
-                                            if ((l43 > t178)) {
-                                              r[1]->s[4].i = l43;
+                                            l46 = INT64_C(0);
+                                            t180 = l44;
+                                            for (; l46 < t180; l46++) {
+                                              t181 = r[1]->s[2].i;
+                                              t182 = ink_sub(t181, l44, 11536220);
+                                              t183 = ink_add(t182, l46, 11536220);
+                                              l47 = t183;
+                                              r[34] = r[1]->s[11].p;
+                                              INK_BOUNDS(r[34], l47, 11536222);
+                                              r[35] = r[34]->s[0].p->s[l47].p;
+                                              INK_CALLV(11536222, f_mat_490(r[0], r[1], r[35], l47, INT64_C(11)));
+                                              t184 = ink_mul(INT64_C(8), l46, 11536223);
+                                              INK_CALLV(11536223, f_store_350(r[3], INT64_C(4), t184, INT64_C(11)));
                                             }
-                                            l47 = INT64_C(0);
-                                            t179 = l43;
-                                            for (; l47 < t179; l47++) {
-                                              t180 = r[1]->s[2].i;
-                                              t181 = ink_sub(t180, INT64_C(1), 11536216);
-                                              r[1]->s[2].i = t181;
-                                              r[32] = r[1]->s[11].p;
-                                              r[33] = ink_pop(r[32], 1, 11536217).p;
+                                            t185 = r[1]->s[4].i;
+                                            if ((l44 > t185)) {
+                                              r[1]->s[4].i = l44;
                                             }
-                                            r[32] = r[0]->s[6].p;
-                                            INK_BOUNDS(r[32], l41, 11536219);
-                                            t182 = r[32]->s[0].p->s[l41].i;
-                                            INK_CALLV(11536219, f_call_l_419(r[3], t182));
-                                            r[32] = r[1]->s[9].p;
-                                            r[33] = (ink_user_loc = 11536220, f_imap_get_Int__420(r[32], l40));
-                                            if (r[33] != NULL) {
-                                              l49 = r[33]->s[0].i;
-                                              r[34] = r[0]->s[27].p;
-                                              t183 = INK_CALL(11536222, f_a_pos_364(r[3]));
-                                              ink_push(r[34], VI(t183), 0);
-                                              r[34] = r[0]->s[28].p;
-                                              ink_push(r[34], VI(l49), 0);
-                                            } else if (r[33] == NULL) {
+                                            l48 = INT64_C(0);
+                                            t186 = l44;
+                                            for (; l48 < t186; l48++) {
+                                              t187 = r[1]->s[2].i;
+                                              t188 = ink_sub(t187, INT64_C(1), 11536227);
+                                              r[1]->s[2].i = t188;
+                                              r[34] = r[1]->s[11].p;
+                                              r[35] = ink_pop(r[34], 1, 11536228).p;
                                             }
-                                            r[32] = r[21]->s[2].p;
-                                            t184 = r[32]->s[1].i;
-                                            if ((t184 > INT64_C(0))) {
-                                              r[33] = ink_obj(3, NULL);
-                                              r[33]->s[0] = VI(INT64_C(1));
-                                              r[33]->s[1] = VI(INT64_C(0));
-                                              r[33]->s[2] = VI(INT64_C(0));
-                                              INK_CALLV(11536227, f_vs_push_498(r[1], r[33]));
+                                            r[34] = r[0]->s[6].p;
+                                            INK_BOUNDS(r[34], l42, 11536230);
+                                            t189 = r[34]->s[0].p->s[l42].i;
+                                            INK_CALLV(11536230, f_call_l_419(r[3], t189));
+                                            r[34] = r[1]->s[9].p;
+                                            r[35] = (ink_user_loc = 11536231, f_imap_get_Int__420(r[34], l41));
+                                            if (r[35] != NULL) {
+                                              l50 = r[35]->s[0].i;
+                                              r[36] = r[0]->s[27].p;
+                                              t190 = INK_CALL(11536233, f_a_pos_364(r[3]));
+                                              ink_push(r[36], VI(t190), 0);
+                                              r[36] = r[0]->s[28].p;
+                                              ink_push(r[36], VI(l50), 0);
+                                            } else if (r[35] == NULL) {
+                                            }
+                                            r[34] = r[21]->s[2].p;
+                                            t191 = r[34]->s[1].i;
+                                            if ((t191 > INT64_C(0))) {
+                                              r[35] = ink_obj(3, NULL);
+                                              r[35]->s[0] = VI(INT64_C(1));
+                                              r[35]->s[1] = VI(INT64_C(0));
+                                              r[35]->s[2] = VI(INT64_C(0));
+                                              INK_CALLV(11536238, f_vs_push_498(r[1], r[35]));
                                             }
                                           } else {
                                             if ((p3 == INT64_C(13))) {
-                                              t185 = INK_CALL(11536229, f_r_uleb_396(r[2]));
-                                              l50 = t185;
-                                              INK_CALLV(11536230, f_vs_sync_386(r[1]));
-                                              r[32] = r[1]->s[11].p;
-                                              t186 = r[1]->s[2].i;
-                                              t187 = ink_sub(t186, INT64_C(1), 11536231);
-                                              INK_BOUNDS(r[32], t187, 11536231);
-                                              r[33] = r[32]->s[0].p->s[t187].p;
-                                              r[23] = r[33];
-                                              t188 = INK_CALL(11536232, f_new_label_365(r[3]));
-                                              l52 = t188;
-                                              t189 = r[23]->s[0].i;
-                                              if ((t189 == INT64_C(4))) {
-                                                r[32] = INK_CALL(11536234, f_vs_pop_387(r[1]));
-                                                INK_CALLV(11536235, f_flush_385(r[0], r[1]));
-                                                t190 = r[23]->s[2].i;
-                                                INK_CALLV(11536236, f_jcc_358(r[3], (t190 ^ INT64_C(1)), l52));
+                                              t192 = INK_CALL(11536240, f_r_uleb_396(r[2]));
+                                              l51 = t192;
+                                              INK_CALLV(11536241, f_vs_sync_386(r[1]));
+                                              r[34] = r[1]->s[11].p;
+                                              t193 = r[1]->s[2].i;
+                                              t194 = ink_sub(t193, INT64_C(1), 11536242);
+                                              INK_BOUNDS(r[34], t194, 11536242);
+                                              r[35] = r[34]->s[0].p->s[t194].p;
+                                              r[23] = r[35];
+                                              t195 = INK_CALL(11536243, f_new_label_365(r[3]));
+                                              l53 = t195;
+                                              t196 = r[23]->s[0].i;
+                                              if ((t196 == INT64_C(4))) {
+                                                r[34] = INK_CALL(11536245, f_vs_pop_387(r[1]));
+                                                INK_CALLV(11536246, f_flush_385(r[0], r[1]));
+                                                t197 = r[23]->s[2].i;
+                                                INK_CALLV(11536247, f_jcc_358(r[3], (t197 ^ INT64_C(1)), l53));
                                               } else {
-                                                INK_CALLV(11536238, f_pop_to_389(r[0], r[1], INT64_C(0)));
-                                                INK_CALLV(11536239, f_flush_385(r[0], r[1]));
-                                                INK_CALLV(11536240, f_test_rr32_390(r[3], INT64_C(0), INT64_C(0)));
-                                                INK_CALLV(11536241, f_jcc_358(r[3], INT64_C(4), l52));
+                                                INK_CALLV(11536249, f_pop_to_389(r[0], r[1], INT64_C(0)));
+                                                INK_CALLV(11536250, f_flush_385(r[0], r[1]));
+                                                INK_CALLV(11536251, f_test_rr32_390(r[3], INT64_C(0), INT64_C(0)));
+                                                INK_CALLV(11536252, f_jcc_358(r[3], INT64_C(4), l53));
                                               }
-                                              INK_CALLV(11536243, f_branch_to_355(r[0], r[1], l50));
-                                              INK_CALLV(11536244, f_place_363(r[3], l52));
+                                              INK_CALLV(11536254, f_branch_to_355(r[0], r[1], l51));
+                                              INK_CALLV(11536255, f_place_363(r[3], l53));
                                             } else {
                                               { INK_LEAVE(); return 0; }
                                             }
@@ -49724,7 +49801,7 @@ static void f_vs_push_cond_499(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
   r[2] = p2;
     r[3] = r[2]->s[0].p;
     t0 = r[2]->s[1].i;
-    INK_BOUNDS(r[3], t0, 11536254);
+    INK_BOUNDS(r[3], t0, 11536265);
     t1 = r[3]->s[0].p->s[t0].i;
     l4 = t1;
     t3 = (l4 == INT64_C(13));
@@ -49740,15 +49817,15 @@ static void f_vs_push_cond_499(Obj* p0, Obj* p1, Obj* p2, int64_t p3) {
       r[3]->s[0] = VI(INT64_C(4));
       r[3]->s[1] = VI(INT64_C(0));
       r[3]->s[2] = VI(p3);
-      INK_CALLV(11536256, f_vs_push_498(r[1], r[3]));
+      INK_CALLV(11536267, f_vs_push_498(r[1], r[3]));
     } else {
       r[3] = r[0]->s[2].p;
-      INK_CALLV(11536258, f_setcc_401(r[3], p3, INT64_C(0)));
+      INK_CALLV(11536269, f_setcc_401(r[3], p3, INT64_C(0)));
       r[3] = ink_obj(3, NULL);
       r[3]->s[0] = VI(INT64_C(1));
       r[3]->s[1] = VI(INT64_C(0));
       r[3]->s[2] = VI(INT64_C(0));
-      INK_CALLV(11536259, f_vs_push_498(r[1], r[3]));
+      INK_CALLV(11536270, f_vs_push_498(r[1], r[3]));
     }
   INK_LEAVE();
 #undef INK_LEAVE
