@@ -151,7 +151,9 @@ fn build_pe(img: Image) -> [Int] {
   put_u16(out, coff, img.arch == ARCH_A64 ? 43620 : 34404)   // ARM64 or AMD64
   put_u16(out, coff + 2, 3)          // sections
   put_u16(out, coff + 16, 240)       // size of the optional header
-  put_u16(out, coff + 18, 35)        // executable, large address aware, no relocations
+  // executable, large address aware, no relocations; ARM64 Windows loads only relocatable
+  // images: the code addresses everything relative to itself, so there is nothing to fix up
+  put_u16(out, coff + 18, img.arch == ARCH_A64 ? 34 : 35)
   // optional header
   let o = coff + 20
   put_u16(out, o, 523)               // PE32+
@@ -169,7 +171,8 @@ fn build_pe(img: Image) -> [Int] {
   put_u32(out, o + 56, image_size)
   put_u32(out, o + 60, headers)
   put_u16(out, o + 68, 3)            // console
-  put_u16(out, o + 70, 33024)        // NX compatible, terminal server aware
+  // NX compatible, terminal server aware (ARM64: also dynamic base, high-entropy addresses)
+  put_u16(out, o + 70, img.arch == ARCH_A64 ? 33120 : 33024)
   put_u64(out, o + 72, img.stack)    // stack reserve
   put_u64(out, o + 80, img.stack)    // stack commit: all of it (no stack probes needed)
   put_u64(out, o + 88, 1048576)      // heap reserve
