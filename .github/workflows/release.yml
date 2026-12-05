@@ -138,7 +138,7 @@ jobs:
           sha256sum -c --ignore-missing SHA256SUMS
           7z x -bso0 "ink-$v-aarch64-windows.zip"
           cd "ink-$v-aarch64-windows"
-          test "$(./ink.exe version | tr -d '')" = "$v"
+          test "$(./ink.exe version | tr -d '\r')" = "$v"
           ./ink.exe run examples/hello.ink
 
   publish:

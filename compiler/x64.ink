@@ -960,3 +960,9 @@ fn test_al1(a: Asm) {
 fn os_ret(a: Asm) {
   if a.arch == ARCH_A64 { a_ins(a, 0xD65F03C0) } else { a_byte(a, 195) }
 }
+
+// orders the memory accesses before it before those after it, for other threads: x86
+// keeps stores in order and loads in order already; AArch64 needs dmb ish
+fn mem_fence(a: Asm) {
+  if a.arch == ARCH_A64 { a_ins(a, 0xD5033BBF) }
+}

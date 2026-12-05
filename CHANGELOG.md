@@ -9,7 +9,22 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
-## 0.11.0 — 2026-12-05
+## 0.11.1 — 2026-12-05
+
+The first release of the 0.11 line (the v0.11.0 tag made no release: its
+workflow file was invalid): the fixes below and everything of 0.11.0.
+
+### Fixes
+- Threads with large objects could corrupt each other's heap, about once in a
+  hundred runs of a stress test on Windows: a new page got its kind before its
+  owner, so the thread that had owned it before could, in that moment, take it
+  for one of its own dead large objects and free it. The owner is now written
+  first and read last (with a memory barrier on ARM64), and freeing a large
+  object holds the page lock. A stress test of 720 runs that failed 1% of the
+  time now passes every time.
+- The Release workflow file contained a stray carriage return.
+
+### 0.11.0 (tagged, not released)
 
 **No C anywhere in the toolchain.** Windows on ARM64 joins x86-64 Windows and
 Linux and ARM64 Linux: the native back end writes ARM64 PE executables, so all
