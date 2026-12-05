@@ -28,8 +28,15 @@ const A_X16: Int = 16
 const A_X17: Int = 17
 const A_XZR: Int = 31
 
-// the AArch64 register of x86 register r
+// registers of local variables that exist only on AArch64 (x24..x27)
+const A_L24: Int = 24
+const A_L25: Int = 25
+const A_L26: Int = 26
+const A_L27: Int = 27
+
+// the AArch64 register of x86 register r (or of A_L24..A_L27)
 fn a64_reg(r: Int) -> Int {
+  if r >= 24 { return r }
   let m = [0, 1, 2, 19, 28, 29, 6, 7, 8, 9, 10, 11, 20, 21, 22, 23]
   return m[r]
 }

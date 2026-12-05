@@ -23,6 +23,12 @@ adds library functions and fixes bugs, and changes meaning only to close a hole.
   (`push`), the guide says that `read_line` drops the line end and that
   `fmt_float` rounds halves away from zero.
 
+### Native code speed
+- ARM64: four more registers for local variables (x24-x27, which nothing else
+  uses and C code keeps), so up to eight integer locals stay in registers; the
+  collector scans them as roots. x86-64 code is unchanged byte for byte. The
+  ARM64 CI job now prints the benchmarks of real hardware.
+
 ## 0.11.2 — 2026-12-05
 
 ### Compiler and tools

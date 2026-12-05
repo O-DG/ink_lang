@@ -92,7 +92,7 @@ struct XFn {
 }
 
 // a local kept in an xmm register has lreg XREG_BASE + k
-const XREG_BASE: Int = 16
+const XREG_BASE: Int = 32
 
 fn is_xloc(f: XFn, i: Int) -> Bool { return f.lreg[i] >= XREG_BASE }
 
@@ -220,9 +220,10 @@ fn xgen_func(x: XGen, fi: Int) {
       push(f.saved, XREG_BASE + 6 + k)
     }
   }
-  let pool = [RBX, R12, R13, R14]
+  // AArch64 has four more registers that nothing else uses (x24..x27, kept by C code too)
+  let pool = x.a.arch == ARCH_A64 ? [RBX, R12, R13, R14, A_L24, A_L25, A_L26, A_L27] : [RBX, R12, R13, R14]
   var ng = 0
-  for _ in 0..4 {
+  for _ in 0..len(pool) {
     var best = -1
     for i in 0..nl {
       if f.lreg[i] < 0 && counts[i] >= 3 && (best < 0 || counts[i] > counts[best]) { best = i }

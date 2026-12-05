@@ -490,6 +490,8 @@ fn rt_gc(x: XGen) {
   push_r(a, R12)
   push_r(a, R13)
   push_r(a, R14)
+  // the registers that may hold local variables are roots too: on the stack, scanned with it
+  if a.arch == ARCH_A64 { for r in [A_L24, A_L25, A_L26, A_L27] { push_r(a, r) } }
   load(a, R14, R15, TCB_MSTACK)
   store_i(a, R15, TCB_OVER, 0)
   // roots: the stack, from here to its top
@@ -550,6 +552,7 @@ fn rt_gc(x: XGen) {
   cmov(a, CC_L, RAX, RCX)
   store(a, R15, TCB_GCLIMIT, RAX)
   store_i(a, R15, TCB_SINCE, 0)
+  if a.arch == ARCH_A64 { for r in [A_L27, A_L26, A_L25, A_L24] { pop_r(a, r) } }
   pop_r(a, R14)
   pop_r(a, R13)
   pop_r(a, R12)

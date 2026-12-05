@@ -130,6 +130,18 @@ jobs:
           env -u CC INK_SEED="$RUNNER_TEMP/seed" ./build.sh
           file build/ink
 
+      - name: Benchmarks (information; the native back end on real ARM64, this compiler and the latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./build/ink build bench/bench.ink --exe -o "$RUNNER_TEMP/bench"
+          echo "this compiler:"; "$RUNNER_TEMP/bench"
+          if gh release download --repo "$GITHUB_REPOSITORY" --pattern '*-aarch64-linux.tar.gz' --dir "$RUNNER_TEMP/rel" 2>/dev/null; then
+            tar -C "$RUNNER_TEMP/rel" -xzf "$RUNNER_TEMP"/rel/*.tar.gz
+            "$RUNNER_TEMP"/rel/ink-*/ink build bench/bench.ink --exe -o "$RUNNER_TEMP/bench_rel"
+            echo "latest release:"; "$RUNNER_TEMP/bench_rel"
+          fi
+
       - name: Language tests
         run: sh tests/run.sh
 
