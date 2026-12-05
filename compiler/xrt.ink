@@ -205,6 +205,7 @@ fn rt_os(x: XGen) {
 fn rt_entry(x: XGen) {
   let a = x.a
   let v = rt_vars(x)
+  if a.arch == ARCH_A64 { a_ins(a, 0x91000000 | (31 << 5) | 28) }   // x28 (RSP) = sp
   x_lea_d(x, R15, SECT_BSS, x.g_tcb)
   if x.os == OS_LINUX {
     // argc and argv are on the initial stack
@@ -357,6 +358,7 @@ fn rt_runtime(x: XGen) {
   let a = x.a
   let v = rt_vars(x)
   rt_os(x)
+  if a.arch == ARCH_A64 { rt_a64_sys(x) }
 
   // commit(RDI = address): the heap is usable below it (Windows commits as needed)
   place(a, x.rt_commit)
@@ -401,9 +403,7 @@ fn rt_runtime(x: XGen) {
   alu_rr(a, ALU_ADD, RSI, RCX)
   lea(a, RDI, RDI, -1)
   alu_rr(a, ALU_ADD, RDI, RCX)
-  a_byte(a, 253)        // std
-  rep_movsb(a)
-  a_byte(a, 252)        // cld
+  rep_movsb_back(a)
   ret(a)
 
   // subtype(RCX = type of the object, RDX = wanted type): ZF set if it is one
@@ -476,6 +476,11 @@ fn rt_traps(x: XGen) {
     load(a, RBP, RDI, 160)
     load(a, R15, RDI, 240)
     load(a, RAX, RDI, 248)
+  } else if a.arch == ARCH_A64 {
+    // ucontext: uc_mcontext at 176, regs[31] from 184, then sp and pc
+    load(a, RBP, RDI, 184 + 8 * 29)
+    load(a, R15, RDI, 184 + 8 * 23)
+    load(a, RAX, RDI, 184 + 8 * 32)
   } else {
     load(a, RBP, RDI, 40 + 8 * 10)
     load(a, R15, RDI, 40 + 8 * 7)
@@ -971,9 +976,7 @@ fn rt_import(x: XGen, i: Int, name: Str) {
       load32(a, RAX, R11, 0)
       x_lea_d(x, R11, SECT_DATA, 0)
       alu_rr(a, ALU_ADD, R11, RAX)
-      a_byte(a, 65)
-      a_byte(a, 255)
-      a_byte(a, 19)                      // call [r11]
+      call_mem(a, R11)
     } else {
       mov_ri(a, RAX, 0)
     }

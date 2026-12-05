@@ -5,7 +5,8 @@
 
 // A 32-bit RIP-relative field in the code at `at` that refers to offset `off`
 // of section `sect` (SECT_DATA or SECT_BSS).
-struct DFix { at: Int, sect: Int, off: Int }
+// kind 1 (AArch64): an adrp + add pair at `at`.
+struct DFix { at: Int, sect: Int, off: Int, kind: Int }
 
 const SECT_DATA: Int = 1
 const SECT_BSS: Int = 2
@@ -22,7 +23,8 @@ struct Image {
   stack: Int,               // Windows: stack reserved (and committed) for the main thread
   dynsyms: [Str],           // Linux: functions of shared libraries (the program is then linked
   needed: [Str],            // dynamically against `needed`), their addresses at data offset `got`
-  got: Int
+  got: Int,
+  arch: Int                 // ARCH_X64 or ARCH_A64
 }
 
 fn put_u16(b: [Int], at: Int, v: Int) {
@@ -108,8 +110,15 @@ fn patch_fixes(img: Image, text_addr: Int, data_addr: Int, bss_addr: Int) {
   for f in img.dfix {
     var target = data_addr + f.off
     if f.sect == SECT_BSS { target = bss_addr + f.off }
-    let rel = target - (text_addr + f.at + 4)
-    put_u32(img.code, f.at, rel)
+    if f.kind == 1 {
+      let pc = text_addr + f.at
+      let pages = (target >> 12) - (pc >> 12)
+      or_u32(img.code, f.at, ((pages & 3) << 29) | (((pages >> 2) & 0x7FFFF) << 5))
+      or_u32(img.code, f.at + 4, (target & 0xFFF) << 10)
+    } else {
+      let rel = target - (text_addr + f.at + 4)
+      put_u32(img.code, f.at, rel)
+    }
   }
 }
 
@@ -201,7 +210,8 @@ fn build_pe(img: Image) -> [Int] {
 fn build_elf(img: Image) -> [Int] {
   if len(img.dynsyms) > 0 { return build_elf_dyn(img) }
   let base = 4194304                 // 0x400000
-  let page = 4096
+  // ARM64 Linux kernels may use 64 KiB pages
+  let page = img.arch == ARCH_A64 ? 65536 : 4096
   let text_off = page
   let text_size = len(img.code)
   let data_off = align_up(text_off + text_size, page)
@@ -219,7 +229,7 @@ fn build_elf(img: Image) -> [Int] {
   out[5] = 1                         // little endian
   out[6] = 1
   put_u16(out, 16, 2)                // executable
-  put_u16(out, 18, 62)               // x86-64
+  put_u16(out, 18, img.arch == ARCH_A64 ? 183 : 62)   // AArch64 or x86-64
   put_u32(out, 20, 1)
   put_u64(out, 24, text_addr + img.entry)
   put_u64(out, 32, 64)               // program headers

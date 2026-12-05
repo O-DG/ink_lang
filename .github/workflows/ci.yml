@@ -110,3 +110,38 @@ jobs:
           env -u CC INK_SEED="$SEED" ./build.sh
           sh tests/run.sh
           sh tests/proc.sh
+
+  # ARM64 Linux: the native back end writes AArch64 code. Hosted ARM64 runners are free
+  # for public repositories only, so this job runs there.
+  arm64:
+    name: test (linux-arm64)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04-arm
+    env:
+      CC: gcc
+      INK_CC: gcc
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build from bootstrap/ink.c, then again without a C compiler
+        run: |
+          ./build.sh
+          cp build/ink "$RUNNER_TEMP/seed"
+          env -u CC INK_SEED="$RUNNER_TEMP/seed" ./build.sh
+          file build/ink
+
+      - name: Language tests
+        run: sh tests/run.sh
+
+      - name: Native back end (AArch64), also collecting at every allocation
+        run: |
+          sh tests/native.sh
+          NATIVE_FLAGS=--gc-stress sh tests/native.sh
+
+      - name: Threads, processes, sockets, devices, sandbox (native)
+        run: |
+          NATIVE=1 sh tests/threads.sh
+          NATIVE=1 sh tests/proc.sh
+          NATIVE=1 sh tests/net.sh
+          NATIVE=1 sh tests/dev.sh
+          NATIVE=1 sh tests/sandbox.sh

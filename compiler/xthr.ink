@@ -552,8 +552,7 @@ fn rt_copy_in(x: XGen, l: Int, types_off: Int, alloc_l: Int, free_l: Int) {
     mov_rr(a, RCX, RAX)
     shift_i(a, 5, RCX, 1, true)
     test_rr(a, RAX, RAX)
-    a_byte(a, 168)
-    a_byte(a, 1)                        // test al, 1
+    test_al1(a)
     jcc(a, CC_NE, addr)
     sub_ri(a, RCX, 1)
     shift_i(a, 4, RCX, 3, true)

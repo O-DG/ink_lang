@@ -18,7 +18,7 @@ import "lsp.ink"
 import "feedback.ink"
 import "xgen.ink"
 
-const VERSION: Str = "0.9.0"
+const VERSION: Str = "0.10.0"
 
 fn usage() -> Str {
   return "ink " + VERSION + " - the Ink compiler (self-hosted)\n\n"
@@ -325,15 +325,29 @@ fn build_exe(c_text: Str, trace: Bool) -> Str! uses fs, env, proc {
 }
 
 // Whether `ink run`, `ink test` and `ink build --exe` use the native back end (machine
-// code written by the compiler, no C compiler): on x86-64 Windows and Linux, unless the
-// environment variable INK_BACKEND is "c".
+// code written by the compiler, no C compiler): on x86-64 Windows, and x86-64 and ARM64
+// Linux, unless the environment variable INK_BACKEND is "c".
 fn use_native() -> Bool uses env, proc {
   if env_or("INK_BACKEND", "") == "c" { return false }
-  if env_or("OS", "") == "Windows_NT" { return true }
+  if env_or("OS", "") == "Windows_NT" { return env_or("PROCESSOR_ARCHITECTURE", "AMD64") != "ARM64" }
+  let m = host_machine()
+  return m == "x86_64" || m == "aarch64" || m == "arm64"
+}
+
+// The machine this runs on (uname -m), "" if unknown.
+fn host_machine() -> Str uses env, proc {
+  if env_or("OS", "") == "Windows_NT" { return env_or("PROCESSOR_ARCHITECTURE", "AMD64") }
   match proc_run("uname", ["-m"], "", 10000) {
-    ok(r) { return trim(r.out) == "x86_64" }
-    err(_) { return false }
+    ok(r) { return trim(r.out) }
+    err(_) { return "" }
   }
+}
+
+// Native code for this machine: AArch64 on ARM64 Linux.
+fn host_arm64() -> Bool uses env, proc {
+  if env_or("OS", "") == "Windows_NT" { return false }
+  let m = host_machine()
+  return m == "aarch64" || m == "arm64"
 }
 
 fn host_os() -> Int uses env { return env_or("OS", "") == "Windows_NT" ? OS_WINDOWS : OS_LINUX }
@@ -350,7 +364,7 @@ fn native_exe(prog: Program, trace: Bool) -> Str! uses fs, env, proc {
     err(fname) { return err("function '" + fname + "' is too large (more than 50000 local variables)") }
   }
   let os = host_os()
-  let image = from_bytes(generate_native_with(wasm, os, user_files, trace ? 8 : 0))
+  let image = from_bytes(generate_native_with(wasm, os, user_files, (trace ? 8 : 0) | (host_arm64() ? 32 : 0)))
   var tmp = env_or("TMPDIR", "/tmp")
   var ext = ""
   if os == OS_WINDOWS {
@@ -853,6 +867,8 @@ fn main() uses io, fs, env, proc {
   var want_exe = false
   var target = "c"
   var native_os = ""
+  var native_arm64 = false
+  var native_arch_given = false
   var no_sandbox = false
   var gc_stress = false
   var trace_calls = false
@@ -889,6 +905,10 @@ fn main() uses io, fs, env, proc {
     } else if a[i] == "--no-sandbox" {
       // native programs trusted with the whole file system (such as the compiler itself)
       no_sandbox = true
+      i += 1
+    } else if a[i] == "--arch=arm64" || a[i] == "--arch=x86_64" {
+      native_arm64 = a[i] == "--arch=arm64"
+      native_arch_given = true
       i += 1
     } else if a[i] == "--os=windows" || a[i] == "--os=linux" {
       native_os = substr(a[i], 5, len(a[i]))
@@ -974,7 +994,8 @@ fn main() uses io, fs, env, proc {
           ok(bytes) {
             var os = OS_LINUX
             if native_os == "windows" || (native_os == "" && env_or("OS", "") == "Windows_NT") { os = OS_WINDOWS }
-            let nopts = (no_sandbox ? 1 : 0) | (gc_stress ? 4 : 0) | (trace_calls ? 8 : 0)
+            if !native_arch_given && native_os == "" { native_arm64 = host_arm64() }
+            let nopts = (no_sandbox ? 1 : 0) | (gc_stress ? 4 : 0) | (trace_calls ? 8 : 0) | (native_arm64 ? 32 : 0)
             c_text = from_bytes(generate_native_with(bytes, os, user_files, nopts))
             if len(map_file) > 0 {
               let _ = write_file(map_file, from_bytes(generate_native_with(bytes, os, user_files, nopts | 16)))

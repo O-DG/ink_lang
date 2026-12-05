@@ -8,7 +8,7 @@
 #
 # Two ways to start, both ending in a compiler that reproduces itself exactly:
 #
-# - From an Ink compiler (the seed): on x86-64 Windows and Linux, if INK_SEED names
+# - From an Ink compiler (the seed): on x86-64 Windows and x86-64 or ARM64 Linux, if INK_SEED names
 #   one, or `ink` is on the PATH and CC is not set. The seed compiles the compiler's
 #   sources with the native back end; the result compiles them again, and again,
 #   until two rounds give the same executable. No C compiler, assembler or linker.
@@ -22,7 +22,7 @@ EXE=""
 NATIVE_OS=""
 case "$(uname -s 2>/dev/null)" in
   MINGW*|MSYS*|CYGWIN*) EXE=".exe"; NATIVE_OS="windows" ;;
-  Linux*) [ "$(uname -m 2>/dev/null)" = "x86_64" ] && NATIVE_OS="linux" ;;
+  Linux*) case "$(uname -m 2>/dev/null)" in x86_64|aarch64|arm64) NATIVE_OS="linux" ;; esac ;;
 esac
 # on Windows the executables are build/ink.exe (older builds left extensionless files behind)
 if [ -n "$EXE" ]; then rm -f build/ink build/ink0; fi

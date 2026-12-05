@@ -165,7 +165,7 @@ or in a browser (Chrome 119+, Firefox 120+, Safari 18.2+).
 | Platform | Status |
 |---|---|
 | Windows x86_64, Linux x86_64 | Built and fully tested on every change (CI) |
-| Linux aarch64 | Release binary; test suite passes under emulation (`tests/cross.sh`, also RISC-V 64 and big-endian s390x) |
+| Linux aarch64 | Native back end (AArch64 code, no C compiler); release binary written by the compiler itself; tested on ARM64 runners (CI of the public repository) and under emulation |
 | Windows ARM64 | Release binary; not run |
 | WebAssembly GC | Browsers, Node 22+, Deno, Bun, wasmtime. No threads |
 | JavaScript (ES2020) | Any modern engine. No threads, no sockets |

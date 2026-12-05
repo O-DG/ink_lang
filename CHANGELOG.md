@@ -9,6 +9,29 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
+## 0.10.0 — 2026-12-05
+
+**ARM64 Linux without C.** The native back end writes AArch64 code too
+(`--arch=arm64`, the default on an ARM64 machine): `ink run`, `ink test` and
+`ink build --exe` need no C compiler on ARM64 Linux, the aarch64-linux release
+compiler is written by the compiler itself, and `./build.sh` builds it from a
+seed there. Only the Windows ARM64 release is still compiled from C.
+
+### Compiler and tools
+- `compiler/a64.ink`: AArch64 encodings of the instructions the translator and
+  the runtime use. The same generators (xgen, xrt, xgc, xthr) make both
+  architectures: x86 registers live in fixed AArch64 registers, the stack
+  pointer is emulated in x28 so frames and call paths are unchanged, and flags
+  are mapped by what set them. Checked byte for byte against an assembler.
+- `compiler/xa64.ink`: the runtime's x86-64 Linux system calls are mapped to
+  AArch64 ones (numbers, `openat` flags, the stat layout, `clone`'s argument
+  order; poll, dup2, pause and fork from their replacements).
+- Under ARM64 emulation all native tests pass, also collecting at every
+  allocation, with threads, processes, devices and the file sandbox, and the
+  ARM64 compiler reproduces itself. CI of the public repository runs them on
+  ARM64 runners; the Release workflow tests the aarch64 archive there.
+- Not yet on ARM64: calling C functions (`uses ffi`).
+
 ## 0.9.0 — 2026-12-04
 
 **Ink no longer needs C.** The compiler writes x86-64 executables itself (PE

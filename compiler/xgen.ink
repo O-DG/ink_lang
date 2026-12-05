@@ -14,6 +14,8 @@
 // Calls pass arguments in the caller's outgoing area at [rsp], results in rax.
 import "wasm_read.ink"
 import "x64.ink"
+import "a64.ink"
+import "xa64.ink"
 import "exe.ink"
 import "xrt.ink"
 import "xgc.ink"
@@ -239,11 +241,20 @@ fn xgen_func(x: XGen, fi: Int) {
   // prologue: frame, stack check, zeroed locals
   push_r(a, RBP)
   mov_rr(a, RBP, RSP)
-  a_byte(a, 72)
-  a_byte(a, 129)
-  a_byte(a, 236)
-  let frame_at = a_pos(a)
-  a_u32(a, 0)
+  var frame_at = 0
+  if a.arch == ARCH_A64 {
+    // movz x16, #lo; movk x16, #hi, lsl 16; sub x28, x28, x16 (patched below)
+    frame_at = a_pos(a)
+    a_ins(a, 0xD2800000 | A_X16)
+    a_ins(a, 0xF2A00000 | A_X16)
+    a_ins(a, 0xCB000000 | (A_X16 << 16) | (28 << 5) | 28)
+  } else {
+    a_byte(a, 72)
+    a_byte(a, 129)
+    a_byte(a, 236)
+    frame_at = a_pos(a)
+    a_u32(a, 0)
+  }
   alu_rm(a, ALU_CMP, RSP, R15, TCB_LIMIT)
   trap_if(x, CC_B, XT_STACK)
   for j in 0..len(f.saved) {
@@ -268,7 +279,12 @@ fn xgen_func(x: XGen, fi: Int) {
   xgen_body(x, f, r)
   // frame size: locals, operand stack, outgoing arguments; a multiple of 16
   let size = align_up(8 * ((nl - np) + len(f.saved) + f.max_d + f.max_out + 1), 16)
-  patch_u32(a.code, frame_at, size)
+  if a.arch == ARCH_A64 {
+    or_u32(a.code, frame_at, (size & 0xFFFF) << 5)
+    or_u32(a.code, frame_at + 4, ((size >> 16) & 0xFFFF) << 5)
+  } else {
+    patch_u32(a.code, frame_at, size)
+  }
   place(a, epilogue)
   for j in 0..len(f.saved) {
     let sr = f.saved[j]
@@ -1123,26 +1139,47 @@ struct XGen {
 
 // lea / load / store of a data address (RIP-relative, patched when the file is laid out)
 fn x_lea_d(x: XGen, r: Int, sect: Int, off: Int) {
+  if x.a.arch == ARCH_A64 {
+    a64_adr_d(x, a64_reg(r), sect, off)
+    return
+  }
   rex(x.a, true, r, 0, false)
   a_byte(x.a, 141)
   a_byte(x.a, ((r & 7) << 3) | 5)
-  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off))
+  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off, kind: 0))
   a_u32(x.a, 0)
 }
 
+// AArch64: rd = the address of the data: adrp + add, patched when the file is laid out
+fn a64_adr_d(x: XGen, rd: Int, sect: Int, off: Int) {
+  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off, kind: 1))
+  a_ins(x.a, 0x90000000 | rd)
+  a_ins(x.a, 0x91000000 | (rd << 5) | rd)
+}
+
 fn x_load_d(x: XGen, r: Int, sect: Int, off: Int) {
+  if x.a.arch == ARCH_A64 {
+    a64_adr_d(x, A_X16, sect, off)
+    a64_ldst(x.a, A_LDR64, 8, a64_reg(r), A_X16, 0)
+    return
+  }
   rex(x.a, true, r, 0, false)
   a_byte(x.a, 139)
   a_byte(x.a, ((r & 7) << 3) | 5)
-  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off))
+  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off, kind: 0))
   a_u32(x.a, 0)
 }
 
 fn x_store_d(x: XGen, sect: Int, off: Int, r: Int) {
+  if x.a.arch == ARCH_A64 {
+    a64_adr_d(x, A_X16, sect, off)
+    a64_ldst(x.a, A_STR64, 8, a64_reg(r), A_X16, 0)
+    return
+  }
   rex(x.a, true, r, 0, false)
   a_byte(x.a, 137)
   a_byte(x.a, ((r & 7) << 3) | 5)
-  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off))
+  push(x.dfix, DFix(at: a_pos(x.a), sect: sect, off: off, kind: 0))
   a_u32(x.a, 0)
 }
 
@@ -1152,7 +1189,7 @@ fn x_call_import(x: XGen, name: Str) {
     some(off) {
       a_byte(x.a, 255)
       a_byte(x.a, 21)
-      push(x.dfix, DFix(at: a_pos(x.a), sect: SECT_DATA, off: off))
+      push(x.dfix, DFix(at: a_pos(x.a), sect: SECT_DATA, off: off, kind: 0))
       a_u32(x.a, 0)
     }
     none { panic("native back end: no import " + name) }
@@ -1199,7 +1236,8 @@ fn generate_native_with(wasm: [Int], os: Int, files: [Str], opts: Int) -> [Int] 
   }
   let libs = native_imports(os, sockets)
   let lay = import_layout(libs)
-  let x = XGen(m: m, os: os, a: asm_new(), data: data, bss: 0, dfix: dfix, fn_labels: fn_labels,
+  let arch = (opts & 32) != 0 ? ARCH_A64 : ARCH_X64
+  let x = XGen(m: m, os: os, a: asm_for(arch), data: data, bss: 0, dfix: dfix, fn_labels: fn_labels,
     trap_labels: trap_labels, imports: libs, import_slots: lay.slots, files: files,
     rt_alloc: -1, rt_is_obj: -1, rt_commit: -1, rt_memmove: -1, rt_subtype: -1, g_globals: 0, g_mem: 0, g_segment: 0, g_supers: 0, g_stack_limit: 0, g_tcb: 0, g_state: 0,
     code_start: -1, crash_l: -1, fn_starts: no_ints(), g_got: 0, call_ret: no_ints(), call_loc: no_ints(), dynsyms: no_strs(), needed: no_strs(),
@@ -1211,6 +1249,7 @@ fn generate_native_with(wasm: [Int], os: Int, files: [Str], opts: Int) -> [Int] 
   x.g_mem = x.g_tcb
   x.g_stack_limit = x.g_tcb + TCB_LIMIT
   x.g_state = bss_alloc(x, 1048576)
+  if ffi && arch == ARCH_A64 { panic("native back end: C functions (uses ffi) are not supported on ARM64 yet") }
   if ffi && os == OS_LINUX {
     // a program that calls C functions is linked dynamically, for dlopen / dlsym
     x.g_got = data_add(x, [0; 16])
@@ -1261,7 +1300,7 @@ fn generate_native_with(wasm: [Int], os: Int, files: [Str], opts: Int) -> [Int] 
     return bytes(join(lines, "\n") + "\n")
   }
   let img = Image(code: a.code, data: x.data, bss: x.bss, entry: entry, dfix: x.dfix, imports: libs, stack: 33554432,
-    dynsyms: x.dynsyms, needed: x.needed, got: x.g_got)
+    dynsyms: x.dynsyms, needed: x.needed, got: x.g_got, arch: arch)
   if os == OS_WINDOWS { return build_pe(img) }
   return build_elf(img)
 }
@@ -1327,6 +1366,10 @@ fn count_locals(x: XGen, body: WBody, nl: Int) -> [Int] {
 
 // r = a constant, without changing the flags (no xor for 0)
 fn mov_ri_nf(a: Asm, r: Int, v: Int) {
+  if a.arch == ARCH_A64 {
+    a64_imm(a, a64_reg(r), v)
+    return
+  }
   if v == 0 {
     rex(a, false, 0, r, false)
     a_byte(a, 184 + (r & 7))
@@ -1572,7 +1615,10 @@ fn xgen_simple(x: XGen, f: XFn, r: WReader, op: Int) -> Bool {
       let _ = vs_pop(f)
       pop_to(x, f, RAX)
       spill_reg(x, f, RAX)
-      if wide { cmp_ri(a, RAX, b.v) } else {
+      if wide { cmp_ri(a, RAX, b.v) } else if a.arch == ARCH_A64 {
+        a64_imm(a, A_X17, b.v)
+        a64_alu3(a, ALU_CMP, 0, 0, A_X17, false)
+      } else {
         rex(a, false, 0, RAX, false)
         a_byte(a, 129)
         modrr(a, ALU_CMP, RAX)
