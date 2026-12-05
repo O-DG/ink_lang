@@ -6,10 +6,8 @@
 #
 # Default targets: x86_64-linux x86_64-windows aarch64-linux aarch64-windows.
 #
-# The x86-64 and ARM64 Linux compilers are written by the compiler itself (its native
-# back end: `--target=native --os=... --arch=...`), so they never pass through a C
-# compiler. The Windows ARM64 one is still compiled from build/ink.c with zig
-# (ZIG=/path/to/zig if it is not on PATH); without zig it is skipped. build/ink.c must equal
+# Every compiler is written by the compiler itself (its native back end:
+# `--target=native --os=... --arch=...`), so none passes through a C compiler. build/ink.c must equal
 # bootstrap/ink.c: a release is always the compiler the committed sources make.
 #
 # Output in dist/:
@@ -22,7 +20,6 @@
 # Linux builds are static: they run on any distribution.
 set -e
 cd "$(dirname "$0")/.."
-ZIG="${ZIG:-zig}"
 HOST_INK=./build/ink
 [ -x "$HOST_INK" ] || HOST_INK=./build/ink.exe
 if [ ! -x "$HOST_INK" ] || [ ! -f build/ink.c ]; then
@@ -57,23 +54,13 @@ for target in $TARGETS; do
   rm -rf "$out" "dist/$name.tar.gz" "dist/$name.zip"
   mkdir -p "$out/docs" "$out/examples"
   case "$target" in
-    x86_64-linux|x86_64-windows|aarch64-linux)
+    x86_64-linux|x86_64-windows|aarch64-linux|aarch64-windows)
       os=${target#*-}
       arch=x86_64
       [ "${target%%-*}" = aarch64 ] && arch=arm64
       echo "[$target] written by the compiler itself (native back end)"
       "$HOST_INK" build compiler/main.ink --target=native --os="$os" --arch=$arch --no-sandbox -o "$out/ink$exe" > /dev/null
       chmod +x "$out/ink$exe" 2>/dev/null || true ;;
-    aarch64-windows)
-      if ! command -v "$ZIG" >/dev/null 2>&1; then
-        echo "[$target] skipped: zig not found (set ZIG=/path/to/zig)"
-        rm -rf "$out"
-        continue
-      fi
-      echo "[$target] compiling build/ink.c with zig"
-      "$ZIG" cc -target aarch64-windows-gnu -O2 -s -ffp-contract=off -DINK_NO_SANDBOX -DINK_STACK_LIMIT=12582912 \
-        -o "$out/ink.exe" build/ink.c -Wl,--stack,16777216
-      rm -f "$out"/*.pdb "$out"/*.lib ;;
     *) echo "error: unknown target '$target'" >&2; exit 2 ;;
   esac
   cp LICENSE README.md CHANGELOG.md SECURITY.md "$out/"

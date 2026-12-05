@@ -612,6 +612,10 @@ fn rt_thr(x: XGen, types_off: Int) {
   rt_copy_in(x, l.copy_in, types_off, l.alloc, l.free)
   // Windows: a new thread starts here with its context block in RCX
   place(a, l.win_start)
+  if a.arch == ARCH_A64 {
+    a64_mov(a, 1, 0)                                                         // the argument (x0)
+    a_ins(a, 0xD1400000 | (16 << 10) | (31 << 5) | 28)                       // x28 = sp - 64 KiB
+  }
   mov_rr(a, R15, RCX)
   store(a, R15, TCB_TOP, RSP)
   mov_rr(a, RAX, RSP)

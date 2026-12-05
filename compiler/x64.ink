@@ -955,3 +955,8 @@ fn test_al1(a: Asm) {
   a_byte(a, 168)
   a_byte(a, 1)
 }
+
+// return to the operating system (a callback: the AArch64 link register, not our stack)
+fn os_ret(a: Asm) {
+  if a.arch == ARCH_A64 { a_ins(a, 0xD65F03C0) } else { a_byte(a, 195) }
+}

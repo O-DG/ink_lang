@@ -1196,6 +1196,17 @@ fn x_call_import(x: XGen, name: Str) {
   }
 }
 
+// AArch64 Windows: x16 = the address in import slot `name`
+fn a64_import_addr(x: XGen, name: Str) {
+  match map_get(x.import_slots, name) {
+    some(off) {
+      a64_adr_d(x, A_X16, SECT_DATA, off)
+      a64_ldst(x.a, A_LDR64, 8, A_X16, A_X16, 0)
+    }
+    none { panic("native back end: no import " + name) }
+  }
+}
+
 // zeroed data: returns the offset of n new bytes (aligned to 16)
 fn bss_alloc(x: XGen, n: Int) -> Int {
   let off = align_up(x.bss, 16)
@@ -1299,8 +1310,10 @@ fn generate_native_with(wasm: [Int], os: Int, files: [Str], opts: Int) -> [Int] 
     }
     return bytes(join(lines, "\n") + "\n")
   }
-  let img = Image(code: a.code, data: x.data, bss: x.bss, entry: entry, dfix: x.dfix, imports: libs, stack: 33554432,
+  var img = Image(code: a.code, data: x.data, bss: x.bss, entry: entry, dfix: x.dfix, imports: libs, stack: 33554432,
     dynsyms: x.dynsyms, needed: x.needed, got: x.g_got, arch: arch)
+  // (AArch64 Windows: our own stack starts 1 MiB below the system's, see rt_entry)
+  if arch == ARCH_A64 { img.stack = 33554432 + 2097152 }
   if os == OS_WINDOWS { return build_pe(img) }
   return build_elf(img)
 }

@@ -148,7 +148,7 @@ fn build_pe(img: Image) -> [Int] {
   // PE signature and COFF header
   put_str(out, 64, "PE")
   let coff = 68
-  put_u16(out, coff, 34404)          // AMD64
+  put_u16(out, coff, img.arch == ARCH_A64 ? 43620 : 34404)   // ARM64 or AMD64
   put_u16(out, coff + 2, 3)          // sections
   put_u16(out, coff + 16, 240)       // size of the optional header
   put_u16(out, coff + 18, 35)        // executable, large address aware, no relocations

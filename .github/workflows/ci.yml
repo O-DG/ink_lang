@@ -145,3 +145,39 @@ jobs:
           NATIVE=1 sh tests/net.sh
           NATIVE=1 sh tests/dev.sh
           NATIVE=1 sh tests/sandbox.sh
+
+  # Windows on ARM64: the compiler writes ARM64 PE executables (public repository only).
+  windows-arm64:
+    name: test (windows-arm64)
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-11-arm
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: An ARM64 compiler without C (seeded by one built from bootstrap/ink.c)
+        env:
+          CC: zig cc
+        run: |
+          ./build.sh
+          ./build/ink.exe build compiler/main.ink --target=native --os=windows --arch=arm64 --no-sandbox -o "$RUNNER_TEMP/seed.exe"
+          "$RUNNER_TEMP/seed.exe" version
+          env -u CC INK_SEED="$RUNNER_TEMP/seed.exe" ./build.sh
+
+      - name: Native back end (ARM64 PE), also collecting at every allocation
+        run: |
+          NATIVE_FLAGS=--arch=arm64 sh tests/native.sh
+          NATIVE_FLAGS="--arch=arm64 --gc-stress" sh tests/native.sh
+
+      - name: Threads, processes, sockets, sandbox (native)
+        run: |
+          NATIVE=1 sh tests/threads.sh
+          NATIVE=1 sh tests/proc.sh
+          NATIVE=1 sh tests/net.sh
+          NATIVE=1 sh tests/sandbox.sh

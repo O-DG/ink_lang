@@ -325,11 +325,11 @@ fn build_exe(c_text: Str, trace: Bool) -> Str! uses fs, env, proc {
 }
 
 // Whether `ink run`, `ink test` and `ink build --exe` use the native back end (machine
-// code written by the compiler, no C compiler): on x86-64 Windows, and x86-64 and ARM64
-// Linux, unless the environment variable INK_BACKEND is "c".
+// code written by the compiler, no C compiler): on x86-64 and ARM64 Windows and Linux,
+// unless the environment variable INK_BACKEND is "c".
 fn use_native() -> Bool uses env, proc {
   if env_or("INK_BACKEND", "") == "c" { return false }
-  if env_or("OS", "") == "Windows_NT" { return env_or("PROCESSOR_ARCHITECTURE", "AMD64") != "ARM64" }
+  if env_or("OS", "") == "Windows_NT" { return true }
   let m = host_machine()
   return m == "x86_64" || m == "aarch64" || m == "arm64"
 }
@@ -343,9 +343,12 @@ fn host_machine() -> Str uses env, proc {
   }
 }
 
-// Native code for this machine: AArch64 on ARM64 Linux.
+// Native code for this machine: AArch64 on ARM64 Windows and Linux (an x86-64 program
+// emulated on ARM64 Windows sees PROCESSOR_ARCHITEW6432).
 fn host_arm64() -> Bool uses env, proc {
-  if env_or("OS", "") == "Windows_NT" { return false }
+  if env_or("OS", "") == "Windows_NT" {
+    return env_or("PROCESSOR_ARCHITECTURE", "") == "ARM64" || env_or("PROCESSOR_ARCHITEW6432", "") == "ARM64"
+  }
   let m = host_machine()
   return m == "aarch64" || m == "arm64"
 }
@@ -994,7 +997,10 @@ fn main() uses io, fs, env, proc {
           ok(bytes) {
             var os = OS_LINUX
             if native_os == "windows" || (native_os == "" && env_or("OS", "") == "Windows_NT") { os = OS_WINDOWS }
-            if !native_arch_given && native_os != "windows" { native_arm64 = host_arm64() }
+            // without --arch: this machine's, when the system is this machine's too
+            if !native_arch_given && (native_os == "" || (native_os == "windows") == (host_os() == OS_WINDOWS)) {
+              native_arm64 = host_arm64()
+            }
             let nopts = (no_sandbox ? 1 : 0) | (gc_stress ? 4 : 0) | (trace_calls ? 8 : 0) | (native_arm64 ? 32 : 0)
             c_text = from_bytes(generate_native_with(bytes, os, user_files, nopts))
             if len(map_file) > 0 {

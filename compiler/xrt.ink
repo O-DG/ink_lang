@@ -95,6 +95,10 @@ fn rt_vars(x: XGen) -> RtVars {
 // aligns the stack and reserves the shadow space (and room for two more arguments).
 fn win_call(x: XGen, name: Str) {
   let a = x.a
+  if a.arch == ARCH_A64 {
+    a64_win_call(x, name, 6, false)
+    return
+  }
   push_r(a, RBP)
   mov_rr(a, RBP, RSP)
   alu_ri(a, ALU_AND, RSP, -16)
@@ -107,6 +111,10 @@ fn win_call(x: XGen, name: Str) {
 // Like win_call, with a fifth argument from R10 and a sixth from R11.
 fn win_call6(x: XGen, name: Str) {
   let a = x.a
+  if a.arch == ARCH_A64 {
+    a64_win_call(x, name, 6, false)
+    return
+  }
   push_r(a, RBP)
   mov_rr(a, RBP, RSP)
   alu_ri(a, ALU_AND, RSP, -16)
@@ -205,7 +213,14 @@ fn rt_os(x: XGen) {
 fn rt_entry(x: XGen) {
   let a = x.a
   let v = rt_vars(x)
-  if a.arch == ARCH_A64 { a_ins(a, 0x91000000 | (31 << 5) | 28) }   // x28 (RSP) = sp
+  if a.arch == ARCH_A64 {
+    if x.os == OS_WINDOWS {
+      // x28 (RSP) = sp - 1 MiB: the system's calls and exception dispatch keep using the top
+      a_ins(a, 0xD1400000 | (256 << 10) | (31 << 5) | 28)
+    } else {
+      a_ins(a, 0x91000000 | (31 << 5) | 28)                               // x28 (RSP) = sp
+    }
+  }
   x_lea_d(x, R15, SECT_BSS, x.g_tcb)
   if x.os == OS_LINUX {
     // argc and argv are on the initial stack
@@ -334,18 +349,22 @@ fn win_args(x: XGen) {
   mov_ri(a, R9, -1)
   mov_rr(a, R10, RDI)
   mov_ri(a, R11, 65536)
-  push_r(a, RBP)
-  mov_rr(a, RBP, RSP)
-  alu_ri(a, ALU_AND, RSP, -16)
-  sub_ri(a, RSP, 64)
-  store(a, RSP, 32, R10)
-  store(a, RSP, 40, R11)
-  mov_ri(a, RAX, 0)
-  store(a, RSP, 48, RAX)
-  store(a, RSP, 56, RAX)
-  x_call_import(x, "WideCharToMultiByte")
-  mov_rr(a, RSP, RBP)
-  pop_r(a, RBP)
+  if a.arch == ARCH_A64 {
+    a64_win_call(x, "WideCharToMultiByte", 8, true)
+  } else {
+    push_r(a, RBP)
+    mov_rr(a, RBP, RSP)
+    alu_ri(a, ALU_AND, RSP, -16)
+    sub_ri(a, RSP, 64)
+    store(a, RSP, 32, R10)
+    store(a, RSP, 40, R11)
+    mov_ri(a, RAX, 0)
+    store(a, RSP, 48, RAX)
+    store(a, RSP, 56, RAX)
+    x_call_import(x, "WideCharToMultiByte")
+    mov_rr(a, RSP, RBP)
+    pop_r(a, RBP)
+  }
   alu_rr(a, ALU_ADD, RDI, RAX)           // the count includes the terminating zero
   add_ri(a, RBX, 1)
   jmp(a, loop_l)
@@ -472,7 +491,12 @@ fn rt_traps(x: XGen) {
   // bug of the compiler; reported like a trap, with the call path from the faulting frame
   place(a, x.crash_l)
   // RDI = context: RBP, R15 and the instruction pointer of the faulting code (offsets below)
-  if x.os == OS_WINDOWS {
+  if x.os == OS_WINDOWS && a.arch == ARCH_A64 {
+    // ARM64 CONTEXT: X0..X28 from 8, Fp 240, Lr 248, Sp 256, Pc 264
+    load(a, RBP, RDI, 240)
+    load(a, R15, RDI, 8 + 8 * 23)
+    load(a, RAX, RDI, 264)
+  } else if x.os == OS_WINDOWS {
     load(a, RBP, RDI, 160)
     load(a, R15, RDI, 240)
     load(a, RAX, RDI, 248)
@@ -959,24 +983,28 @@ fn rt_import(x: XGen, i: Int, name: Str) {
         for k in 0..4 { push(table, (off >> (8 * k)) & 255) }
       }
       let t_off = data_add(x, table)
-      alu_ri(a, ALU_AND, RSP, -16)
-      sub_ri(a, RSP, 96)
-      for j in 5..11 {
-        load(a, RAX, RBP, 16 + 8 * j)
-        store(a, RSP, 32 + 8 * (j - 5), RAX)
+      if a.arch == ARCH_A64 {
+        a64_win_dispatch(x, t_off)
+      } else {
+        alu_ri(a, ALU_AND, RSP, -16)
+        sub_ri(a, RSP, 96)
+        for j in 5..11 {
+          load(a, RAX, RBP, 16 + 8 * j)
+          store(a, RSP, 32 + 8 * (j - 5), RAX)
+        }
+        load(a, RCX, RBP, 24)
+        load(a, RDX, RBP, 32)
+        load(a, R8, RBP, 40)
+        load(a, R9, RBP, 48)
+        load(a, RAX, RBP, 16)
+        shift_i(a, 4, RAX, 2, true)
+        x_lea_d(x, R11, SECT_DATA, t_off)
+        alu_rr(a, ALU_ADD, R11, RAX)
+        load32(a, RAX, R11, 0)
+        x_lea_d(x, R11, SECT_DATA, 0)
+        alu_rr(a, ALU_ADD, R11, RAX)
+        call_mem(a, R11)
       }
-      load(a, RCX, RBP, 24)
-      load(a, RDX, RBP, 32)
-      load(a, R8, RBP, 40)
-      load(a, R9, RBP, 48)
-      load(a, RAX, RBP, 16)
-      shift_i(a, 4, RAX, 2, true)
-      x_lea_d(x, R11, SECT_DATA, t_off)
-      alu_rr(a, ALU_ADD, R11, RAX)
-      load32(a, RAX, R11, 0)
-      x_lea_d(x, R11, SECT_DATA, 0)
-      alu_rr(a, ALU_ADD, R11, RAX)
-      call_mem(a, R11)
     } else {
       mov_ri(a, RAX, 0)
     }
@@ -1225,6 +1253,7 @@ fn rt_install_crash(x: XGen) {
     jmp(a, after)
     // LONG handler(EXCEPTION_POINTERS* p): only faults of the program
     place(a, handler)
+    if a.arch == ARCH_A64 { a64_mov(a, 1, 0) }   // the argument comes in x0
     load(a, RAX, RCX, 0)                 // the exception record
     load32(a, RDX, RAX, 0)
     mov_ri(a, R8, 3221225477)            // access violation
@@ -1238,7 +1267,7 @@ fn rt_install_crash(x: XGen) {
     cmp_rr(a, RDX, R8)
     jcc(a, CC_E, mine)
     mov_ri(a, RAX, 0)                    // EXCEPTION_CONTINUE_SEARCH
-    ret(a)
+    os_ret(a)
     place(a, mine)
     load(a, RDI, RCX, 8)                 // the context record
     jmp(a, x.crash_l)

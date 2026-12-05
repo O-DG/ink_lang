@@ -20,10 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-
       - name: Build
         run: ./build.sh
 
@@ -69,9 +65,8 @@ jobs:
             echo "### Install"
             echo
             echo "Download the archive for your platform, check it with \`sha256sum -c --ignore-missing SHA256SUMS\`,"
-            echo "unpack it and put the directory on your PATH. On x86-64 Windows and x86-64 / ARM64 Linux nothing else is needed:"
-            echo "\`ink run\`, \`ink test\` and \`ink build --exe\` write native code themselves. On Windows ARM64, native"
-            echo "builds use a C compiler (\`cc\`, \`gcc\`, \`clang\` or \`zig cc\`)."
+            echo "unpack it and put the directory on your PATH. On x86-64 and ARM64, Windows and Linux, nothing else is needed:"
+            echo "\`ink run\`, \`ink test\` and \`ink build --exe\` write native code themselves."
           } >> dist/NOTES.md
           cat dist/NOTES.md
 
@@ -124,8 +119,30 @@ jobs:
           ./ink run examples/hello.ink
           ./ink build examples/primes.ink --exe -o /tmp/primes && /tmp/primes > /dev/null
 
+  test-windows-arm64:
+    needs: dist
+    runs-on: windows-11-arm
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Test the Windows ARM64 archive on its own (no C compiler)
+        run: |
+          v=${{ needs.dist.outputs.version }}
+          cd dist
+          sha256sum -c --ignore-missing SHA256SUMS
+          7z x -bso0 "ink-$v-aarch64-windows.zip"
+          cd "ink-$v-aarch64-windows"
+          test "$(./ink.exe version | tr -d '')" = "$v"
+          ./ink.exe run examples/hello.ink
+
   publish:
-    needs: [dist, test-windows, test-arm64]
+    needs: [dist, test-windows, test-arm64, test-windows-arm64]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:

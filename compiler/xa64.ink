@@ -206,3 +206,53 @@ fn a64_fix_mode(a: Asm, r: Int) {
   a64_ldst(a, A_STR64, 8, A_X17, r, 16)
   a64_sys_out(a)
 }
+
+// ---- Windows on ARM64 ----------------------------------------------------------------
+
+// A Windows function called the x86 way (arguments in RCX, RDX, R8, R9, R10, R11; with
+// eight, the last two are 0): the arguments go to x0..x7, the call is made on the
+// system's stack (sp), and RSI, RDI, XMM6 and XMM7, which x86 Windows keeps and ARM64
+// Windows does not, are kept around it. The result is in RAX (x0).
+fn a64_win_call(x: XGen, name: Str, nargs: Int, zero78: Bool) {
+  let a = x.a
+  a_ins(a, 0xA9BE1FE6)                                                       // stp x6, x7, [sp, #-32]!
+  a_ins(a, 0x6D011FE6)                                                       // stp d6, d7, [sp, #16]
+  a64_mov(a, 0, 1)
+  a64_mov(a, 1, 2)
+  a64_mov(a, 2, 8)
+  a64_mov(a, 3, 9)
+  a64_mov(a, 4, 10)
+  a64_mov(a, 5, 11)
+  if nargs == 8 && zero78 {
+    a64_mov(a, 6, A_XZR)
+    a64_mov(a, 7, A_XZR)
+  }
+  a64_import_addr(x, name)
+  a_ins(a, 0xD63F0000 | (A_X16 << 5))                                        // blr x16
+  a_ins(a, 0x6D411FE6)                                                       // ldp d6, d7, [sp, #16]
+  a_ins(a, 0xA8C21FE6)                                                       // ldp x6, x7, [sp], #32
+}
+
+// The __win shim (number, a1 .. a10) in its frame (RBP): a1..a8 in x0..x7, a9 and a10
+// on the system's stack; the address from the table at data offset t_off.
+fn a64_win_dispatch(x: XGen, t_off: Int) {
+  let a = x.a
+  a_ins(a, 0xA9BE1FE6)                                                       // stp x6, x7, [sp, #-32]!
+  a_ins(a, 0x6D011FE6)                                                       // stp d6, d7, [sp, #16]
+  a_ins(a, 0xD10043FF)                                                       // sub sp, sp, #16
+  for j in 9..11 {
+    a64_ldst(a, A_LDR64, 8, A_X17, 29, 16 + 8 * j)
+    a64_ldst(a, A_STR64, 8, A_X17, 31, 8 * (j - 9))
+  }
+  // the function: data[table + 4 * number] is the offset of its import slot
+  a64_ldst(a, A_LDR64, 8, A_X17, 29, 16)
+  a64_adr_d(x, A_X16, SECT_DATA, t_off)
+  a_ins(a, 0xB8607800 | (A_X17 << 16) | (A_X16 << 5) | A_X17)                // ldr w17, [x16, x17, lsl #2]
+  a64_adr_d(x, A_X16, SECT_DATA, 0)
+  a_ins(a, 0xF8606800 | (A_X17 << 16) | (A_X16 << 5) | A_X16)                // ldr x16, [x16, x17]
+  for j in 1..9 { a64_ldst(a, A_LDR64, 8, j - 1, 29, 16 + 8 * j) }
+  a_ins(a, 0xD63F0000 | (A_X16 << 5))                                        // blr x16
+  a_ins(a, 0x910043FF)                                                       // add sp, sp, #16
+  a_ins(a, 0x6D411FE6)                                                       // ldp d6, d7, [sp, #16]
+  a_ins(a, 0xA8C21FE6)                                                       // ldp x6, x7, [sp], #32
+}
