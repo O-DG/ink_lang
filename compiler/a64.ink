@@ -442,7 +442,7 @@ fn a64_round(a: Asm, x: Int, y: Int, mode: Int, double: Bool) {
   a_ins(a, ops[mode] | t | (y << 5) | x)
 }
 
-// group 3: 2 not, 3 neg, 6 div, 7 idiv (4 mul is not used)
+// group 3: 2 not, 3 neg, 4 mul (RDX:RAX = RAX * r, unsigned), 6 div, 7 idiv
 fn a64_grp3(a: Asm, digit: Int, r: Int, wide: Bool) {
   let d = a64_reg(r)
   let sf = wide ? 0x80000000 : 0
@@ -451,6 +451,16 @@ fn a64_grp3(a: Asm, digit: Int, r: Int, wide: Bool) {
   } else if digit == 3 {
     a_ins(a, 0x6B0003E0 | sf | (d << 16) | d)                                // negs = subs d, xzr, d
     a.fmode = FM_SUB
+  } else if digit == 4 {
+    if wide {
+      a_ins(a, 0x9BC07C00 | (d << 16) | (0 << 5) | A_X16)                    // umulh x16, x0, d
+      a_ins(a, 0x9B007C00 | (d << 16) | (0 << 5) | 0)                        // mul x0, x0, d
+      a64_mov(a, 2, A_X16)
+    } else {
+      a_ins(a, 0x9BA07C00 | (d << 16) | (0 << 5) | A_X16)                    // umull x16, w0, wd
+      a64_mov32(a, 0, A_X16)
+      a64_bfm(a, true, true, 2, A_X16, 32, 63)                               // lsr x2, x16, #32
+    }
   } else if digit == 6 || digit == 7 {
     a64_div(a, r, digit == 7, wide)
   } else {

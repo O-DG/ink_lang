@@ -909,10 +909,22 @@ fn rt_import(x: XGen, i: Int, name: Str) {
       lea(a, RCX, RSP, 8)
       win_call(x, "QueryPerformanceFrequency")
       load(a, RAX, RSP, 0)
-      mov_ri(a, RCX, 1000000000)
-      grp3(a, 4, RCX, true)              // rdx:rax = counter * 1e9
-      load(a, RCX, RSP, 8)
-      div_r(a, RCX)
+      if a.arch == ARCH_A64 {
+        // (counter / f) * 1e9 + (counter % f) * 1e9 / f: no 128-bit division on AArch64
+        load(a, RCX, RSP, 8)
+        a_ins(a, 0x9AC00800 | (1 << 16) | (0 << 5) | A_X16)                  // udiv x16, x0, x1
+        a_ins(a, 0x9B008000 | (1 << 16) | (0 << 10) | (A_X16 << 5) | A_X17)  // msub x17, x16, x1, x0
+        a64_imm(a, 2, 1000000000)
+        a_ins(a, 0x9B007C00 | (2 << 16) | (A_X16 << 5) | A_X16)              // mul x16, x16, x2
+        a_ins(a, 0x9B007C00 | (2 << 16) | (A_X17 << 5) | A_X17)              // mul x17, x17, x2
+        a_ins(a, 0x9AC00800 | (1 << 16) | (A_X17 << 5) | A_X17)              // udiv x17, x17, x1
+        a_ins(a, 0x8B000000 | (A_X17 << 16) | (A_X16 << 5) | 0)              // add x0, x16, x17
+      } else {
+        mov_ri(a, RCX, 1000000000)
+        grp3(a, 4, RCX, true)            // rdx:rax = counter * 1e9
+        load(a, RCX, RSP, 8)
+        div_r(a, RCX)
+      }
       place(a, have)
     }
     mov_rr(a, R12, RAX)
