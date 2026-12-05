@@ -1260,7 +1260,6 @@ fn generate_native_with(wasm: [Int], os: Int, files: [Str], opts: Int) -> [Int] 
   x.g_mem = x.g_tcb
   x.g_stack_limit = x.g_tcb + TCB_LIMIT
   x.g_state = bss_alloc(x, 1048576)
-  if ffi && arch == ARCH_A64 { panic("native back end: C functions (uses ffi) are not supported on ARM64 yet") }
   if ffi && os == OS_LINUX {
     // a program that calls C functions is linked dynamically, for dlopen / dlsym
     x.g_got = data_add(x, [0; 16])

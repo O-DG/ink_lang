@@ -1036,6 +1036,16 @@ fn rt_import(x: XGen, i: Int, name: Str) {
     } else {
       mov_ri(a, RAX, 0)
     }
+  } else if name == "ink_call_ptr" && a.arch == ARCH_A64 {
+    // (address, a1 .. a8): AArch64 C convention, a1..a8 in x0..x7, on the system's stack;
+    // C keeps x19..x29 and d8..d15, and may change v6 and v7 (our XMM6, XMM7)
+    a_ins(a, 0xA9BE1FE6)                                                     // stp x6, x7, [sp, #-32]!
+    a_ins(a, 0x6D011FE6)                                                     // stp d6, d7, [sp, #16]
+    a64_ldst(a, A_LDR64, 8, A_X16, 29, 16)
+    for j in 1..9 { a64_ldst(a, A_LDR64, 8, j - 1, 29, 16 + 8 * j) }
+    a_ins(a, 0xD63F0000 | (A_X16 << 5))                                      // blr x16
+    a_ins(a, 0x6D411FE6)                                                     // ldp d6, d7, [sp, #16]
+    a_ins(a, 0xA8C21FE6)                                                     // ldp x6, x7, [sp], #32
   } else if name == "ink_call_ptr" {
     // (address, a1 .. a8)
     if x.os != OS_WINDOWS {

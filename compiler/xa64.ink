@@ -159,7 +159,8 @@ fn rt_a64_sys(x: XGen) {
   a_ins(a, A_SVC)
   let cb_at = a_pos(a)
   a_ins(a, 0xB5000000)                                                       // cbnz x0, parent
-  a_ins(a, 0x91000000 | (31 << 5) | 28)                                      // the new thread: add x28, sp, #0
+  // the new thread: our stack 64 KiB below sp (C functions and signals use sp)
+  a_ins(a, 0xD1400000 | (16 << 10) | (31 << 5) | 28)                         // sub x28, sp, #64 KiB
   a64_patch19(a, cb_at)
   a64_mov(a, 8, 3)
   a_ins(a, A_RET)

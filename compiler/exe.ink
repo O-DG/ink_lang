@@ -276,11 +276,12 @@ fn build_elf(img: Image) -> [Int] {
 // loader's tables (interpreter name, symbols, strings, hash, relocations) share
 // the first page with the headers; the dynamic section follows the data.
 fn build_elf_dyn(img: Image) -> [Int] {
+  let a64 = img.arch == ARCH_A64
   let base = 4194304
-  let page = 4096
+  let page = a64 ? 65536 : 4096
   let nph = 6
   // tables in the first page
-  let interp = "/lib64/ld-linux-x86-64.so.2"
+  let interp = a64 ? "/lib/ld-linux-aarch64.so.1" : "/lib64/ld-linux-x86-64.so.2"
   let interp_off = 64 + 56 * nph
   let strs: [Int] = [0]
   let name_off: [Int] = []
@@ -320,7 +321,7 @@ fn build_elf_dyn(img: Image) -> [Int] {
   out[5] = 1
   out[6] = 1
   put_u16(out, 16, 2)
-  put_u16(out, 18, 62)
+  put_u16(out, 18, a64 ? 183 : 62)
   put_u32(out, 20, 1)
   put_u64(out, 24, text_addr + img.entry)
   put_u64(out, 32, 64)
@@ -396,7 +397,7 @@ fn build_elf_dyn(img: Image) -> [Int] {
   for k in 0..len(img.dynsyms) {
     let r = rela_off + 24 * k
     put_u64(out, r, data_addr + img.got + 8 * k)
-    put_u64(out, r + 8, ((k + 1) << 32) | 6)   // R_X86_64_GLOB_DAT
+    put_u64(out, r + 8, ((k + 1) << 32) | (a64 ? 1025 : 6))   // R_AARCH64_GLOB_DAT / R_X86_64_GLOB_DAT
   }
   for i in 0..text_size { out[text_off + i] = img.code[i] }
   for i in 0..len(img.data) { out[data_off + i] = img.data[i] }

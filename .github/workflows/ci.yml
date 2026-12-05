@@ -138,13 +138,14 @@ jobs:
           sh tests/native.sh
           NATIVE_FLAGS=--gc-stress sh tests/native.sh
 
-      - name: Threads, processes, sockets, devices, sandbox (native)
+      - name: Threads, processes, sockets, devices, sandbox, C functions (native)
         run: |
           NATIVE=1 sh tests/threads.sh
           NATIVE=1 sh tests/proc.sh
           NATIVE=1 sh tests/net.sh
           NATIVE=1 sh tests/dev.sh
           NATIVE=1 sh tests/sandbox.sh
+          NATIVE=1 sh tests/ffi.sh
 
   # Windows on ARM64: the compiler writes ARM64 PE executables (public repository only).
   windows-arm64:
@@ -175,9 +176,10 @@ jobs:
           NATIVE_FLAGS=--arch=arm64 sh tests/native.sh
           NATIVE_FLAGS="--arch=arm64 --gc-stress" sh tests/native.sh
 
-      - name: Threads, processes, sockets, sandbox (native)
+      - name: Threads, processes, sockets, sandbox, C functions (native)
         run: |
           NATIVE=1 sh tests/threads.sh
           NATIVE=1 sh tests/proc.sh
           NATIVE=1 sh tests/net.sh
           NATIVE=1 sh tests/sandbox.sh
+          NATIVE=1 sh tests/ffi.sh

@@ -9,6 +9,14 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
+## Unreleased
+
+### Compiler and tools
+- C functions of shared libraries (`uses ffi`) on ARM64 too: Linux programs
+  are linked dynamically by `/lib/ld-linux-aarch64.so.1` (R_AARCH64_GLOB_DAT),
+  and calls use the AArch64 C convention on the system's stack, which a new
+  thread now keeps 64 KiB apart from ours.
+
 ## 0.11.1 — 2026-12-05
 
 The first release of the 0.11 line (the v0.11.0 tag made no release: its
@@ -45,7 +53,6 @@ remain only for other systems.
   builds itself without C and reproduces itself; all native tests pass, also
   collecting at every allocation, with threads, processes, sockets and the
   file sandbox. `PROCESSOR_ARCHITECTURE` selects ARM64 code by default.
-- Not yet on ARM64: calling C functions (`uses ffi`).
 
 ## 0.10.0 — 2026-12-05
 
@@ -68,7 +75,6 @@ seed there. Only the Windows ARM64 release is still compiled from C.
   allocation, with threads, processes, devices and the file sandbox, and the
   ARM64 compiler reproduces itself. CI of the public repository runs them on
   ARM64 runners; the Release workflow tests the aarch64 archive there.
-- Not yet on ARM64: calling C functions (`uses ffi`).
 
 ## 0.9.0 — 2026-12-04
 
