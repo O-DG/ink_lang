@@ -38,7 +38,7 @@ fn help_entries() -> [Help] {
       wrong: "fn main() uses io {\n  print(Str(count))\n}",
       right: "fn main() uses io {\n  let count = 3\n  print(Str(count))\n}"),
     Help(code: "E0201", title: "duplicate definition",
-      why: "Two functions, types, constants, fields, variants or parameters have the same name. Ink has no overloading: give each one its own name.",
+      why: "Two functions, types, constants, fields, variants or parameters have the same name, or a function has the name of a built-in one (len, push, pop, unwrap, panic, assert, ok, err, exit, sqrt, floor, ceil and the library's functions). Ink has no overloading: give each one its own name, such as stack_push for a push of your own type.",
       wrong: "fn area(w: Int) -> Int { return w * w }\nfn area(w: Int, h: Int) -> Int { return w * h }\nfn main() { }",
       right: "fn square_area(w: Int) -> Int { return w * w }\nfn rect_area(w: Int, h: Int) -> Int { return w * h }\nfn main() { }"),
     Help(code: "E0202", title: "shadowing is not allowed",

@@ -176,7 +176,7 @@ fn main() uses io, fs {                             // effects: declared here an
 
 | Effect | Functions |
 |---|---|
-| `io` | `print(s)` `write(s)` (no newline) `eprint(s)` `read_line() -> Str?` (none at the end) `read_bytes(n) -> Str` |
+| `io` | `print(s)` `write(s)` (no newline) `eprint(s)` `read_line() -> Str?` (none at the end; without the line end, `\n` or `\r\n`) `read_bytes(n) -> Str` |
 | `fs` | `read_file(path) -> Str!` `write_file(path, data) -> Bool!` `append_file` `file_exists(path) -> Bool` `list_dir` … — `ink guide files` (paths relative, below the current directory) |
 | `time` | `clock_ns() -> Int` (durations) `unix_ms() -> Int` (wall clock) `sleep_ms(ms)`; pure `format_utc(unix_ms) -> Str` |
 | `env` | `args() -> [Str]` (index 0 is the program) `exit(code)` `env_get(name) -> Str?` `process_id() -> Int?` `memory_bytes() -> Int?` `memory_peak_bytes() -> Int?` |
@@ -229,7 +229,7 @@ words(s) -> [Str] (split at any whitespace)    lines(s) -> [Str] (no empty last 
 max_ints(xs) -> Int?   min_ints(xs) -> Int?   max_floats(xs) -> Float?   min_floats(xs) -> Float?   sort_floats(xs)
 sum_ints(xs) -> Int    sum_floats(xs) -> Float    find_int(xs, v) -> Int    find_str(xs, v) -> Int  (index or -1)
 bytes(s) -> [Int]    from_bytes(a: [Int]) -> Str  (traps unless 0..255)       chr(byte) -> Str
-parse_int(s) -> Int?      parse_float(s) -> Float?      fmt_float(x, decimals) -> Str   ("3.14")
+parse_int(s) -> Int?      parse_float(s) -> Float?      fmt_float(x, decimals) -> Str   ("3.14"; halves away from zero)
 format("{} has {:>5} items", [name, Str(n)]) -> Str   (places {} {:>8} {:<8}; values are Str)
 
 sort_ints(xs: [Int])      sort_strs(xs: [Str])      sort_by(xs: [T], less: fn(T, T) -> Bool)   (in place, stable)

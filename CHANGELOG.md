@@ -16,6 +16,12 @@ adds library functions and fixes bugs, and changes meaning only to close a hole.
   file. For 40 passing tests that is 11 tokens, against 247 for the default
   output and 1359 for `--json`, which `ink guide` recommended until now; it now
   recommends `--brief`.
+- Usability trial 30 (a small model that had never seen Ink, with `ink guide`
+  only): word frequencies, matrix multiplication and a tested stack each
+  worked at the first check and run, with no diagnostic. What it missed is now
+  documented: `ink explain E0201` covers a function named like a built-in one
+  (`push`), the guide says that `read_line` drops the line end and that
+  `fmt_float` rounds halves away from zero.
 
 ## 0.11.2 — 2026-12-05
 
