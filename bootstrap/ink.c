@@ -19720,7 +19720,7 @@ static void f_main_86(void) {
           }
           t105 = (!l23);
           if (t105) {
-            t106 = f___str_eq_1(r[14], ((Obj*)&S5));
+            t106 = !f___str_eq_1(r[14], ((Obj*)&S287));
             t105 = t106;
           }
           if (t105) {

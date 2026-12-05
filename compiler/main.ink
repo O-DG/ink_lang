@@ -994,7 +994,7 @@ fn main() uses io, fs, env, proc {
           ok(bytes) {
             var os = OS_LINUX
             if native_os == "windows" || (native_os == "" && env_or("OS", "") == "Windows_NT") { os = OS_WINDOWS }
-            if !native_arch_given && native_os == "" { native_arm64 = host_arm64() }
+            if !native_arch_given && native_os != "windows" { native_arm64 = host_arm64() }
             let nopts = (no_sandbox ? 1 : 0) | (gc_stress ? 4 : 0) | (trace_calls ? 8 : 0) | (native_arm64 ? 32 : 0)
             c_text = from_bytes(generate_native_with(bytes, os, user_files, nopts))
             if len(map_file) > 0 {
