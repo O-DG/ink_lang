@@ -9,6 +9,29 @@ Ink follows [semantic versioning](https://semver.org/) in its 0.x form: a minor
 release (0.7 → 0.8) may change the language; a patch release (0.8.0 → 0.8.1)
 adds library functions and fixes bugs, and changes meaning only to close a hole.
 
+## 0.11.0 — 2026-12-05
+
+**No C anywhere in the toolchain.** Windows on ARM64 joins x86-64 Windows and
+Linux and ARM64 Linux: the native back end writes ARM64 PE executables, so all
+four release compilers are written by the compiler itself and the Release
+workflow no longer installs a C compiler. `bootstrap/ink.c` and the C back end
+remain only for other systems.
+
+### Compiler and tools
+- ARM64 PE output: relocatable images (Windows on ARM loads no others; the code
+  is position independent), Windows calls with the ARM64 convention (x0..x7,
+  stack arguments, the system's stack pointer), keeping the registers x64
+  Windows keeps and ARM64 Windows does not (RSI, RDI, XMM6, XMM7), our stack
+  1 MiB below the system's, callbacks taking their argument in x0, and the
+  ARM64 `CONTEXT` layout in crash reports.
+- AArch64: unsigned 64-bit multiplication into RDX:RAX; the Windows monotonic
+  clock without a 128-bit division.
+- On ARM64 Windows runners (CI of the public repository): the ARM64 compiler
+  builds itself without C and reproduces itself; all native tests pass, also
+  collecting at every allocation, with threads, processes, sockets and the
+  file sandbox. `PROCESSOR_ARCHITECTURE` selects ARM64 code by default.
+- Not yet on ARM64: calling C functions (`uses ffi`).
+
 ## 0.10.0 — 2026-12-05
 
 **ARM64 Linux without C.** The native back end writes AArch64 code too
